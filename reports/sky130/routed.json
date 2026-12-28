@@ -1,0 +1,1199 @@
+[
+  {
+    "design": "dot4",
+    "pipe": {
+      "top": "dot4_pipe",
+      "routed": true,
+      "flops": 74,
+      "endpoints": 42,
+      "mapped_area_um2": 3620.9728,
+      "sha256": {
+        "routed.v": "5e3603f87aef0d08b2527921612fe65e6074be8c0fbb55dd89beb5d52531fecc",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "00388d90638fb69335b8047cb7c795849581e7ca3b1cc8f70983efc13e711192",
+        "routed.spef": "19e18c67260202e9553eccf7a610c2fdaaa6d7ad36e926806d0b7c647e47bd0a",
+        "timing.json": "712ef0c0d1a78079dcadafbb22713c9b7e441a15ae788815584ff3cb2ab51c81"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 434,
+          "latest_ps": 3841,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 269,
+          "latest_ps": 2132,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 1698,
+          "latest_ps": 17405,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 84,
+      "internal_pins": 0,
+      "routed_area_um2": 3791.0
+    },
+    "wave": {
+      "top": "dot4_wave",
+      "routed": true,
+      "flops": 42,
+      "endpoints": 10,
+      "mapped_area_um2": 3122.9952,
+      "sha256": {
+        "routed.v": "7898049e38d6167f1570e7a2d447ee618289e80585ed8802f85c03c9d4204bd0",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "db757cb15633636b1dd5f6f91b359db2186a9164fe7d2140056181142c67f10c",
+        "routed.spef": "696ac9ca91d1bb51a5586c8191437fbf1e4d8587c01d3fdc2665287e4b8f0152",
+        "timing.json": "90e8e465f42a42185b71574ce26c455f3b14ff659da69bcb3ce33ae97bb98381"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 580,
+          "latest_ps": 4646,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 372,
+          "latest_ps": 2761,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 2028,
+          "latest_ps": 20226,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 20,
+      "internal_pins": 281,
+      "routed_area_um2": 3182.0
+    },
+    "guard_ps": [
+      20
+    ],
+    "scenarios": [
+      {
+        "corner": "tt_025C_1v80",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 3963,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 3520,
+          "evaluated_period_ps": 3963,
+          "capture_ps": 3963,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 443,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_567_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_558_/D:fall",
+              "slack_ps": 443
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 3524,
+          "max_period_ps": 587,
+          "min_period_any_phase_ps": 4161,
+          "evaluated_period_ps": 3963,
+          "capture_ps": 7926,
+          "phase_window": {
+            "min_phase_ps": -3178,
+            "max_phase_ps": -3376,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_561_/D:fall",
+              "slack_ps": 3178
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_552_/D:fall",
+              "slack_ps": -3376
+            },
+            "internal": {
+              "corner": "tt_025C_1v80",
+              "node": "_548_/X",
+              "slack_ps": 439
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "ff_n40C_1v95",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 2221,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 1942,
+          "evaluated_period_ps": 2221,
+          "capture_ps": 2221,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 279,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_567_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_558_/D:fall",
+              "slack_ps": 279
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 2064,
+          "max_period_ps": 380,
+          "min_period_any_phase_ps": 2461,
+          "evaluated_period_ps": 2221,
+          "capture_ps": 4442,
+          "phase_window": {
+            "min_phase_ps": -1601,
+            "max_phase_ps": -1841,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_561_/D:fall",
+              "slack_ps": 1601
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_552_/D:fall",
+              "slack_ps": -1841
+            },
+            "internal": {
+              "corner": "ff_n40C_1v95",
+              "node": "_548_/X",
+              "slack_ps": 157
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "ss_n40C_1v40",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 18165,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 16430,
+          "evaluated_period_ps": 18165,
+          "capture_ps": 18165,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 1735,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_567_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_558_/D:rise",
+              "slack_ps": 1735
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 16213,
+          "max_period_ps": 2079,
+          "min_period_any_phase_ps": 18773,
+          "evaluated_period_ps": 18165,
+          "capture_ps": 36330,
+          "phase_window": {
+            "min_phase_ps": -15478,
+            "max_phase_ps": -16086,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_561_/D:fall",
+              "slack_ps": 15478
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_552_/D:fall",
+              "slack_ps": -16086
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_548_/X",
+              "slack_ps": 1952
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "all",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 18165,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 17886,
+          "evaluated_period_ps": 18165,
+          "capture_ps": 18165,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 279,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_567_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_558_/D:fall",
+              "slack_ps": 279
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 16213,
+          "max_period_ps": 380,
+          "min_period_any_phase_ps": 20472,
+          "evaluated_period_ps": 18165,
+          "capture_ps": 36330,
+          "phase_window": {
+            "min_phase_ps": -15478,
+            "max_phase_ps": -17785,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_561_/D:fall",
+              "slack_ps": 15478
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_552_/D:fall",
+              "slack_ps": -17785
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_548_/X",
+              "slack_ps": 1952
+            }
+          }
+        },
+        "wave_midpoint": null
+      }
+    ]
+  },
+  {
+    "design": "sll",
+    "pipe": {
+      "top": "sll_pipe",
+      "routed": true,
+      "flops": 103,
+      "endpoints": 66,
+      "mapped_area_um2": 3550.9056,
+      "sha256": {
+        "routed.v": "474292cdd484ad7ca2f9a6a3ceed301a6ccacc2c35c950844885ad458b9dc377",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "8abdab525ec83edd774e42b86ec655ad819c092e739155a193c0a6358c27add3",
+        "routed.spef": "ee96294ebf2d501168b8dea0476cc497ac7ed725730895c570591faf8f224c85",
+        "timing.json": "7bc9a83cb2c5899cda6192f209b87fc465ba4b09eb3aceca70a97bdd9a781793"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 340,
+          "latest_ps": 1960,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 209,
+          "latest_ps": 1236,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 1287,
+          "latest_ps": 9124,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 132,
+      "internal_pins": 0,
+      "routed_area_um2": 3717.0
+    },
+    "wave": {
+      "top": "sll_wave",
+      "routed": true,
+      "flops": 69,
+      "endpoints": 32,
+      "mapped_area_um2": 2940.32,
+      "sha256": {
+        "routed.v": "4d0221004b226e1acdcad85f59a1e53e7e096936684e09892f368f8bf8fd0939",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "00edc3f1f1eb2980ee865c06ca7a02402261ea2afd291363da8b58d50d365c40",
+        "routed.spef": "3a3c485a0d793629bb4b9832e98cc5c40c91e24acc09f7a7971b109d4b726f78",
+        "timing.json": "aaed7bad7c724f84824eea456085389c90bb1bd19f9484e247cb1bdc5e332322"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 659,
+          "latest_ps": 2836,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 431,
+          "latest_ps": 1802,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 2134,
+          "latest_ps": 11781,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 64,
+      "internal_pins": 151,
+      "routed_area_um2": 3035.0
+    },
+    "guard_ps": [
+      20
+    ],
+    "scenarios": [
+      {
+        "corner": "tt_025C_1v80",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 2086,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 1757,
+          "evaluated_period_ps": 2086,
+          "capture_ps": 2086,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 329,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_390_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_391_/D:fall",
+              "slack_ps": 329
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 2098,
+          "max_period_ps": 681,
+          "min_period_any_phase_ps": 2326,
+          "evaluated_period_ps": 2086,
+          "capture_ps": 4172,
+          "phase_window": {
+            "min_phase_ps": -1165,
+            "max_phase_ps": -1405,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_300_/D:fall",
+              "slack_ps": 1165
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_344_/D:rise",
+              "slack_ps": -1405
+            },
+            "internal": {
+              "corner": "tt_025C_1v80",
+              "node": "_281_/Y",
+              "slack_ps": -12
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "ff_n40C_1v95",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 1331,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 1128,
+          "evaluated_period_ps": 1331,
+          "capture_ps": 1331,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 203,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_390_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_391_/D:rise",
+              "slack_ps": 203
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 1327,
+          "max_period_ps": 435,
+          "min_period_any_phase_ps": 1484,
+          "evaluated_period_ps": 1331,
+          "capture_ps": 2662,
+          "phase_window": {
+            "min_phase_ps": -743,
+            "max_phase_ps": -896,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_300_/D:fall",
+              "slack_ps": 743
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_344_/D:rise",
+              "slack_ps": -896
+            },
+            "internal": {
+              "corner": "ff_n40C_1v95",
+              "node": "_281_/Y",
+              "slack_ps": 4
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "ss_n40C_1v40",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 9869,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 8604,
+          "evaluated_period_ps": 9869,
+          "capture_ps": 9869,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 1265,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_390_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_392_/D:fall",
+              "slack_ps": 1265
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 9425,
+          "max_period_ps": 2182,
+          "min_period_any_phase_ps": 10494,
+          "evaluated_period_ps": 9869,
+          "capture_ps": 19738,
+          "phase_window": {
+            "min_phase_ps": -7062,
+            "max_phase_ps": -7687,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_300_/D:fall",
+              "slack_ps": 7062
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_347_/D:rise",
+              "slack_ps": -7687
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_203_/Y",
+              "slack_ps": 444
+            }
+          }
+        },
+        "wave_midpoint": null
+      },
+      {
+        "corner": "all",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 9869,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 9666,
+          "evaluated_period_ps": 9869,
+          "capture_ps": 9869,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 203,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_390_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_391_/D:rise",
+              "slack_ps": 203
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 9425,
+          "max_period_ps": 435,
+          "min_period_any_phase_ps": 12241,
+          "evaluated_period_ps": 9869,
+          "capture_ps": 19738,
+          "phase_window": {
+            "min_phase_ps": -7062,
+            "max_phase_ps": -9434,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_300_/D:fall",
+              "slack_ps": 7062
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_344_/D:rise",
+              "slack_ps": -9434
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_203_/Y",
+              "slack_ps": 444
+            }
+          }
+        },
+        "wave_midpoint": null
+      }
+    ]
+  },
+  {
+    "design": "parity",
+    "pipe": {
+      "top": "parity_pipe",
+      "routed": true,
+      "flops": 73,
+      "endpoints": 9,
+      "mapped_area_um2": 2013.1808,
+      "sha256": {
+        "routed.v": "b904455e550775a03073cc74dfcb3a73eb8b35fbb9d1135318f1b590298c1f48",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "dfbc5331dc127689ad13848e4a9b0bd4942d215f5815e0f60fa15603d8a522c5",
+        "routed.spef": "aa22e4093b56401c25a6a7a38fe000bbc1273d4d2407c35b00a13ff8ceef361e",
+        "timing.json": "dab8ad6db00bcc0192ffde357f453c720ab5562ff86b341d825321e5a795342b"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 634,
+          "latest_ps": 931,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 400,
+          "latest_ps": 584,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 2284,
+          "latest_ps": 3884,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 18,
+      "internal_pins": 0,
+      "routed_area_um2": 2167.0
+    },
+    "wave": {
+      "top": "parity_wave",
+      "routed": true,
+      "flops": 65,
+      "endpoints": 1,
+      "mapped_area_um2": 1853.0272,
+      "sha256": {
+        "routed.v": "eaed973fecf7a0591edb1cc77877badef9c48cd39760484400b64be6bc7c3ce4",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "10d9b30d73d1c7ac80e89091b47bb39f850c80a7922b84e5a944ce20fc841c38",
+        "routed.spef": "8d4273e15c1c4508016bcdef5d70207b4accf4a6b016b41c59b04d70ae0481b7",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "corners": {
+        "tt_025C_1v80": {
+          "earliest_ps": 1014,
+          "latest_ps": 1461,
+          "slew_or_cap_violations": false
+        },
+        "ff_n40C_1v95": {
+          "earliest_ps": 644,
+          "latest_ps": 918,
+          "slew_or_cap_violations": false
+        },
+        "ss_n40C_1v40": {
+          "earliest_ps": 3545,
+          "latest_ps": 6457,
+          "slew_or_cap_violations": false
+        }
+      },
+      "endpoint_rows": 2,
+      "internal_pins": 63,
+      "routed_area_um2": 1983.0
+    },
+    "guard_ps": [
+      20
+    ],
+    "scenarios": [
+      {
+        "corner": "tt_025C_1v80",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 1012,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 363,
+          "evaluated_period_ps": 1012,
+          "capture_ps": 1012,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 649,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_118_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_185_/D:fall",
+              "slack_ps": 649
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 774,
+          "max_period_ps": 1029,
+          "min_period_any_phase_ps": 518,
+          "evaluated_period_ps": 1012,
+          "capture_ps": 2024,
+          "phase_window": {
+            "min_phase_ps": -477,
+            "max_phase_ps": 17,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_126_/D:fall",
+              "slack_ps": 477
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_126_/D:fall",
+              "slack_ps": 17
+            },
+            "internal": {
+              "corner": "tt_025C_1v80",
+              "node": "_125_/Y",
+              "slack_ps": 525
+            }
+          }
+        },
+        "wave_midpoint": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 774,
+          "max_period_ps": 1029,
+          "min_period_any_phase_ps": 518,
+          "evaluated_period_ps": 901,
+          "capture_ps": 1802,
+          "phase_window": {
+            "min_phase_ps": -255,
+            "max_phase_ps": 128,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "tt_025C_1v80",
+              "node": "_126_/D:fall",
+              "slack_ps": 255
+            },
+            "hold": {
+              "corner": "tt_025C_1v80",
+              "node": "_126_/D:fall",
+              "slack_ps": 128
+            },
+            "internal": {
+              "corner": "tt_025C_1v80",
+              "node": "_125_/Y",
+              "slack_ps": 414
+            }
+          }
+        }
+      },
+      {
+        "corner": "ff_n40C_1v95",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 645,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 233,
+          "evaluated_period_ps": 645,
+          "capture_ps": 645,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 412,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_118_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_185_/D:fall",
+              "slack_ps": 412
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 491,
+          "max_period_ps": 656,
+          "min_period_any_phase_ps": 325,
+          "evaluated_period_ps": 645,
+          "capture_ps": 1290,
+          "phase_window": {
+            "min_phase_ps": -309,
+            "max_phase_ps": 11,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_126_/D:fall",
+              "slack_ps": 309
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_126_/D:fall",
+              "slack_ps": 11
+            },
+            "internal": {
+              "corner": "ff_n40C_1v95",
+              "node": "_125_/Y",
+              "slack_ps": 330
+            }
+          }
+        },
+        "wave_midpoint": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 491,
+          "max_period_ps": 656,
+          "min_period_any_phase_ps": 325,
+          "evaluated_period_ps": 573,
+          "capture_ps": 1146,
+          "phase_window": {
+            "min_phase_ps": -165,
+            "max_phase_ps": 83,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ff_n40C_1v95",
+              "node": "_126_/D:fall",
+              "slack_ps": 165
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_126_/D:fall",
+              "slack_ps": 83
+            },
+            "internal": {
+              "corner": "ff_n40C_1v95",
+              "node": "_125_/Y",
+              "slack_ps": 258
+            }
+          }
+        }
+      },
+      {
+        "corner": "ss_n40C_1v40",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 4426,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 2053,
+          "evaluated_period_ps": 4426,
+          "capture_ps": 4426,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 2373,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_118_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_185_/D:fall",
+              "slack_ps": 2373
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 3515,
+          "max_period_ps": 3637,
+          "min_period_any_phase_ps": 3393,
+          "evaluated_period_ps": 4426,
+          "capture_ps": 8852,
+          "phase_window": {
+            "min_phase_ps": -1822,
+            "max_phase_ps": -789,
+            "feasible": true
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_126_/D:fall",
+              "slack_ps": 1822
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_126_/D:fall",
+              "slack_ps": -789
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_125_/Y",
+              "slack_ps": 1473
+            }
+          }
+        },
+        "wave_midpoint": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": true,
+          "min_period_ps": 3515,
+          "max_period_ps": 3637,
+          "min_period_any_phase_ps": 3393,
+          "evaluated_period_ps": 3576,
+          "capture_ps": 7152,
+          "phase_window": {
+            "min_phase_ps": -122,
+            "max_phase_ps": 61,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_126_/D:fall",
+              "slack_ps": 122
+            },
+            "hold": {
+              "corner": "ss_n40C_1v40",
+              "node": "_126_/D:fall",
+              "slack_ps": 61
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_125_/Y",
+              "slack_ps": 623
+            }
+          }
+        }
+      },
+      {
+        "corner": "all",
+        "baseline": {
+          "cycles": 1,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_only",
+          "window_feasible": true,
+          "min_period_ps": 4426,
+          "max_period_ps": null,
+          "min_period_any_phase_ps": 4014,
+          "evaluated_period_ps": 4426,
+          "capture_ps": 4426,
+          "phase_window": {
+            "min_phase_ps": 0,
+            "max_phase_ps": 412,
+            "feasible": true
+          },
+          "feasible": true,
+          "worst_check": "setup",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_118_/D:fall",
+              "slack_ps": 0
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_185_/D:fall",
+              "slack_ps": 412
+            }
+          }
+        },
+        "wave_at_baseline": {
+          "cycles": 2,
+          "phase_ps": 0,
+          "uncertainty_ps": 20,
+          "evidence": "endpoints_and_listed_internal_nodes",
+          "window_feasible": false,
+          "min_period_ps": 3515,
+          "max_period_ps": 656,
+          "min_period_any_phase_ps": 6374,
+          "evaluated_period_ps": 4426,
+          "capture_ps": 8852,
+          "phase_window": {
+            "min_phase_ps": -1822,
+            "max_phase_ps": -3770,
+            "feasible": false
+          },
+          "feasible": false,
+          "worst_check": "hold",
+          "checks": {
+            "setup": {
+              "corner": "ss_n40C_1v40",
+              "node": "_126_/D:fall",
+              "slack_ps": 1822
+            },
+            "hold": {
+              "corner": "ff_n40C_1v95",
+              "node": "_126_/D:fall",
+              "slack_ps": -3770
+            },
+            "internal": {
+              "corner": "ss_n40C_1v40",
+              "node": "_125_/Y",
+              "slack_ps": 1473
+            }
+          }
+        },
+        "wave_midpoint": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "tt_900": {
+    "captures": 10000,
+    "changes": 6433,
+    "first_capture_fs": 52256136,
+    "last_capture_fs": 9051356136,
+    "margins_fs": {
+      "0": [
+        126000,
+        0
+      ],
+      "1": [
+        80000,
+        0
+      ]
+    },
+    "expected_latency": 2
+  },
+  "ff_570": {
+    "captures": 10000,
+    "changes": 6811,
+    "first_capture_fs": 51456933,
+    "last_capture_fs": 5750886933,
+    "margins_fs": {
+      "0": [
+        92000,
+        0
+      ],
+      "1": [
+        52000,
+        4000
+      ]
+    },
+    "expected_latency": 2
+  },
+  "ss_3576": {
+    "captures": 10000,
+    "changes": 8509,
+    "first_capture_fs": 58615437,
+    "last_capture_fs": 35815039437,
+    "margins_fs": {
+      "0": [
+        744000,
+        0
+      ],
+      "1": [
+        297000,
+        0
+      ]
+    },
+    "expected_latency": 2
+  },
+  "tt_2000": {
+    "captures": 10000,
+    "changes": 6433,
+    "first_capture_fs": 52456136,
+    "last_capture_fs": 20050456136,
+    "margins_fs": {
+      "0": [
+        126000,
+        0
+      ],
+      "1": [
+        80000,
+        0
+      ]
+    },
+    "expected_latency": 1
+  }
+}
