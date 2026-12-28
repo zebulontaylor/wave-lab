@@ -1,0 +1,62 @@
+research/feasibility.md
+  s_44dbc98abbf8d8::t_7f4e9f92fa0a21 3,9-10,16,34,54
+  s_44dbc98abbf8d8::t_74c79c0a88cddd 1-2,4-8,11-15,17-33,35-53
+.gitignore
+  s_44dbc98abbf8d8::t_3d7fce86c2eb23 1-4
+Makefile
+  s_44dbc98abbf8d8::t_62e48ecadbf006 1-36
+PLAN.md
+  s_44dbc98abbf8d8::t_86b051832faf77 1-59
+README.md
+  s_44dbc98abbf8d8::t_4515bce625f5ac 1-58
+reports/sky130/README.md
+  s_44dbc98abbf8d8::t_e0dc5c330c65d2 1-79
+reports/sky130/dot4_pipe.json
+  s_44dbc98abbf8d8::t_97bb8b692c1593 1-1784
+reports/sky130/dot4_wave.json
+  s_44dbc98abbf8d8::t_c6a33c27462655 1-5504
+reports/sky130/mapped.json
+  s_44dbc98abbf8d8::t_381615d03ac475 1-1187
+reports/sky130/parity_pipe.json
+  s_44dbc98abbf8d8::t_63210b41847747 1-398
+reports/sky130/parity_wave.json
+  s_44dbc98abbf8d8::t_2b2b6d011ae8c1 1-1202
+reports/sky130/pin_checks.json
+  s_44dbc98abbf8d8::t_fed5cc36f2f9db 1-70
+reports/sky130/routed.json
+  s_44dbc98abbf8d8::t_25f8b6c603b833 1-1199
+reports/sky130/sll_pipe.json
+  s_44dbc98abbf8d8::t_d698a47694ab6d 1-2792
+reports/sky130/sll_wave.json
+  s_44dbc98abbf8d8::t_dce13b2e3adaac 1-4088
+scripts/cae.sh
+  s_44dbc98abbf8d8::t_0af554881dfa26 1-57
+scripts/compare.py
+  s_44dbc98abbf8d8::t_aebf1f77a5c911 1-120
+scripts/test_compare.py
+  s_44dbc98abbf8d8::t_47469084b3c355 1-37
+scripts/test_report.py
+  s_44dbc98abbf8d8::t_b926f0a90b75d3 1-29
+scripts/test_verify_trace.py
+  s_44dbc98abbf8d8::t_211dfbe00fd7e6 1-21
+scripts/vcs.py
+  s_44dbc98abbf8d8::t_e1f4f3a99d5aac 1-86
+scripts/verify_trace.py
+  s_44dbc98abbf8d8::t_cce00f76b1f306 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "958867968bda54dac943983a0ebf4cf59a2d5a0e",
+  "prompts": {},
+  "sessions": {
+    "s_44dbc98abbf8d8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2be01-af77-7bb3-8e8a-81b9dfc56ab0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zeb Taylor <zceboys@gmail.com>"
+    }
+  }
+}
