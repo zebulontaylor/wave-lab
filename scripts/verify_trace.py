@@ -10,8 +10,14 @@ from compare import BUILD, read, validate
 from vcs import GATE_CASES
 
 
-def inspect(lines, margins, period_ps, words):
-    """Use integer fs and the transition direction to check every logged capture."""
+def inspect(lines, margins, period_ps, words, *, expected_edges_fs=None):
+    """Check periodic captures or an independently predicted list of absolute receiver edges."""
+    if (period_ps is None) == (expected_edges_fs is None):
+        raise ValueError("provide either a period or explicit receiver edges")
+    if expected_edges_fs is not None:
+        if (len(expected_edges_fs) != words or any(type(t) is not int or t < 0 for t in expected_edges_fs)
+                or any(a >= b for a, b in zip(expected_edges_fs, expected_edges_fs[1:]))):
+            raise ValueError("expected one increasing integer-fs receiver edge per word")
     times, bits, samples = [], [], []
     end = None
     previous = -1
@@ -29,7 +35,10 @@ def inspect(lines, margins, period_ps, words):
         elif row[0] == "C" and len(row) == 4 and row[3] in ("0", "1"):
             if int(row[2]) != len(samples):
                 raise ValueError(f"line {number}: missing or repeated launch")
-            if samples and t != samples[-1][0] + 1000 * period_ps:
+            if expected_edges_fs is not None:
+                if len(samples) >= words or t != expected_edges_fs[len(samples)]:
+                    raise ValueError(f"line {number}: unexpected capture time")
+            elif samples and t != samples[-1][0] + 1000 * period_ps:
                 raise ValueError(f"line {number}: unexpected capture spacing")
             samples.append((t, row[3]))
         elif row[0] == "E" and len(row) == 2:
