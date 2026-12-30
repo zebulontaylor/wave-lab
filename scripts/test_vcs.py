@@ -17,6 +17,38 @@ from vcs import (BASELINE, CORNERS, FEC, check_annotation, closedloop_cases, gat
                  generic_sources, main, pvt_cases, pvt_schedule, run, run_gates, run_int8_gate, stage_vectors)
 
 
+class Ws4Test(unittest.TestCase):
+    def test_m2_fast(self):
+        with tempfile.TemporaryDirectory() as root, \
+                patch("vcs.__file__", str(Path(root) / "scripts/vcs.py")), \
+                patch("sys.argv", ["vcs.py", "wave-m2-fast"]), \
+                patch("vcs.run") as runner, redirect_stdout(io.StringIO()):
+            version = f"Compiler version = VCS {BASELINE}"
+            runner.side_effect = [version, "", "PASS ws4_m2_fast_tb cycles=13421 outputs=4004"]
+            main()
+            self.assertIn("+define+WS4_M2_FAST", runner.call_args_list[1].args)
+            runner.side_effect = [version, "", "PASS ws4_m2_fast_tb cycles=13420 outputs=4003"]
+            with self.assertRaisesRegex(SystemExit, "Missing PASS ws4_m2_fast_tb"):
+                main()
+
+    def test_group_and_dot_latency(self):
+        for variant, group, cycles in (("group1", 1, 7), ("group2", 2, 3), ("group4", 4, 1),
+                                       ("pipe1", 0, 1), ("pipe2", 0, 2), ("pipe4", 0, 4)):
+            with self.subTest(variant=variant), tempfile.TemporaryDirectory() as root, \
+                    patch("vcs.__file__", str(Path(root) / "scripts/vcs.py")), \
+                    patch("sys.argv", ["vcs.py", "wave-ws4", variant]), \
+                    patch("vcs.run") as runner, redirect_stdout(io.StringIO()):
+                version = f"Compiler version = VCS {BASELINE}"
+                runner.side_effect = [version, "", "PASS ws4_tb cycles=12000 outputs=4004"]
+                main()
+                args = runner.call_args_list[1].args
+                self.assertIn(f"+define+WS4_DOT_CYCLES={cycles}", args)
+                self.assertIn(f"+define+WS4_PE_GROUP={group}", args)
+                runner.side_effect = [version, "", "PASS ws4_tb cycles=12000 outputs=4000"]
+                with self.assertRaisesRegex(SystemExit, "Missing PASS ws4_tb"):
+                    main()
+
+
 class Int8Test(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()

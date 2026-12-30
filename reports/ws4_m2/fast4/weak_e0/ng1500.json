@@ -1,0 +1,122 @@
+{
+  "verdict": "pass",
+  "n_corner": "tt",
+  "p_corner": "tt",
+  "vdd": 1.8,
+  "temp_c": 25,
+  "rc_scale": 1.0,
+  "ocv_dvth_v": 0.0,
+  "periods_ps": [
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0
+  ],
+  "clk_ins_ps": 578.4,
+  "capture_cycles": 5,
+  "expected_dots": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_setup": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_hold": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "min_csa_setup_slack_ps": 175.9,
+  "w_out": {
+    "expected": 1,
+    "observed": 1
+  },
+  "e0_peak_v": 1.7434,
+  "e1_peak_v": 1.8778,
+  "g1_peaks_v": [
+    1.8457,
+    1.8516
+  ],
+  "e0_min_width_ps": 204.4,
+  "e1_min_width_ps": 256.1,
+  "g1_pulse_counts": [
+    7,
+    6
+  ],
+  "g1_slots": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "dot_pj_per_dot": 12.5193,
+  "gen_pj_total": 5.1992,
+  "cts_pj_total": 1.1306,
+  "amort4_pj_per_dot": 14.1017,
+  "amort4_pj_per_mac": 3.5254,
+  "amort8_pj_per_dot": 13.3105,
+  "amort8_pj_per_mac": 3.3276,
+  "wire_stats": {
+    "top": {
+      "resistors": 55,
+      "ground_caps": 59,
+      "coupling_caps": 49,
+      "internal_nodes": 30,
+      "ground_ff": 221.079752,
+      "coupling_ff": 59.237023
+    },
+    "gen": {
+      "resistors": 171,
+      "ground_caps": 206,
+      "coupling_caps": 164,
+      "internal_nodes": 57,
+      "ground_ff": 64.636378,
+      "coupling_ff": 23.773389
+    },
+    "dot": {
+      "resistors": 1681,
+      "ground_caps": 1974,
+      "coupling_caps": 2351,
+      "internal_nodes": 603,
+      "ground_ff": 1039.683298,
+      "coupling_ff": 340.977823
+    }
+  },
+  "errors": [],
+  "samples_sha256": "a837fa643e8e84f0ed5b22d29fec85046ede9a288de75eef9019707d717d9ae5"
+}

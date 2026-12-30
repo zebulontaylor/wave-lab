@@ -1,0 +1,134 @@
+{
+  "tt_2400": {
+    "verdict": "pass",
+    "n_corner": "tt",
+    "p_corner": "tt",
+    "vdd": 1.8,
+    "temp_c": 25,
+    "rc_scale": 1.0,
+    "ocv_dvth_v": 0.0,
+    "period_ps": 2400.0,
+    "clk_ins_ps": 782.5,
+    "min_csa_setup_slack_ps": 442.5,
+    "e0_peak_v": 1.7967,
+    "e1_peak_v": 1.8605,
+    "g1_peaks_v": [
+      1.851,
+      1.8512
+    ],
+    "dot_pj": 6.876,
+    "gen_pj": 7.0011,
+    "cts_pj": 1.7542,
+    "amort8_pj_per_dot": 7.9704,
+    "amort8_pj_per_mac": 1.9926,
+    "top_wire_stats": {
+      "resistors": 121,
+      "ground_caps": 125,
+      "coupling_caps": 44,
+      "internal_nodes": 76,
+      "ground_ff": 782.564254,
+      "coupling_ff": 41.182593
+    },
+    "errors": [],
+    "samples_sha256": "0acf53561a2097cd1810d6a533e814700466bd16e7778267b193f91126c6d725"
+  },
+  "tt_3600": {
+    "verdict": "pass",
+    "n_corner": "tt",
+    "p_corner": "tt",
+    "vdd": 1.8,
+    "temp_c": 25,
+    "rc_scale": 1.0,
+    "ocv_dvth_v": 0.0,
+    "period_ps": 3600.0,
+    "clk_ins_ps": 783.3,
+    "min_csa_setup_slack_ps": 1692.8,
+    "e0_peak_v": 1.7952,
+    "e1_peak_v": 1.8614,
+    "g1_peaks_v": [
+      1.8511,
+      1.8498
+    ],
+    "dot_pj": 6.8246,
+    "gen_pj": 7.0474,
+    "cts_pj": 1.7566,
+    "amort8_pj_per_dot": 7.9251,
+    "amort8_pj_per_mac": 1.9813,
+    "top_wire_stats": {
+      "resistors": 121,
+      "ground_caps": 125,
+      "coupling_caps": 44,
+      "internal_nodes": 76,
+      "ground_ff": 782.564254,
+      "coupling_ff": 41.182593
+    },
+    "errors": [],
+    "samples_sha256": "e3433954ef85aa6acda1017083c8c871fe95e69f0cd97d9847048424f4073cb3"
+  },
+  "ff_1500": {
+    "verdict": "pass",
+    "n_corner": "ff",
+    "p_corner": "ff",
+    "vdd": 1.95,
+    "temp_c": -40,
+    "rc_scale": 0.8,
+    "ocv_dvth_v": 0.0,
+    "period_ps": 1500.0,
+    "clk_ins_ps": 468.3,
+    "min_csa_setup_slack_ps": 415.8,
+    "e0_peak_v": 1.9547,
+    "e1_peak_v": 2.0076,
+    "g1_peaks_v": [
+      2.0,
+      1.9959
+    ],
+    "dot_pj": 7.6315,
+    "gen_pj": 7.3735,
+    "cts_pj": 1.7869,
+    "amort8_pj_per_dot": 8.7765,
+    "amort8_pj_per_mac": 2.1941,
+    "top_wire_stats": {
+      "resistors": 121,
+      "ground_caps": 125,
+      "coupling_caps": 44,
+      "internal_nodes": 76,
+      "ground_ff": 626.051403,
+      "coupling_ff": 32.946074
+    },
+    "errors": [],
+    "samples_sha256": "666ae5d63f9a001a40600f0e2f3a6f1ef08c6c380781c97a24eb219c34b159ae"
+  },
+  "ss_12000": {
+    "verdict": "pass",
+    "n_corner": "ss",
+    "p_corner": "ss",
+    "vdd": 1.4,
+    "temp_c": -40,
+    "rc_scale": 1.2,
+    "ocv_dvth_v": 0.0,
+    "period_ps": 12000.0,
+    "clk_ins_ps": 3673.9,
+    "min_csa_setup_slack_ps": 1321.4,
+    "e0_peak_v": 1.4542,
+    "e1_peak_v": 1.5039,
+    "g1_peaks_v": [
+      1.5129,
+      1.49
+    ],
+    "dot_pj": 4.0968,
+    "gen_pj": 4.3395,
+    "cts_pj": 1.1488,
+    "amort8_pj_per_dot": 4.7828,
+    "amort8_pj_per_mac": 1.1957,
+    "top_wire_stats": {
+      "resistors": 121,
+      "ground_caps": 125,
+      "coupling_caps": 44,
+      "internal_nodes": 76,
+      "ground_ff": 939.077104,
+      "coupling_ff": 49.419112
+    },
+    "errors": [],
+    "samples_sha256": "47436fd08586467ed3ad856de7f72eaf40e55870d5bbcd18d83820db6b01079c"
+  }
+}

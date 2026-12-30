@@ -1,0 +1,327 @@
+{
+  "cuts": [
+    {
+      "variant": "original",
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "d1df74426abb6a1a614c3ba32ad5f416b5fb1b3478b727130a13f44afd44b203",
+      "meta_sha256": "18e1113277f311f8dcb13bb359ac92a172e0244a6d8ed58d46aa34e607c84bc3",
+      "samples_sha256": "c01356f12c030ba8d1ceaa1b1d1e75a23b99aa91d93442b24ed5be94e1d76524",
+      "log_sha256": "29ed3a30e5911ab7fe718a5d827c6be364d7c36e8644da02e954d61259c9dfec",
+      "read_margin_ps": [
+        349,
+        339.568
+      ],
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "samples": 7845,
+      "changed_elements": [],
+      "wire_totals": [
+        {
+          "bit": 0,
+          "wire_ff": 12.2456914,
+          "live_ff": 0.1568539,
+          "resistance_ohm": 166.7229
+        },
+        {
+          "bit": 1,
+          "wire_ff": 15.4397857,
+          "live_ff": 0.0,
+          "resistance_ohm": 152.069
+        },
+        {
+          "bit": 2,
+          "wire_ff": 13.40254452,
+          "live_ff": 0.201373,
+          "resistance_ohm": 111.287
+        },
+        {
+          "bit": 3,
+          "wire_ff": 12.02853132,
+          "live_ff": 0.0,
+          "resistance_ohm": 121.5357
+        },
+        {
+          "bit": 4,
+          "wire_ff": 14.55305941,
+          "live_ff": 0.2242843,
+          "resistance_ohm": 148.08455
+        },
+        {
+          "bit": 5,
+          "wire_ff": 12.5190828,
+          "live_ff": 0.0,
+          "resistance_ohm": 145.2489
+        }
+      ]
+    },
+    {
+      "variant": "c",
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "c64ce8a110698c90eaef38d599f8b2b64ac2bf71bb79f6acf58e9963ad457214",
+      "meta_sha256": "a7cc5dbcc8072929fcf562ea7931919259635023ce8d2e28ceb89fa51a0facfa",
+      "samples_sha256": "b56e2f69b3ea1fe56d72b9d45a5a327d769a6619ba5a44788ba59526ed40b7a3",
+      "log_sha256": "8dd3d1bb94ea378e560c9f27a9a989de26dbe3784357eae8f72052c7c9b91583",
+      "read_margin_ps": [
+        349,
+        339.568
+      ],
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "samples": 7845,
+      "changed_elements": [
+        "Crc1718",
+        "Crc1725",
+        "Crc1726",
+        "Crc3461",
+        "Crc3462",
+        "Crc3463",
+        "Crc3464",
+        "Crc3465",
+        "Crc3466",
+        "Crc3467",
+        "Crc3468",
+        "Crc3469",
+        "Crc3470",
+        "Crc3483",
+        "Crc3484",
+        "Crc3485",
+        "Crc3486",
+        "Crc3487",
+        "Crc3488",
+        "Crc3489",
+        "Crc3490",
+        "Crc3491",
+        "Crc3492",
+        "Crc3493",
+        "Crc3494",
+        "Crc3495",
+        "Crc3496",
+        "Crc3497",
+        "Crc3498",
+        "Crc3499",
+        "Crc3500",
+        "Crc3501"
+      ],
+      "wire_totals": [
+        {
+          "bit": 0,
+          "wire_ff": 0.663502,
+          "live_ff": 0.13505235,
+          "resistance_ohm": 166.7229
+        },
+        {
+          "bit": 1,
+          "wire_ff": 1.0647717,
+          "live_ff": 0.0,
+          "resistance_ohm": 152.069
+        },
+        {
+          "bit": 2,
+          "wire_ff": 1.09841836,
+          "live_ff": 0.01199601,
+          "resistance_ohm": 111.287
+        },
+        {
+          "bit": 3,
+          "wire_ff": 0.511652,
+          "live_ff": 0.0,
+          "resistance_ohm": 121.5357
+        },
+        {
+          "bit": 4,
+          "wire_ff": 0.6301512,
+          "live_ff": 0.01310576,
+          "resistance_ohm": 148.08455
+        },
+        {
+          "bit": 5,
+          "wire_ff": 0.691343,
+          "live_ff": 0.0,
+          "resistance_ohm": 145.2489
+        }
+      ]
+    },
+    {
+      "variant": "rc",
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "b249b4e866fe137eae708ab9cbfc3a5a806399aac754dea8bb6548944f5b10d1",
+      "meta_sha256": "2898719724c9f3d3abdad5e79b84c7181b13ef31561385aca47ea39b6da1a32a",
+      "samples_sha256": "df0201c4590f71da5b17315fbf0ede9b917fa3eb60030dc9145f057a05a66e35",
+      "log_sha256": "ca63edf46ab4dee316f3a9ea6a4cb0b078edc4f55e8da9133c7c865eec52e42b",
+      "read_margin_ps": [
+        349,
+        339.568
+      ],
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "samples": 7845,
+      "changed_elements": [
+        "Crc1718",
+        "Crc1725",
+        "Crc1726",
+        "Crc3461",
+        "Crc3462",
+        "Crc3463",
+        "Crc3464",
+        "Crc3465",
+        "Crc3466",
+        "Crc3467",
+        "Crc3468",
+        "Crc3469",
+        "Crc3470",
+        "Crc3483",
+        "Crc3484",
+        "Crc3485",
+        "Crc3486",
+        "Crc3487",
+        "Crc3488",
+        "Crc3489",
+        "Crc3490",
+        "Crc3491",
+        "Crc3492",
+        "Crc3493",
+        "Crc3494",
+        "Crc3495",
+        "Crc3496",
+        "Crc3497",
+        "Crc3498",
+        "Crc3499",
+        "Crc3500",
+        "Crc3501",
+        "Rrc1262",
+        "Rrc1263",
+        "Rrc1264",
+        "Rrc1265",
+        "Rrc1266",
+        "Rrc1267",
+        "Rrc1268",
+        "Rrc1269",
+        "Rrc1276",
+        "Rrc1277",
+        "Rrc1278",
+        "Rrc1279",
+        "Rrc1280",
+        "Rrc1281",
+        "Rrc1282",
+        "Rrc1283",
+        "Rrc1284",
+        "Rrc1285",
+        "Rrc1286",
+        "Rrc1287",
+        "Rrc1288",
+        "Rrc1289",
+        "Rrc1290"
+      ],
+      "wire_totals": [
+        {
+          "bit": 0,
+          "wire_ff": 0.663502,
+          "live_ff": 0.13505235,
+          "resistance_ohm": 16.3565
+        },
+        {
+          "bit": 1,
+          "wire_ff": 1.0647717,
+          "live_ff": 0.0,
+          "resistance_ohm": 29.4913
+        },
+        {
+          "bit": 2,
+          "wire_ff": 1.09841836,
+          "live_ff": 0.01199601,
+          "resistance_ohm": 29.9506
+        },
+        {
+          "bit": 3,
+          "wire_ff": 0.511652,
+          "live_ff": 0.0,
+          "resistance_ohm": 13.5835
+        },
+        {
+          "bit": 4,
+          "wire_ff": 0.6301512,
+          "live_ff": 0.01310576,
+          "resistance_ohm": 22.5226
+        },
+        {
+          "bit": 5,
+          "wire_ff": 0.691343,
+          "live_ff": 0.0,
+          "resistance_ohm": 24.5439
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "eval_ps": [
+      3228,
+      5376
+    ],
+    "eval_width_ps": 180,
+    "guard_ps": 30,
+    "period_ps": 3400,
+    "phases_ps": [
+      2861,
+      5011
+    ],
+    "stages": [
+      {
+        "min_eval_ps": 160,
+        "min_leaf_ps": 2922,
+        "reset_late_ps": 376,
+        "x_late_ps": 478
+      },
+      {
+        "min_eval_ps": 160,
+        "min_leaf_ps": 1394,
+        "reset_late_ps": 410,
+        "x_late_ps": 467
+      }
+    ],
+    "widths_ps": [
+      2942,
+      1414
+    ]
+  },
+  "fixed_read_ps": 6222,
+  "source": {
+    "mapped.json": "5822ab97b494fd7c0352bf2415169702a239f09743e842b601f8bb78665b6784",
+    "routed.v": "5b63fce479e39dfd516f7b103cf90762766b29bf84e747473ac4a57fb9305dbb",
+    "routed.spef": "dfe317639b997903c225e7f4f9f7bc302cdf15f04a323fa7fd5e040089202186",
+    "cells.tsv": "9e4bffb7ec4ad98fccac2373947a7df05b4e84319142b98ca0b842e233e76fba",
+    "pulses.json": "fc42de8e6bb44d07cea5886991c8dd85822a46b71cefbcfeeb223b50c1bb0f4a",
+    "design.json": "6a16b3d89529bc87080d7ec79511784422f76930f990a8289f4ede06e1a0c8e2",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "pulse_relay.spice": "cd0d92f540ee82b8652a9597d80afd60f10db84c5a963db2706a96e2c5922402"
+  },
+  "wire_table_sha256": "6fce6cbd9365ef2d00082f8496d60fc64549f5945cbf6d37bcf2554192ba6d21",
+  "other_pes_sha256": "8370113eaae0b6504a5224f77c12dcb9544a9cd3b4ae99f5b97371b56b49433e",
+  "csv_sha256": {
+    "slots.csv": "e8b17b05180cf3128263dac0384f065920ca2eba5cfb845ef439f1a3fb4d9b78",
+    "summary.csv": "7889f36f40c9c2bbb601dfb0e0273c8a3f1fd148e0f4bb4abb52ad0616985174"
+  }
+}

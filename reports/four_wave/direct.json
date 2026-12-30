@@ -1,0 +1,34 @@
+{
+  "replicas": [
+    "d00",
+    "d01",
+    "d10",
+    "d11"
+  ],
+  "kernel": "kernel",
+  "cases": {
+    "init": {
+      "cycles": 4,
+      "period": 1500,
+      "seeds": [
+        "drive-tile_k3b",
+        "drive-tile_k4",
+        "tile_k3f-tt",
+        "tile_k3g-tt"
+      ],
+      "reserve_delta": -38
+    },
+    "fit": {
+      "cycles": 4,
+      "period": 1500,
+      "seeds": [
+        "drive-tile_k3b",
+        "drive-tile_k4",
+        "tile_k3f-tt",
+        "tile_k3g-tt"
+      ],
+      "initial": "init",
+      "iterations": 130
+    }
+  }
+}

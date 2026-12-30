@@ -66,6 +66,19 @@ calibrated-check:
 variation-check:
 	python3 -B reports/variation/audit.py
 
+.PHONY: dispersion-check dispersion-view
+dispersion-check:
+	@set -e; for suite in $(sort $(dir $(wildcard reports/dispersion/*/test_*.py))); do \
+		python3 -B -m unittest discover -s "$$suite"; \
+	done
+	python3 -B reports/dispersion/dot/stimulus.py
+	python3 -B reports/dispersion/schedule.py
+	python3 -B reports/dispersion/check.py
+
+dispersion-view:
+	python3 -B reports/dispersion/figures.py
+	python3 -B reports/dispersion/explorer/build.py
+
 .PHONY: decision-check pareto-check pareto-view refresh-views record-views
 decision-check:
 	python3 -B reports/decision/check.py
@@ -370,3 +383,16 @@ int8-sliced-ppa:
 
 int8-fast-ppa:
 	python3 -B reports/int8/rebuild.py --fast24
+
+.PHONY: ws4-check ws4-vcs
+ws4-check:
+	mkdir -p build
+	cd ../wave-array && yosys -s formal/ws4/check.ys > ../wave-lab/build/ws4-proof.log
+	../wave-array/formal/ws4/mesh.sh > build/ws4-mesh.log
+	grep 'SUCCESS!' build/ws4-proof.log
+	grep -E 'Checking [124]x|Status:' build/ws4-mesh.log
+
+ws4-vcs:
+	@set -e; for variant in group1 group2 group4 pipe1 pipe2 pipe4; do \
+		./scripts/cae.sh wave-ws4 $$variant; \
+	done

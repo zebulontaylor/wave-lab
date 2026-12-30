@@ -1,0 +1,944 @@
+{
+  "macro_v3": {
+    "cell_um2": 3698.5472,
+    "core_um2": 6523.7568,
+    "die_um2": 7444.64,
+    "die_wh_um": [
+      78.2,
+      95.2
+    ],
+    "groups_um2": {
+      "boundary_ffs": 880.8448,
+      "clock_tree": 193.936,
+      "delay_cells": 160.1536,
+      "dot_logic": 1874.2976,
+      "pulse_trees": 75.072,
+      "relays": 344.08,
+      "weight_mux": 170.1632
+    },
+    "local_clk_ps": {
+      "early_ps": 303.06,
+      "late_ps": 311.88,
+      "skew_ps": 8.82
+    },
+    "l0_x_load_ff": [
+      2.636056,
+      13.024023
+    ],
+    "l1_x_load_ff": [
+      5.263285,
+      14.180887
+    ],
+    "opensta_min_n2_ps": 2369,
+    "opensta_intrinsic_ps": 2152,
+    "ngspice_1350_8w": {
+      "period_ps": 1350,
+      "dot_cycles": 3,
+      "read_ps": 3679,
+      "verdict": "pass",
+      "errors": {},
+      "read_margin_ps": [
+        581.5,
+        122.5
+      ],
+      "stage_d_margin_ps": [
+        43.396,
+        86.838
+      ],
+      "occupied_pj": 7.378979
+    },
+    "ngspice_1350_12w_stress": {
+      "period_ps": 1350,
+      "dot_cycles": 3,
+      "read_ps": 3679,
+      "verdict": "pass",
+      "errors": {},
+      "read_margin_ps": [
+        586.5,
+        122.5
+      ],
+      "stage_d_margin_ps": [
+        66.441,
+        46.903
+      ],
+      "occupied_pj": 6.62567
+    }
+  },
+  "ws4_macro_dc2_2400": {
+    "top": "ws4_macro_array",
+    "size": 4,
+    "period_ps": 2400,
+    "latency": 12,
+    "dot_cycles": 2,
+    "macs_per_cycle": 16,
+    "cell_um2": 30230.243,
+    "core_um2": 94928.544,
+    "gmac_s": 6.666666666666667,
+    "gmac_s_mm2_cell": 220.5297081689574,
+    "gmac_s_mm2_core": 70.22826207749134,
+    "mw": 34.75098085504996,
+    "pj_per_cycle": 83.4023540521199,
+    "pj_per_mac": 5.212647128257494,
+    "breakdown_pj": {
+      "shell_total": 38.0414,
+      "shell_seq": 23.4156,
+      "shell_clk": 11.5088,
+      "shell_comb": 3.117,
+      "macro_liberty": 38.6047,
+      "macro_seq": 9.3715,
+      "macro_clk": 8.3418,
+      "macro_comb": 20.8914,
+      "relay_intrinsic": 0.6743,
+      "relay_bias": 6.0819
+    },
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.wjb3a655"
+  },
+  "ws4_macro_dc3_timing": {
+    "size": 4,
+    "top": "ws4_macro_array",
+    "dot_cycles": 3,
+    "latency": 13,
+    "macs_per_cycle": 16,
+    "macro_count": 4,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v3",
+    "area": {
+      "total_cell_um2": 30462.966,
+      "shell_cell_um2": 15668.778,
+      "macro_cell_um2": 14794.189,
+      "macro_die_um2": 29778.56,
+      "core_um2": 94928.544,
+      "die_um2": 109212.3648,
+      "groups_um2": {
+        "clock_tree": 674.397,
+        "macro_die": 29778.56,
+        "shell_logic": 4699.507,
+        "shell_registers": 10294.874
+      }
+    },
+    "static": {
+      "min_period_ps": 1438,
+      "ff_max_ps": 1195,
+      "in_max_ps": 51,
+      "in_min_ps": 1438,
+      "clk_pw_ps": 674,
+      "clock_load_ff": 2106.41,
+      "paths": {
+        "ff_max": {
+          "start": "u1210/Q",
+          "end": "u1060/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8805.9249,
+          "min_period_ps": 1195
+        },
+        "ff_min": {
+          "start": "u815/Q",
+          "end": "u1002/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 301.0694
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u1205/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4974.7779,
+          "min_period_ps": 51
+        },
+        "input_min": {
+          "start": "a[6]",
+          "end": "u1151/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4281.1523,
+          "min_period_ps": 1438
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 324.62,
+      "macro_clk_late_ps": 326.83,
+      "macro_clk_skew_ps": 2.21,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.48,
+          "max_wire_ps": 0.64,
+          "rel_to_clk_span_ps": 2.36
+        },
+        "eval0": {
+          "min_wire_ps": 0.59,
+          "max_wire_ps": 0.69,
+          "rel_to_clk_span_ps": 2.31
+        },
+        "fast1": {
+          "min_wire_ps": 0.45,
+          "max_wire_ps": 0.51,
+          "rel_to_clk_span_ps": 2.19
+        },
+        "eval1": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.68,
+          "rel_to_clk_span_ps": 2.21
+        }
+      }
+    }
+  },
+  "ws8_macro_dc2_2400": {
+    "top": "ws8_macro_array",
+    "size": 8,
+    "period_ps": 2400,
+    "latency": 17,
+    "dot_cycles": 2,
+    "macs_per_cycle": 64,
+    "cell_um2": 99968.378,
+    "core_um2": 330042.7872,
+    "gmac_s": 26.666666666666668,
+    "gmac_s_mm2_cell": 266.7510186737917,
+    "gmac_s_mm2_core": 80.79760473755528,
+    "mw": 115.02179183840907,
+    "pj_per_cycle": 276.05230041218175,
+    "pj_per_mac": 4.31331719394034,
+    "breakdown_pj": {
+      "shell_total": 102.7085,
+      "shell_seq": 63.8454,
+      "shell_clk": 32.4383,
+      "shell_comb": 6.4248,
+      "macro_liberty": 145.712,
+      "macro_seq": 37.3378,
+      "macro_clk": 33.3672,
+      "macro_comb": 75.0071,
+      "relay_intrinsic": 2.5877,
+      "relay_bias": 25.0442
+    },
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.zQ5c6fxl"
+  },
+  "ws8_macro_dc3_timing": {
+    "size": 8,
+    "top": "ws8_macro_array",
+    "dot_cycles": 3,
+    "latency": 18,
+    "macs_per_cycle": 64,
+    "macro_count": 16,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v3",
+    "area": {
+      "total_cell_um2": 100269.917,
+      "shell_cell_um2": 41093.162,
+      "macro_cell_um2": 59176.755,
+      "macro_die_um2": 119114.24,
+      "core_um2": 330042.7872,
+      "die_um2": 356694.72,
+      "groups_um2": {
+        "clock_tree": 1741.67,
+        "macro_die": 119114.24,
+        "shell_logic": 10777.837,
+        "shell_registers": 28573.654
+      }
+    },
+    "static": {
+      "min_period_ps": 1989,
+      "ff_max_ps": 1401,
+      "in_max_ps": -242,
+      "in_min_ps": 1989,
+      "clk_pw_ps": 1201,
+      "clock_load_ff": 6337.44,
+      "paths": {
+        "ff_max": {
+          "start": "u3184/Q",
+          "end": "u2991/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8599.093,
+          "min_period_ps": 1401
+        },
+        "ff_min": {
+          "start": "m_r0_c3/dot_q[2]",
+          "end": "u2370/D",
+          "edge": "fall",
+          "slack_at_10ns_ps": 157.7415
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u3142/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 5121.1102,
+          "min_period_ps": -242
+        },
+        "input_min": {
+          "start": "a[21]",
+          "end": "u1851/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4005.8419,
+          "min_period_ps": 1989
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 547.07,
+      "macro_clk_late_ps": 569.93,
+      "macro_clk_skew_ps": 22.86,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.28,
+          "max_wire_ps": 5.11,
+          "rel_to_clk_span_ps": 23.89
+        },
+        "eval0": {
+          "min_wire_ps": 0.6,
+          "max_wire_ps": 5.33,
+          "rel_to_clk_span_ps": 23.92
+        },
+        "fast1": {
+          "min_wire_ps": 0.12,
+          "max_wire_ps": 4.58,
+          "rel_to_clk_span_ps": 23.67
+        },
+        "eval1": {
+          "min_wire_ps": 0.18,
+          "max_wire_ps": 5.29,
+          "rel_to_clk_span_ps": 24.23
+        }
+      }
+    }
+  },
+  "ws4_macro_dc2_timing": {
+    "size": 4,
+    "top": "ws4_macro_array",
+    "dot_cycles": 2,
+    "latency": 12,
+    "macs_per_cycle": 16,
+    "macro_count": 4,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v3",
+    "area": {
+      "total_cell_um2": 30230.243,
+      "shell_cell_um2": 15436.054,
+      "macro_cell_um2": 14794.189,
+      "macro_die_um2": 29778.56,
+      "core_um2": 94928.544,
+      "die_um2": 109212.3648,
+      "groups_um2": {
+        "clock_tree": 674.397,
+        "macro_die": 29778.56,
+        "shell_logic": 4556.87,
+        "shell_registers": 10204.787
+      }
+    },
+    "static": {
+      "min_period_ps": 1510,
+      "ff_max_ps": 1331,
+      "in_max_ps": 394,
+      "in_min_ps": 1510,
+      "clk_pw_ps": 679,
+      "clock_load_ff": 2121.69,
+      "paths": {
+        "ff_max": {
+          "start": "u1204/Q",
+          "end": "u1077/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8669.6925,
+          "min_period_ps": 1331
+        },
+        "ff_min": {
+          "start": "u897/Q",
+          "end": "u870/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 312.2105
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u1195/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4803.4332,
+          "min_period_ps": 394
+        },
+        "input_min": {
+          "start": "a[6]",
+          "end": "u1145/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4245.2708,
+          "min_period_ps": 1510
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 325.15,
+      "macro_clk_late_ps": 327.45,
+      "macro_clk_skew_ps": 2.3,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.48,
+          "max_wire_ps": 0.56,
+          "rel_to_clk_span_ps": 2.32
+        },
+        "eval0": {
+          "min_wire_ps": 0.59,
+          "max_wire_ps": 0.66,
+          "rel_to_clk_span_ps": 2.32
+        },
+        "fast1": {
+          "min_wire_ps": 0.45,
+          "max_wire_ps": 0.51,
+          "rel_to_clk_span_ps": 2.31
+        },
+        "eval1": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.68,
+          "rel_to_clk_span_ps": 2.3
+        }
+      }
+    }
+  },
+  "ws8_macro_dc2_timing": {
+    "size": 8,
+    "top": "ws8_macro_array",
+    "dot_cycles": 2,
+    "latency": 17,
+    "macs_per_cycle": 64,
+    "macro_count": 16,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v3",
+    "area": {
+      "total_cell_um2": 99968.378,
+      "shell_cell_um2": 40791.622,
+      "macro_cell_um2": 59176.755,
+      "macro_die_um2": 119114.24,
+      "core_um2": 330042.7872,
+      "die_um2": 356694.72,
+      "groups_um2": {
+        "clock_tree": 1726.656,
+        "macro_die": 119114.24,
+        "shell_logic": 10558.877,
+        "shell_registers": 28506.09
+      }
+    },
+    "static": {
+      "min_period_ps": 1905,
+      "ff_max_ps": 1374,
+      "in_max_ps": -435,
+      "in_min_ps": 1905,
+      "clk_pw_ps": 1140,
+      "clock_load_ff": 6351.94,
+      "paths": {
+        "ff_max": {
+          "start": "u3173/Q",
+          "end": "u3012/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8626.9578,
+          "min_period_ps": 1374
+        },
+        "ff_min": {
+          "start": "m_r0_c2/dot_q[2]",
+          "end": "u2464/D",
+          "edge": "fall",
+          "slack_at_10ns_ps": 180.7168
+        },
+        "input_max": {
+          "start": "w_load",
+          "end": "m_r0_c7/w_load",
+          "edge": "fall",
+          "slack_at_10ns_ps": 5217.9705,
+          "min_period_ps": -435
+        },
+        "input_min": {
+          "start": "a[30]",
+          "end": "u1848/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4047.9291,
+          "min_period_ps": 1905
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 547.44,
+      "macro_clk_late_ps": 569.95,
+      "macro_clk_skew_ps": 22.51,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.29,
+          "max_wire_ps": 4.73,
+          "rel_to_clk_span_ps": 21.57
+        },
+        "eval0": {
+          "min_wire_ps": 0.5,
+          "max_wire_ps": 5.71,
+          "rel_to_clk_span_ps": 22.42
+        },
+        "fast1": {
+          "min_wire_ps": 0.12,
+          "max_wire_ps": 5.24,
+          "rel_to_clk_span_ps": 22.43
+        },
+        "eval1": {
+          "min_wire_ps": 0.18,
+          "max_wire_ps": 5.38,
+          "rel_to_clk_span_ps": 21.83
+        }
+      }
+    }
+  },
+  "macro_v6": {
+    "cell_um2": 3529.6352,
+    "core_um2": 6523.7568,
+    "die_um2": 7444.64,
+    "die_wh_um": [
+      78.2,
+      95.2
+    ],
+    "groups_um2": {
+      "boundary_ffs": 880.8448,
+      "clock_tree": 25.024,
+      "delay_cells": 160.1536,
+      "dot_logic": 1874.2976,
+      "pulse_trees": 75.072,
+      "relays": 344.08,
+      "weight_mux": 170.1632
+    },
+    "local_clk_ps": {
+      "early_ps": 216.4,
+      "late_ps": 226.07,
+      "skew_ps": 9.67
+    },
+    "l0_x_load_ff": [
+      2.524759,
+      11.155151
+    ],
+    "l1_x_load_ff": [
+      5.039752,
+      6.200927
+    ],
+    "opensta_min_n2_ps": 2210,
+    "opensta_intrinsic_ps": 2023,
+    "ngspice_1350_8w": {
+      "period_ps": 1350,
+      "dot_cycles": 3,
+      "read_ps": 3660,
+      "verdict": "pass",
+      "errors": {},
+      "read_margin_ps": [
+        687.5,
+        122.5
+      ],
+      "stage_d_margin_ps": [
+        33.584,
+        65.575
+      ],
+      "occupied_pj": 7.037985
+    },
+    "ngspice_1350_12w_stress": {
+      "period_ps": 1350,
+      "dot_cycles": 3,
+      "read_ps": 3660,
+      "verdict": "pass",
+      "errors": {},
+      "read_margin_ps": [
+        692.5,
+        122.5
+      ],
+      "stage_d_margin_ps": [
+        33.899,
+        108.415
+      ],
+      "occupied_pj": 6.35055
+    }
+  },
+  "ws4_macro_v6_dc2_2300": {
+    "top": "ws4_macro_array",
+    "size": 4,
+    "period_ps": 2300,
+    "latency": 12,
+    "dot_cycles": 2,
+    "macs_per_cycle": 16,
+    "cell_um2": 29539.581,
+    "core_um2": 94928.544,
+    "gmac_s": 6.9565217391304355,
+    "gmac_s_mm2_cell": 235.49832135839827,
+    "gmac_s_mm2_core": 73.2816647765127,
+    "mw": 32.96576065170136,
+    "pj_per_cycle": 75.82124949891312,
+    "pj_per_mac": 4.73882809368207,
+    "breakdown_pj": {
+      "shell_total": 37.6256,
+      "shell_seq": 23.4415,
+      "shell_clk": 10.8001,
+      "shell_comb": 3.384,
+      "macro_liberty": 31.3916,
+      "macro_seq": 9.3595,
+      "macro_clk": 2.4046,
+      "macro_comb": 19.6274,
+      "relay_intrinsic": 0.6743,
+      "relay_bias": 6.1297
+    },
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.bFbDIRh0"
+  },
+  "ws4_macro_v6_dc3_timing": {
+    "size": 4,
+    "top": "ws4_macro_array",
+    "dot_cycles": 3,
+    "latency": 13,
+    "macs_per_cycle": 16,
+    "macro_count": 4,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v6",
+    "area": {
+      "total_cell_um2": 29751.034,
+      "shell_cell_um2": 15632.493,
+      "macro_cell_um2": 14118.541,
+      "macro_die_um2": 29778.56,
+      "core_um2": 94928.544,
+      "die_um2": 109212.3648,
+      "groups_um2": {
+        "clock_tree": 650.624,
+        "macro_die": 29778.56,
+        "shell_logic": 4694.502,
+        "shell_registers": 10287.366
+      }
+    },
+    "static": {
+      "min_period_ps": 1431,
+      "ff_max_ps": 1227,
+      "in_max_ps": 99,
+      "in_min_ps": 1431,
+      "clk_pw_ps": 694,
+      "clock_load_ff": 2018.76,
+      "paths": {
+        "ff_max": {
+          "start": "u1210/Q",
+          "end": "u1075/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8773.366,
+          "min_period_ps": 1227
+        },
+        "ff_min": {
+          "start": "u862/Q",
+          "end": "u837/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 252.437
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u1196/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4950.7665,
+          "min_period_ps": 99
+        },
+        "input_min": {
+          "start": "a[6]",
+          "end": "u1151/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4284.7317,
+          "min_period_ps": 1431
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 449.88,
+      "macro_clk_late_ps": 456.27,
+      "macro_clk_skew_ps": 6.39,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.28,
+          "max_wire_ps": 0.37,
+          "rel_to_clk_span_ps": 6.48
+        },
+        "eval0": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.76,
+          "rel_to_clk_span_ps": 6.36
+        },
+        "fast1": {
+          "min_wire_ps": 0.36,
+          "max_wire_ps": 0.41,
+          "rel_to_clk_span_ps": 6.38
+        },
+        "eval1": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.7,
+          "rel_to_clk_span_ps": 6.42
+        }
+      }
+    }
+  },
+  "ws4_macro_v6_dc2_timing": {
+    "size": 4,
+    "top": "ws4_macro_array",
+    "dot_cycles": 2,
+    "latency": 12,
+    "macs_per_cycle": 16,
+    "macro_count": 4,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v6",
+    "area": {
+      "total_cell_um2": 29539.581,
+      "shell_cell_um2": 15421.04,
+      "macro_cell_um2": 14118.541,
+      "macro_die_um2": 29778.56,
+      "core_um2": 94928.544,
+      "die_um2": 109212.3648,
+      "groups_um2": {
+        "clock_tree": 625.6,
+        "macro_die": 29778.56,
+        "shell_logic": 4590.653,
+        "shell_registers": 10204.787
+      }
+    },
+    "static": {
+      "min_period_ps": 1440,
+      "ff_max_ps": 1378,
+      "in_max_ps": 378,
+      "in_min_ps": 1440,
+      "clk_pw_ps": 682,
+      "clock_load_ff": 1937.72,
+      "paths": {
+        "ff_max": {
+          "start": "u1203/Q",
+          "end": "u1044/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8622.8349,
+          "min_period_ps": 1378
+        },
+        "ff_min": {
+          "start": "u985/Q",
+          "end": "u952/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 285.8042
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u1186/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4811.1457,
+          "min_period_ps": 378
+        },
+        "input_min": {
+          "start": "a[6]",
+          "end": "u1145/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4280.3876,
+          "min_period_ps": 1440
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 446.31,
+      "macro_clk_late_ps": 447.63,
+      "macro_clk_skew_ps": 1.32,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.28,
+          "max_wire_ps": 0.5,
+          "rel_to_clk_span_ps": 1.34
+        },
+        "eval0": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.77,
+          "rel_to_clk_span_ps": 1.26
+        },
+        "fast1": {
+          "min_wire_ps": 0.36,
+          "max_wire_ps": 0.41,
+          "rel_to_clk_span_ps": 1.27
+        },
+        "eval1": {
+          "min_wire_ps": 0.67,
+          "max_wire_ps": 0.67,
+          "rel_to_clk_span_ps": 1.32
+        }
+      }
+    }
+  },
+  "ws8_macro_v6_dc2_2300": {
+    "top": "ws8_macro_array",
+    "size": 8,
+    "period_ps": 2300,
+    "latency": 17,
+    "dot_cycles": 2,
+    "macs_per_cycle": 64,
+    "cell_um2": 97159.434,
+    "core_um2": 330042.7872,
+    "gmac_s": 27.826086956521742,
+    "gmac_s_mm2_cell": 286.39614097095034,
+    "gmac_s_mm2_core": 84.31054407397072,
+    "mw": 107.137957083129,
+    "pj_per_cycle": 246.41730129119668,
+    "pj_per_mac": 3.850270332674948,
+    "breakdown_pj": {
+      "shell_total": 101.5456,
+      "shell_seq": 63.8,
+      "shell_clk": 30.919,
+      "shell_comb": 6.8266,
+      "macro_liberty": 117.0638,
+      "macro_seq": 37.231,
+      "macro_clk": 9.6185,
+      "macro_comb": 70.2143,
+      "relay_intrinsic": 2.5877,
+      "relay_bias": 25.2202
+    },
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.TeZC67m5"
+  },
+  "ws8_macro_v6_dc3_timing": {
+    "size": 8,
+    "top": "ws8_macro_array",
+    "dot_cycles": 3,
+    "latency": 18,
+    "macs_per_cycle": 64,
+    "macro_count": 16,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v6",
+    "area": {
+      "total_cell_um2": 97522.282,
+      "shell_cell_um2": 41048.118,
+      "macro_cell_um2": 56474.163,
+      "macro_die_um2": 119114.24,
+      "core_um2": 330042.7872,
+      "die_um2": 356694.72,
+      "groups_um2": {
+        "clock_tree": 1601.536,
+        "macro_die": 119114.24,
+        "shell_logic": 10879.184,
+        "shell_registers": 28567.398
+      }
+    },
+    "static": {
+      "min_period_ps": 1871,
+      "ff_max_ps": 1259,
+      "in_max_ps": -80,
+      "in_min_ps": 1871,
+      "clk_pw_ps": 819,
+      "clock_load_ff": 5958.93,
+      "paths": {
+        "ff_max": {
+          "start": "u3146/Q",
+          "end": "u2612/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 8741.841,
+          "min_period_ps": 1259
+        },
+        "ff_min": {
+          "start": "m_r0_c7/dot_q[2]",
+          "end": "u1946/D",
+          "edge": "fall",
+          "slack_at_10ns_ps": 218.9593
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u3142/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 5040.3197,
+          "min_period_ps": -80
+        },
+        "input_min": {
+          "start": "a[23]",
+          "end": "u1853/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4064.6566,
+          "min_period_ps": 1871
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 679.47,
+      "macro_clk_late_ps": 685.76,
+      "macro_clk_skew_ps": 6.29,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.1,
+          "max_wire_ps": 4.13,
+          "rel_to_clk_span_ps": 8.56
+        },
+        "eval0": {
+          "min_wire_ps": 0.45,
+          "max_wire_ps": 5.5,
+          "rel_to_clk_span_ps": 10.1
+        },
+        "fast1": {
+          "min_wire_ps": 0.09,
+          "max_wire_ps": 3.82,
+          "rel_to_clk_span_ps": 8.48
+        },
+        "eval1": {
+          "min_wire_ps": 0.32,
+          "max_wire_ps": 5.81,
+          "rel_to_clk_span_ps": 10.55
+        }
+      }
+    }
+  },
+  "ws8_macro_v6_dc2_timing": {
+    "size": 8,
+    "top": "ws8_macro_array",
+    "dot_cycles": 2,
+    "latency": 17,
+    "macs_per_cycle": 64,
+    "macro_count": 16,
+    "macro_dir": "/home/zeb/Desktop/WavePipe/wave-physical/build/ws4_macro/macro_v6",
+    "area": {
+      "total_cell_um2": 97159.434,
+      "shell_cell_um2": 40685.27,
+      "macro_cell_um2": 56474.163,
+      "macro_die_um2": 119114.24,
+      "core_um2": 330042.7872,
+      "die_um2": 356694.72,
+      "groups_um2": {
+        "clock_tree": 1601.536,
+        "macro_die": 119114.24,
+        "shell_logic": 10581.398,
+        "shell_registers": 28502.336
+      }
+    },
+    "static": {
+      "min_period_ps": 1897,
+      "ff_max_ps": 1273,
+      "in_max_ps": -462,
+      "in_min_ps": 1897,
+      "clk_pw_ps": 1007,
+      "clock_load_ff": 5984.94,
+      "paths": {
+        "ff_max": {
+          "start": "u3172/Q",
+          "end": "u2994/D",
+          "edge": "fall",
+          "slack_at_10ns_ps": 8727.3886,
+          "min_period_ps": 1273
+        },
+        "ff_min": {
+          "start": "m_r1_c3/dot_q[2]",
+          "end": "u2350/D",
+          "edge": "fall",
+          "slack_at_10ns_ps": 216.8091
+        },
+        "input_max": {
+          "start": "rst",
+          "end": "u3150/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 5231.207,
+          "min_period_ps": -462
+        },
+        "input_min": {
+          "start": "a[26]",
+          "end": "u1844/D",
+          "edge": "rise",
+          "slack_at_10ns_ps": 4051.6883,
+          "min_period_ps": 1897
+        }
+      }
+    },
+    "macro_skew": {
+      "macro_clk_early_ps": 679.17,
+      "macro_clk_late_ps": 693.48,
+      "macro_clk_skew_ps": 14.31,
+      "pulse_pins": {
+        "fast0": {
+          "min_wire_ps": 0.11,
+          "max_wire_ps": 4.32,
+          "rel_to_clk_span_ps": 18.34
+        },
+        "eval0": {
+          "min_wire_ps": 0.65,
+          "max_wire_ps": 5.3,
+          "rel_to_clk_span_ps": 18.95
+        },
+        "fast1": {
+          "min_wire_ps": 0.09,
+          "max_wire_ps": 3.98,
+          "rel_to_clk_span_ps": 16.98
+        },
+        "eval1": {
+          "min_wire_ps": 0.32,
+          "max_wire_ps": 5.11,
+          "rel_to_clk_span_ps": 18.53
+        }
+      }
+    }
+  }
+}

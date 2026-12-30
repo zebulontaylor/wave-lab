@@ -1,0 +1,42 @@
+{
+  "words": [
+    4211198556,
+    2959007432,
+    2512048501,
+    1160075671,
+    4089715481,
+    2929227119,
+    402652741,
+    2048209145
+  ],
+  "roots_ps": [
+    200,
+    1200,
+    2200,
+    3200,
+    4200,
+    5200,
+    6200,
+    7200
+  ],
+  "stop_ps": 9600,
+  "traces": {
+    "original": {
+      "deck_sha256": "b1474b59c25849114383c3c6b49ea750cca4e8380651b3248caa6456656196d2",
+      "payload_sha256": "3d5e010e9e9cc29c22b4c67b24225e7a3ae087dee04f1579257d2c4da74ad5a9",
+      "samples": 2072
+    },
+    "repair": {
+      "deck_sha256": "5ef0ff35a4ba4e3234f6cfd2e889b2ef1e38213711f9822a7b19754ce17431df",
+      "payload_sha256": "cf0e5a4207e75182024ba55921da8b944a4001937cd4c3238ebe6262e9033aa1",
+      "samples": 2072
+    }
+  },
+  "includes_sha256": {
+    "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633",
+    "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+    "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+    "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d"
+  },
+  "source_csv_sha256": "625b2b066fa06c4d4396da80927117131e2fa6c5efad7d9344f87988b0150771"
+}

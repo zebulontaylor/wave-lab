@@ -1,5 +1,7 @@
 # WavePipe lab
 
+The [4×4 weight-stationary array](reports/ws4/README.md) compares registers at every PE, at 2×2 and 4×4 group boundaries, and inside pipelined column dots.
+
 The [signed INT8 systolic array](reports/int8/fast24/README.md) compares registered and single-rail multipliers in 2×2 arrays with 24-bit sums. Two lanes accept independent matrix streams at 1.6 ns between launches. Run `make int8-check` to verify the RTL and saved comparisons offline.
 
 To [compile a surfing block from registered RTL](examples/surf_block/README.md),
@@ -78,6 +80,18 @@ Keep the adjacent revision files for automatic refresh of Pareto and surfing pag
 After changing the circuit evidence, use `make record-views` to recompute
 both [comparison archives](reports/pareto/README.md) and rebuild the pages.
 The HTML files also work on their own.
+
+### Compare arrival times across a logic tree
+
+The [latency study](reports/dispersion/README.md) follows individual
+signals through dot products and signed multipliers. It compares surfing,
+wave pipelines, registers and combinations of the three. Each plot shows
+which signals contribute to the timing range.
+
+Run `make dispersion-check` to verify the saved tables. With NumPy and
+Matplotlib installed, `make dispersion-view` creates the interactive
+`build/dispersion.html` and the captioned figures in
+`build/dispersion/timing-dispersion.pdf`.
 
 ### Follow a traveling timing pulse
 

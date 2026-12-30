@@ -1,0 +1,56 @@
+[
+  {
+    "corner": "tt_025C_1v80",
+    "passed": true,
+    "clk_skew_ps": 34.6,
+    "shell_ff_max_ps": 1178.0,
+    "csa_arr_ps": 6346.9,
+    "s0_su_m_ps": 240.4,
+    "s1_su_m_ps": 381.6,
+    "pw_m_ps": 134.9,
+    "wtog_m_ps": 416.6,
+    "t_lo_ps": 1444.3,
+    "t_hi_ps": 1760.9,
+    "band_ratio": 1.219,
+    "capture_cycles": 5,
+    "front": [
+      {
+        "setup_ps": 284.25000000000045,
+        "hold_floor_ps": 1251.1409999999996,
+        "pulse_margin_ps": 163.95500000000007,
+        "data_ps": [
+          412.4960000000001,
+          1104.466
+        ],
+        "close_ps": 1643.6369999999997
+      },
+      {
+        "setup_ps": 44.74800000000005,
+        "hold_floor_ps": 1221.5030000000002,
+        "pulse_margin_ps": 164.64199999999997,
+        "data_ps": [
+          1737.5929999999998,
+          2646.564
+        ],
+        "close_ps": 2939.096
+      }
+    ],
+    "slot": 1,
+    "next_select_ps": 1308.9,
+    "bank0_hold_ps": 1444.3,
+    "bank1_hold_ps": 1360.5,
+    "capture_ps": 1289.4,
+    "earliest_data_ps": [
+      2937.8,
+      4580.0
+    ],
+    "latest_data_ps": [
+      3886.7,
+      5282.2
+    ],
+    "latest_close_ps": [
+      4362.2,
+      5920.5
+    ]
+  }
+]

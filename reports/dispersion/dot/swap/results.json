@@ -1,0 +1,100 @@
+{
+  "period_ps": 1000,
+  "supply_v": 1.8,
+  "corner": "tt",
+  "inputs": [
+    0,
+    4294967295,
+    3690659773,
+    1313615414,
+    0,
+    4294967295,
+    4160684775,
+    3083770367
+  ],
+  "answers": [
+    0,
+    900,
+    655,
+    288,
+    0,
+    900,
+    329,
+    552
+  ],
+  "runs": {
+    "swap_a": {
+      "deck_sha256": "3a8478c4a1a6d405d3545e8a84a4597fcd00728a868225e8926c4f7e2702099d",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "59b60caec96235120eeccc5bcd2e5aca52818bbbb019ddd2cdd27167cb09da0c",
+      "samples": 2072,
+      "ngspice": "ngspice-45.2",
+      "step_ps": 5,
+      "assisted": 441,
+      "read_ps": 2000,
+      "stored": [
+        0,
+        900,
+        655,
+        32,
+        0,
+        900,
+        329,
+        808
+      ],
+      "read_errors": [
+        3,
+        7
+      ],
+      "failures": {
+        "runt": 2
+      },
+      "first_bad_level": 15,
+      "tile_check": "n474 runt or incomplete pulse",
+      "passed": false
+    },
+    "swap_b": {
+      "deck_sha256": "20a593f615a311c55ea25adcb329d2248ac5225b08f4488dbe7bb674d28f8d3e",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "0c31f2649c9973b46679c06f3d52dc742e4e41d029b432d50cd47c79af6a3e3b",
+      "samples": 2072,
+      "ngspice": "ngspice-45.2",
+      "step_ps": 5,
+      "assisted": 441,
+      "read_ps": 2000,
+      "stored": [
+        0,
+        900,
+        655,
+        32,
+        0,
+        900,
+        329,
+        808
+      ],
+      "read_errors": [
+        3,
+        7
+      ],
+      "failures": {
+        "runt": 2
+      },
+      "first_bad_level": 15,
+      "tile_check": "n474 runt or incomplete pulse",
+      "passed": false
+    }
+  },
+  "pulse_table_sha256": "a2ce54c700dbba30a332d5eeb89970086a7f72bc75c8804fe84d423131f90079"
+}

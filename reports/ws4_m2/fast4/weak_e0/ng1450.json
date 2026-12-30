@@ -1,0 +1,122 @@
+{
+  "verdict": "pass",
+  "n_corner": "tt",
+  "p_corner": "tt",
+  "vdd": 1.8,
+  "temp_c": 25,
+  "rc_scale": 1.0,
+  "ocv_dvth_v": 0.0,
+  "periods_ps": [
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0,
+    1450.0
+  ],
+  "clk_ins_ps": 577.9,
+  "capture_cycles": 5,
+  "expected_dots": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_setup": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_hold": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "min_csa_setup_slack_ps": 120.4,
+  "w_out": {
+    "expected": 1,
+    "observed": 1
+  },
+  "e0_peak_v": 1.7427,
+  "e1_peak_v": 1.8779,
+  "g1_peaks_v": [
+    1.8457,
+    1.8516
+  ],
+  "e0_min_width_ps": 200.6,
+  "e1_min_width_ps": 255.0,
+  "g1_pulse_counts": [
+    7,
+    6
+  ],
+  "g1_slots": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "dot_pj_per_dot": 12.5321,
+  "gen_pj_total": 5.1521,
+  "cts_pj_total": 1.1225,
+  "amort4_pj_per_dot": 14.1007,
+  "amort4_pj_per_mac": 3.5252,
+  "amort8_pj_per_dot": 13.3164,
+  "amort8_pj_per_mac": 3.3291,
+  "wire_stats": {
+    "top": {
+      "resistors": 55,
+      "ground_caps": 59,
+      "coupling_caps": 49,
+      "internal_nodes": 30,
+      "ground_ff": 221.079752,
+      "coupling_ff": 59.237023
+    },
+    "gen": {
+      "resistors": 171,
+      "ground_caps": 206,
+      "coupling_caps": 164,
+      "internal_nodes": 57,
+      "ground_ff": 64.636378,
+      "coupling_ff": 23.773389
+    },
+    "dot": {
+      "resistors": 1681,
+      "ground_caps": 1974,
+      "coupling_caps": 2351,
+      "internal_nodes": 603,
+      "ground_ff": 1039.683298,
+      "coupling_ff": 340.977823
+    }
+  },
+  "errors": [],
+  "samples_sha256": "bc9a3360c35c04f55dee272b1c0a65bcb7eb8fbef0b879d6fb4ca008e54cc45b"
+}

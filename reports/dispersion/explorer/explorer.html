@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Latency spread through logic</title>
+  <style>
+    :root {
+      --ink: #142c46;
+      --muted: #455e73;
+      --rule: #cbd5de;
+      --surf: #00796b;
+      --wave: #28549b;
+      --sparse: #ba561d;
+      --register: #76449a;
+      font: 17px/1.35 "STIX Two Text", "STIX", "Times New Roman", "Liberation Serif", Times, serif;
+      color: var(--ink);
+      background: white;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 1340px; margin: auto; padding: 10px clamp(12px, 3vw, 42px) 24px }
+    h2, p, figure { margin: 0 }
+    h2 { font-size: 1.04rem; font-weight: 400 }
+    p { color: var(--muted); font-size: .94rem; max-width: 86ch }
+    button, select, input { font: inherit; color: var(--ink); accent-color: var(--wave) }
+    button, select, input[type=number] { cursor: pointer }
+    :focus-visible { outline: 3px solid #0056ad; outline-offset: 3px }
+    nav { display: flex; flex-wrap: wrap; gap: 3px 14px; border-bottom: 1px solid var(--rule) }
+    button {
+      padding: 9px 0; border: none; border-bottom: 3px solid transparent;
+      background: none; font-size: .953rem; color: var(--muted)
+    }
+    button[aria-pressed=true] { border-color: var(--ink); color: var(--ink) }
+    button:hover { color: #28549b }
+    #settings, #legend, #scrub { display: flex; align-items: center; flex-wrap: wrap }
+    #settings { gap: 10px 22px; margin: 11px 0 8px }
+    #settings:has(.case) { column-gap: 11px }
+    #settings label { display: flex; gap: 8px; font-size: .93rem; align-items: center; color: var(--muted) }
+    select, input[type=number] {
+      background: white; color: var(--ink); height: 34px; padding: 4px 8px;
+      border: 1px solid #a9b9c8; border-radius: 3px; font-size: .95rem
+    }
+    input[type=number] { width: 84px }
+    #context { max-width: none; font-size: .9rem }
+    #legend { gap: 7px 22px; margin: 10px 0 8px; font-size: .93rem }
+    .key { display: inline-flex; align-items: center; gap: 8px }
+    .key::before {
+      content: ''; width: 26px; height: 10px; background: var(--color);
+      box-shadow: inset 0 0 0 5px #ffffffc4; border-block: 2px solid var(--color)
+    }
+    .key.line::before {
+      height: 0; border-bottom: 0; border-top: 2px solid var(--color);
+      background: none; box-shadow: none
+    }
+    .key.limit::before { border-top-style: dashed }
+    #fork-status { max-width: none; margin: 9px 0 0 }
+    .wave { --color: var(--wave) }
+    .surf { --color: var(--surf) }
+    .sparse { --color: var(--sparse) }
+    .register { --color: var(--register) }
+    .original { --color: #aa3140 }
+    .grounded { --color: #4b6173 }
+    .fanout { --color: #476c27 }
+    .cutoff { --color: #83502d }
+    .cut10 { --color: #953f68 }
+    .cut10logic { --color: #16708e }
+    .shuffled { --color: #866414 }
+    #settings .case { color: var(--color); gap: 4px; cursor: pointer }
+    .case input { margin: 0; accent-color: var(--color); width: 16px; height: 16px }
+    #settings .case:has(input:not(:checked)) { color: var(--muted) }
+    #xor label { display: inline-flex; align-items: center; gap: 9px; margin: 8px 0 }
+    #answer { font-size: .91rem; margin-left: 12px }
+    #guards table { margin-top: 8px }
+    #plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+    #plots > div { border-top: 1px solid var(--rule); padding: 10px 6px 4px }
+    figcaption { font-size: .93rem; line-height: 1.4; color: var(--muted); margin: 6px 0 0 }
+    figcaption i + span { margin-right: .6em }
+    h2 i, figcaption i { color: var(--ink) }
+    svg {
+      display: block; width: 100%; height: clamp(255px, 25vw, 315px);
+      cursor: crosshair; touch-action: pan-y; user-select: none
+    }
+    svg text { font-size: 14px; fill: var(--muted); font-variant-numeric: tabular-nums }
+    svg .grid { stroke: #dfe6ed; stroke-width: 1 }
+    svg .zero { stroke: #8c9dac; stroke-dasharray: 4 3 }
+    svg .axis { stroke: #92a5b6 }
+    svg .edge { stroke: var(--color); stroke-width: 1.8; fill: none; stroke-linejoin: round }
+    svg .band { fill: var(--color); fill-opacity: .18 }
+    svg .gap { stroke-dasharray: 3 4 }
+    svg .paired { stroke-dasharray: 6 4 }
+    #measures { display: flex; gap: 8px 18px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; margin-top: 6px }
+    #measures span::before {
+      display: inline-block; content: ""; width: 24px; vertical-align: middle; margin-right: 6px;
+      border-top: 2px solid var(--muted)
+    }
+    #measures span:last-child::before { border-top-style: dashed }
+    svg .marker { fill: var(--color); stroke: white; stroke-width: 1.5 }
+    svg .cursor { stroke: #364a60; stroke-width: 1; stroke-dasharray: 4 3 }
+    #content.words svg { cursor: auto }
+    svg .word-edge { fill: white; stroke: var(--color); stroke-width: 1.4 }
+    svg .word-edge.final { fill: var(--color) }
+    #events table { margin-top: 8px }
+    #events tbody th { color: var(--ink) }
+    #events tbody th::before { display: none }
+    #events td span { display: inline-block; white-space: nowrap; margin-left: .6em; color: var(--muted) }
+    #events td .final { color: var(--ink); font-weight: 600 }
+    #scrub { gap: 16px; padding-block: 9px 4px; font-size: .94rem }
+    #position { flex: 1; min-width: 80px; margin: 0; height: 30px; cursor: ew-resize }
+    #current { font-variant-numeric: tabular-nums }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .96rem }
+    th, td { padding: 6px; text-align: right; border-bottom: 1px solid var(--rule) }
+    th { font-weight: 400; color: var(--muted) }
+    thead th { font-size: .91rem; border-top: 1px solid var(--rule) }
+    th:first-child { padding-left: 0; text-align: left }
+    th:last-child, td:last-child { padding-right: 0 }
+    tbody th { color: var(--color) }
+    td small { margin-left: .45em; color: var(--muted); white-space: nowrap }
+    tbody th::before {
+      display: inline-block; content: ''; width: .58em; height: .58em;
+      background: var(--color); margin-right: .5em; border-radius: 50%
+    }
+    #note { margin: 12px 0; max-width: 100ch }
+    #note:empty { display: none }
+    .negative { color: #9a2c1c }
+    #bits { padding-top: 0 }
+    #bits label { display: inline-flex; align-items: center; gap: 9px; margin: 8px 0 }
+    #bits summary { padding-top: 8px }
+    .warning { color: #843a0d; border-left: 3px solid var(--sparse); padding-left: 12px }
+    details { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 10px }
+    summary { cursor: pointer }
+    details p { margin-top: 10px }
+    code { overflow-wrap: anywhere; font-size: .88em }
+    [hidden] { display: none !important }
+    @media (max-width: 820px) {
+      #plots { grid-template-columns: minmax(0, 1fr) }
+      svg { height: 250px }
+      #settings { gap: 12px 14px }
+      main { padding-top: 8px }
+      nav { gap: 1px 15px }
+    }
+    @media (max-width: 530px) {
+      nav { gap: 0 13px }
+      button, #legend { font-size: .84rem }
+      #plots > div { padding: 10px 6px 6px }
+      h2 { font-size: .97rem }
+      table, thead th { font-size: .78rem }
+      th, td { padding: 7px 2px }
+      tbody th { overflow-wrap: anywhere }
+      #readout th:first-child { min-width: 40px }
+      #readout th:last-child { max-width: 72px }
+      #content.words #readout th:first-child { min-width: 48px; overflow-wrap: normal }
+      #content.words #readout td { font-size: .76rem }
+      #xor table, #xor thead th { font-size: .72rem }
+      #xor th, #xor td { padding-inline: 1px }
+      tbody th::before { display: none }
+      td small { display: block; margin: 0 }
+      #settings { margin-top: 12px }
+      #settings label { font-size: .86rem; gap: 6px }
+      select, input[type=number] { font-size: .86rem }
+      #scrub { font-size: .86rem; gap: 10px }
+      #legend { gap: 5px 15px }
+      svg text { font-size: 12px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Experiment">
+      <button type="button" data-view="pulse" aria-pressed="true">Pulsed dot</button>
+      <button type="button" data-view="replay" aria-pressed="false">Launch shift</button>
+      <button type="button" data-view="dot" aria-pressed="false">Routed dot</button>
+      <button type="button" data-view="words" aria-pressed="false">D transitions</button>
+      <button type="button" data-view="fork" aria-pressed="false">Carry forks</button>
+      <button type="button" data-view="adder" aria-pressed="false">Adder</button>
+      <button type="button" data-view="routed" aria-pressed="false">Parity</button>
+      <button type="button" data-view="chain" aria-pressed="false">AND chain</button>
+      <button type="button" data-view="bounds" aria-pressed="false">Surfing vs wave</button>
+      <button type="button" data-view="sparse" aria-pressed="false">Assist spacing</button>
+    </nav>
+    <div id="settings" role="group" aria-label="Comparison settings"></div>
+    <p id="context"></p>
+    <div id="content">
+    <div id="legend"></div>
+    <figure>
+      <div id="plots">
+        <div>
+          <h2 id="band-title"><i>a)</i> <span></span></h2>
+          <svg id="bands" role="img" aria-labelledby="band-title" aria-describedby="part-a"></svg>
+        </div>
+        <div>
+          <h2 id="spread-title"><i>b)</i> <span></span></h2>
+          <svg id="widths" role="img" aria-labelledby="spread-title" aria-describedby="part-b"></svg>
+          <div id="measures"><span>Joint spread</span><span>Largest paired shift</span></div>
+        </div>
+      </div>
+      <figcaption><i>a)</i> <span id="part-a"></span> <i>b)</i> <span id="part-b"></span></figcaption>
+    </figure>
+    <div id="scrub">
+      <label id="current" for="position"></label>
+      <input id="position" type="range" min="0" value="36">
+    </div>
+    <table aria-label="Timing at the selected point in picoseconds">
+      <thead><tr id="columns"></tr></thead>
+      <tbody id="readout"></tbody>
+    </table>
+    <p id="note"></p>
+    <p id="fork-status" hidden></p>
+    <details id="events" hidden>
+      <summary>Edges by bit</summary>
+      <table aria-label="D transitions in time order, in picoseconds">
+        <thead><tr id="event-columns"></tr></thead>
+        <tbody id="event-readout"></tbody>
+      </table>
+    </details>
+    <details id="xor" hidden>
+      <summary>Bit 8 at XOR 474</summary>
+      <label>Launch <select id="launch"></select></label><span id="answer"></span>
+      <table aria-label="XOR 474 and stored result">
+        <thead>
+          <tr>
+            <th scope="col">Schedule</th>
+            <th scope="col">Skew (ps)</th>
+            <th scope="col">Overlap (ps)</th>
+            <th scope="col">Peak (V)</th>
+            <th scope="col">Pulse</th>
+            <th scope="col">Stored sum</th>
+          </tr>
+        </thead>
+        <tbody id="xor-readout"></tbody>
+      </table>
+    </details>
+    <details id="guards" hidden>
+      <summary>Guard failures and clipped inputs</summary>
+      <table aria-label="Word counts by launch offset">
+        <thead>
+          <tr>
+            <th scope="col">Schedule</th>
+            <th scope="col">Words</th>
+            <th scope="col">−35 ps</th>
+            <th scope="col">0 ps</th>
+            <th scope="col">+35 ps</th>
+          </tr>
+        </thead>
+        <tbody id="guards-readout"></tbody>
+      </table>
+    </details>
+    <details id="bits" hidden>
+      <summary>Output bit timing</summary>
+      <label>Result bit <select id="bit"></select></label>
+      <table aria-label="Capture limits and slack in picoseconds">
+        <thead>
+          <tr>
+            <th scope="col">Layout</th>
+            <th scope="col">Earliest capture (ps)</th>
+            <th scope="col">Latest capture (ps)</th>
+            <th scope="col">Setup slack (ps)</th>
+            <th scope="col">Hold slack (ps)</th>
+          </tr>
+        </thead>
+        <tbody id="bit-readout"></tbody>
+      </table>
+    </details>
+    <details>
+      <summary>Method</summary>
+      <div id="details"></div>
+    </details>
+    </div>
+    <noscript>Enable JavaScript to inspect the embedded timing data.</noscript>
+  </main>
+  <script>
+    const data = /* DATA */;
+    /* WORDS */
+    /* SCRIPT */
+  </script>
+</body>
+</html>

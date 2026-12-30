@@ -1,0 +1,287 @@
+{
+  "cases": [
+    {
+      "style": "direct",
+      "stream": "standard",
+      "gate": "flight_direct_standard_sr58j8hh",
+      "run": "run.sIvhExDL",
+      "status": 0,
+      "trace_sha256": "dcf59d544f2019aa6c662d2db96b09579bdce49b64169a3a2838aafef039949c",
+      "report_sha256": "d7785a94d3c5756411147ae68b22579c66a8fa35853260dc928342c91beac57d",
+      "manifest_sha256": "ee8b574fd7b8cfcebaf6a3a3dfef32ec3dc6aacedbe9867c30767f2e1aa205a8",
+      "events": 5436022,
+      "pins": 1104,
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51202442,
+          52860353,
+          54202442,
+          55860353
+        ],
+        "first_capture_fs": 56633664,
+        "overlap_fs": 773311
+      }
+    },
+    {
+      "style": "direct_slow",
+      "stream": "standard",
+      "gate": "flight_direct_slow_standard_sr58j8hh",
+      "run": "run.J8o1NWZx",
+      "status": 0,
+      "trace_sha256": "ccd24aa26946a8b92e79498c77b71df3ace0c7233c73c3f520043bc6205fb3ab",
+      "report_sha256": "0cae7deca13bcad2707f103f5031643591d2c24debec64840cea0c6480471a6a",
+      "manifest_sha256": "419e9907dbfe95d27ff299b14237159acee7c0112f43e293d618e114d49f5039",
+      "events": 5436022,
+      "pins": 1104,
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51202442
+        ],
+        "first_capture_fs": 58633664,
+        "overlap_fs": 7431222
+      }
+    },
+    {
+      "style": "hybrid",
+      "stream": "standard",
+      "gate": "flight_hybrid_standard_okvpcwoi",
+      "run": "run.ntafgCsf",
+      "status": 0,
+      "trace_sha256": "aa52e19e162cce9936dd65633abafb4ad696e101ac658fc42dbe42266a0b702e",
+      "report_sha256": "ac880024f7b1ef52587bb19c174c674081900b1fd2ec312ada99d002a7265270",
+      "manifest_sha256": "93d572a4e30522f2424c7de840b9ad4870c0ace2feac1085c7110c77343de8ca",
+      "events": 6209298,
+      "pins": 1272,
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51251856,
+          52862479,
+          54251856,
+          55862479
+        ],
+        "first_capture_fs": 56739214,
+        "overlap_fs": 876735
+      }
+    },
+    {
+      "style": "hybrid_slow",
+      "stream": "standard",
+      "gate": "flight_hybrid_slow_standard_okvpcwoi",
+      "run": "run.gsEU4irg",
+      "status": 0,
+      "trace_sha256": "97843996cd4bcabdc7b637d018a2dea4f82edd146406b329749d800f42c22530",
+      "report_sha256": "93fb8e0baf1d757d8762121d7a4f8f12c53a75376bb2b070532dca90d01074bc",
+      "manifest_sha256": "7370b9faeb82d2acf21b4be5f4c17889568d171e53819926de77c2e6fdc70979",
+      "events": 6209298,
+      "pins": 1272,
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51251856,
+          59362479
+        ],
+        "first_capture_fs": 66739214,
+        "overlap_fs": 7376735
+      }
+    },
+    {
+      "style": "registered",
+      "stream": "standard",
+      "gate": "flight_registered_standard_sr58j8hh",
+      "run": "run.aW6xZuuw",
+      "status": 0,
+      "trace_sha256": "41f3a18ad72a6b14ccfa258d249962a381586cf5b6f6abb05c5e2b650120d5f1",
+      "report_sha256": "2498b4baac8f21d929b889371476e026d43c3a7c18fe9ab2de5cd560450a4459",
+      "manifest_sha256": "800d04912c68ca77d0edac7560c7a10e56ae4de49f7de29134f9c69209016f79",
+      "events": 8306212,
+      "pins": 1768,
+      "sdf": "ebb35d582199465048b4f505d4e027ca28a2bad994c6f16eddeeba9b94d1114c",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51516785,
+          53542937,
+          55076785,
+          57102937
+        ],
+        "first_capture_fs": 57969701,
+        "overlap_fs": 866764
+      }
+    },
+    {
+      "style": "registered_slow",
+      "stream": "standard",
+      "gate": "flight_registered_slow_standard_sr58j8hh",
+      "run": "run.taDPOWIe",
+      "status": 0,
+      "trace_sha256": "cd3e95c3d03985433ccf182b01740286b006b493072e5287313f9204212084df",
+      "report_sha256": "ad07bdf93a2ce0c9c92fea71954af19393bad9a9bba9198ca9812392a0f4c1ab",
+      "manifest_sha256": "23d347731df63097ca22e457954403f32b1ae603fb46aea9cd0ab60bbd6b4891",
+      "events": 8306212,
+      "pins": 1768,
+      "sdf": "ebb35d582199465048b4f505d4e027ca28a2bad994c6f16eddeeba9b94d1114c",
+      "words_sha256": "62a55ca969bf8a0210f1cc861459902bb187745e4eaf594cba59a48da514d97d",
+      "fill": {
+        "last_launch_q_fs": [
+          51516785,
+          59762937,
+          67516785,
+          75762937
+        ],
+        "first_capture_fs": 82849701,
+        "overlap_fs": 7086764
+      }
+    },
+    {
+      "style": "direct",
+      "stream": "stress",
+      "gate": "flight_direct_stress_x7zlg0d5",
+      "run": "run.EomF1xgy",
+      "status": 0,
+      "trace_sha256": "9aefc7be4ec18ef14f0bb30c495ac49350f86a3a89ea323cd142cfb4bfd6bfa2",
+      "report_sha256": "f6d393a3159df0a36f9874a9005ce2bbf689fedbde69675a9cc599b5ea588026",
+      "manifest_sha256": "fb51e69413018c6329372c6cd6f6eb968a4abc3e8570cecb585581f2a55bef72",
+      "events": 5225087,
+      "pins": 1104,
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51202442,
+          52860353,
+          54202442,
+          55860353
+        ],
+        "first_capture_fs": 56633664,
+        "overlap_fs": 773311
+      }
+    },
+    {
+      "style": "direct_slow",
+      "stream": "stress",
+      "gate": "flight_direct_slow_stress_x7zlg0d5",
+      "run": "run.efaWWrxw",
+      "status": 0,
+      "trace_sha256": "61c3e2509a453713b0b5028f6bba7cde6339b66e6ca2bb9c5766cfefb89aa3e6",
+      "report_sha256": "bdf4b3f7500616f5bbb0f00251e92a5c9995e9fd5ff19ef349d456c1a2c7fe2e",
+      "manifest_sha256": "4d926f199a84a0fe67ba59a95770f3a23b3a567928ab2ef355d4fbcd8e7a62c4",
+      "events": 5225087,
+      "pins": 1104,
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51202442
+        ],
+        "first_capture_fs": 58633664,
+        "overlap_fs": 7431222
+      }
+    },
+    {
+      "style": "hybrid",
+      "stream": "stress",
+      "gate": "flight_hybrid_stress_x7zlg0d5",
+      "run": "run.yzUdKUAa",
+      "status": 0,
+      "trace_sha256": "a5f3eb4b6a74f4cff5a04475baef4827cdd288ed52659242427770bb46bbb15c",
+      "report_sha256": "2238e5e8047cebe658944f1f5185167bfd760effa8cd885217fca094a13d12f5",
+      "manifest_sha256": "e71f4a5b7ed20fe689acbe403dfaf54c9bc2796b502c042515783e6e8e7dd452",
+      "events": 5898909,
+      "pins": 1272,
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51251856,
+          52862479,
+          54251856,
+          55862479
+        ],
+        "first_capture_fs": 56739214,
+        "overlap_fs": 876735
+      }
+    },
+    {
+      "style": "hybrid_slow",
+      "stream": "stress",
+      "gate": "flight_hybrid_slow_stress_x7zlg0d5",
+      "run": "run.zrWyesMK",
+      "status": 0,
+      "trace_sha256": "39e8f24b257927abc7f20cd1824093cd4b48dd677f2819418f9b8c8b977e6495",
+      "report_sha256": "42e87e5344ff0c7c6d6d8012b147577935810611a2acda8fdabac448f57f2f2f",
+      "manifest_sha256": "592b5f4b09a30801d2bcec21f47e59a6135740d1a33484350f2eb4b167de4c6d",
+      "events": 5898909,
+      "pins": 1272,
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51251856,
+          59362479
+        ],
+        "first_capture_fs": 66739214,
+        "overlap_fs": 7376735
+      }
+    },
+    {
+      "style": "registered",
+      "stream": "stress",
+      "gate": "flight_registered_stress_x7zlg0d5",
+      "run": "run.SnZG3FpG",
+      "status": 0,
+      "trace_sha256": "f02141715a49e3468331ef19d31628f78ebb976ff70363507e7e2f0d23fc74db",
+      "report_sha256": "e808b115af3ab0d4d445457e5001f0ef165cebe32670c4ff19d9d49ca78b7854",
+      "manifest_sha256": "0b4418e129c5fba3e715e29a421dcde14219ef45354f1c39de8740b5cc07fc12",
+      "events": 7857905,
+      "pins": 1768,
+      "sdf": "ebb35d582199465048b4f505d4e027ca28a2bad994c6f16eddeeba9b94d1114c",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51516785,
+          53542937,
+          55076785,
+          57102937
+        ],
+        "first_capture_fs": 57969701,
+        "overlap_fs": 866764
+      }
+    },
+    {
+      "style": "registered_slow",
+      "stream": "stress",
+      "gate": "flight_registered_slow_stress_x7zlg0d5",
+      "run": "run.n9DgvTn1",
+      "status": 0,
+      "trace_sha256": "22b823c877ab442601689c67b2b3ed912b8d47039cb426bed4fc644408b2a552",
+      "report_sha256": "711d0e633d94d83a53711d56437e4cde71756cde98420b99fa3de8c5f538d81d",
+      "manifest_sha256": "115db01957324e41e10c666b001a9ff02f93090d03322e189c0705d1ebc5c267",
+      "events": 7857905,
+      "pins": 1768,
+      "sdf": "ebb35d582199465048b4f505d4e027ca28a2bad994c6f16eddeeba9b94d1114c",
+      "words_sha256": "8fef12a2729d994529cc0b6bef5f41180d1706c811187fd4e78c2ff2f282510c",
+      "fill": {
+        "last_launch_q_fs": [
+          51516785,
+          59762937,
+          67516785,
+          75762937
+        ],
+        "first_capture_fs": 82849701,
+        "overlap_fs": 7086764
+      }
+    }
+  ],
+  "sha256": {
+    "examples.csv": "3a2b93ca728f760f173363b7c7f6d9e64108e8c9a9bff64d1c49dd9537ebc9ab",
+    "levels.csv": "c047dd4e62d3ec21b3d1576f2975c077b6a53927e44bb3c5cff2cb1e20c6718e",
+    "pins.csv": "e04b1e6da5d5e98bbf6f7f9e1ba3be303391de0e9c7ca76e098c758755d4fa5b"
+  }
+}

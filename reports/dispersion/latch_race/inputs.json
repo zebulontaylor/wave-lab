@@ -1,0 +1,72 @@
+{
+  "events_ps": {
+    "14300": {
+      "open": -7029.234,
+      "d_falls": [
+        -5687.926
+      ],
+      "d_rise": 169.801,
+      "q_fall": -4957.395,
+      "q_rises": [],
+      "sample": 7270.754,
+      "reopen": 7270.766
+    },
+    "14700": {
+      "open": -7229.234,
+      "d_falls": [
+        -6287.926
+      ],
+      "d_rise": -30.199,
+      "q_fall": -5557.395,
+      "q_rises": [
+        1338.052
+      ],
+      "sample": 7470.754,
+      "reopen": 7470.766
+    },
+    "15100": {
+      "open": -7429.234,
+      "d_falls": [
+        -10523.175,
+        5316.696
+      ],
+      "d_rise": -122.618,
+      "q_fall": -6341.57,
+      "q_rises": [
+        1245.633
+      ],
+      "sample": 7670.754,
+      "reopen": 7670.766
+    }
+  },
+  "slew_ps": {
+    "d_fall": 97.096,
+    "gate_fall": 212.388,
+    "d_rise": 155.727,
+    "gate_rise": 533.939
+  },
+  "link": {
+    "q_ff": 0.36047199999999996,
+    "d_ff": 0.36047199999999996,
+    "ohm": 35.9299,
+    "sum_ff": 1.98625
+  },
+  "liberty_sha256": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+  "spef_sha256": "147512d20703b2f92320129a6a89e4c74cd181179d863bc09a798d88d89a1bfa",
+  "arcs_sha256": "9c42bf73dd770a89a19c736b4471b88461ea64022420883d60cb7e77da621f60",
+  "models": {
+    "lod.spice": "6200b50c14eebb68d8009ca68e452d4c045e2d25d7438ee417c155883527fd7c",
+    "sky130_fd_pr__nfet_01v8__ss.corner.spice": "896cd2d75e86826556819d92048c99a14bab6b9e4ae9d9295519a1bd64a3210f",
+    "sky130_fd_pr__nfet_01v8__ss.pm3.spice": "5280e1a07ed54547a4393008dccc4c3c1640920a5741f507ad7db9467b809114",
+    "sky130_fd_pr__pfet_01v8__ss.corner.spice": "8d8b59726b48aa7a435b8f9bf0d0ecce0cef9f6359d4bb206f0a31306712e310",
+    "sky130_fd_pr__pfet_01v8__ss.pm3.spice": "52afa3f88f9c2ed7069990160e13aab8ae464b047a9efea7ef51a93510986e60",
+    "sky130_fd_pr__nfet_01v8__mismatch.corner.spice": "24a3b29d7d7f26f99098811c31eb5497950a3aed520ab83768a96f35467fe818",
+    "sky130_fd_pr__pfet_01v8__mismatch.corner.spice": "f4d560668712678ea60641de923fce7691e64acda951949f840986837c31741a",
+    "sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice": "05e258ab6724c8276cc058f6dba732e8024c5f0bb79ff3131ca219143491d631",
+    "sky130_fd_pr__pfet_01v8_hvt__ss.corner.spice": "514f2133d1a022a7956374c69bb66fe549ab5977669ae284159916d75e1324dc",
+    "sky130_fd_pr__pfet_01v8_hvt__ss.pm3.spice": "5954e8e5e14dee0153f39fb2c9ae74aa3a69621ec8098e18266b2fa049e4841c",
+    "sky130_fd_sc_hd__dfxtp_1.spice": "9a7722ec2d2b46cfc9bc716b7a8480afa106ed487864027e42e0960f0a967a1c",
+    "sky130_fd_sc_hd__dlxtp_1.spice": "4f9a53e383528101109fb464f529a13e4c39a6fcfe700f50d038cd9094c4043a"
+  },
+  "simulator": "ngspice-45.2"
+}

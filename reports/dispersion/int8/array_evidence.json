@@ -1,0 +1,174 @@
+{
+  "period_ps": 3400,
+  "read_ps": 6222,
+  "scalar_launch_ps": 1588,
+  "operands": [
+    [
+      0,
+      0
+    ],
+    [
+      -128,
+      -128
+    ],
+    [
+      127,
+      -128
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      127,
+      127
+    ],
+    [
+      85,
+      -86
+    ],
+    [
+      -128,
+      -1
+    ]
+  ],
+  "route_sha256": {
+    "mapped.json": "5822ab97b494fd7c0352bf2415169702a239f09743e842b601f8bb78665b6784",
+    "routed.v": "5b63fce479e39dfd516f7b103cf90762766b29bf84e747473ac4a57fb9305dbb",
+    "routed.spef": "dfe317639b997903c225e7f4f9f7bc302cdf15f04a323fa7fd5e040089202186",
+    "cells.tsv": "9e4bffb7ec4ad98fccac2373947a7df05b4e84319142b98ca0b842e233e76fba",
+    "pulses.json": "fc42de8e6bb44d07cea5886991c8dd85822a46b71cefbcfeeb223b50c1bb0f4a",
+    "design.json": "6a16b3d89529bc87080d7ec79511784422f76930f990a8289f4ede06e1a0c8e2",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "pulse_relay.spice": "cd0d92f540ee82b8652a9597d80afd60f10db84c5a963db2706a96e2c5922402"
+  },
+  "cuts": [
+    {
+      "pe": 0,
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "7370b43362bdbdc05bb0dc0e612207793fa78850a385e46d2facc6ba6072e6d7",
+      "meta_sha256": "36b56e9bc15b324a9d3fff5d977c90e186c4b86c2ab8d40e0b13e77712f8c090",
+      "samples_sha256": "9bc88d39beb1f4e57182550e9be2495754939a0e5907ff7e525441c4b31f9511",
+      "results_sha256": "18f2d71501c84bb0134ffe4cf84ead9d6b8000f88fca952e30eb52143582167a",
+      "log_sha256": "d29812efd69cd6009103b1f2f67ef5186fd2b414d39ec691f854d71534e99238",
+      "samples": 7845,
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "read_margin_ps": [
+        349,
+        339.636
+      ],
+      "forward_loads": 16,
+      "diodes": {}
+    },
+    {
+      "pe": 1,
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "d1df74426abb6a1a614c3ba32ad5f416b5fb1b3478b727130a13f44afd44b203",
+      "meta_sha256": "18e1113277f311f8dcb13bb359ac92a172e0244a6d8ed58d46aa34e607c84bc3",
+      "samples_sha256": "c01356f12c030ba8d1ceaa1b1d1e75a23b99aa91d93442b24ed5be94e1d76524",
+      "results_sha256": "0b05d205b2f952c539a0b45e9fff152ad685151029997072a3d54aaa86a72857",
+      "log_sha256": "29ed3a30e5911ab7fe718a5d827c6be364d7c36e8644da02e954d61259c9dfec",
+      "samples": 7845,
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "read_margin_ps": [
+        349,
+        339.568
+      ],
+      "forward_loads": 8,
+      "diodes": {
+        "antenna_2": "o0",
+        "antenna_3": "o1",
+        "antenna_4": "o3",
+        "antenna_5": "o4"
+      }
+    },
+    {
+      "pe": 2,
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "be174c0b6b563ae7ce0c0699f18ce00982bdf685b237bbead046659c372f8f48",
+      "meta_sha256": "f9d6a50d192ac86b7f745c4678edc136461ae60477247955ed273970dfd13dc2",
+      "samples_sha256": "db399a4711f1d7ebfbd6e48344fab90c92c43343dd19da27c2333a0d7e0c9ee4",
+      "results_sha256": "a0560950c7a84228fee7ebc6c5eb2bd8672bdf5618d346e233eb9deeb9a8d6e2",
+      "log_sha256": "4b825f028df5e04626c6f1de562ecf3a9e2ab7753a76565a1f60b3eda8f3fc7d",
+      "samples": 7845,
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "read_margin_ps": [
+        349,
+        340.184
+      ],
+      "forward_loads": 8,
+      "diodes": {
+        "antenna_10": "eval0",
+        "antenna_11": "eval0",
+        "antenna_12": "eval1",
+        "antenna_13": "eval1",
+        "antenna_14": "phase0",
+        "antenna_15": "phase0",
+        "antenna_16": "phase0",
+        "antenna_17": "phase1",
+        "antenna_9": "eval0"
+      }
+    },
+    {
+      "pe": 3,
+      "simulator": "ngspice-45.2",
+      "deck_sha256": "4ae2a6d294d56e66aca50d7df9edbe8cbdedc078490dc35fc306b4af8818f9fa",
+      "meta_sha256": "3eee0deee99a30cf029f0bf9363306072174b59525c358f9d2762de4cf8da1eb",
+      "samples_sha256": "b45f292ad73ace6d108d2c1236cf637ad46c509a25fafeea204bbbf3b02feae2",
+      "results_sha256": "e3ef6453cc83647d32a7fd0593f7f7dd1a38afe019534ffc5c3c4ef780dcc5ac",
+      "log_sha256": "b10fd2fe1613914c2057f2407078625dfd58580ff1e88da965ff02537314d3af",
+      "samples": 7845,
+      "products": [
+        0,
+        16384,
+        49280,
+        65535,
+        65535,
+        16129,
+        58226,
+        128
+      ],
+      "read_margin_ps": [
+        349,
+        340.723
+      ],
+      "forward_loads": 0,
+      "diodes": {}
+    }
+  ],
+  "csv_sha256": {
+    "array_pulses.csv": "8370113eaae0b6504a5224f77c12dcb9544a9cd3b4ae99f5b97371b56b49433e",
+    "array_summary.csv": "5935db30664fb71226358521006f4557773adaeec1ae240ef4cdd4c4793458d6"
+  }
+}

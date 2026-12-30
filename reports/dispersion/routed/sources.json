@@ -1,0 +1,177 @@
+{
+  "opensta": "2.7.0",
+  "scripts": {
+    "measure.tcl": "de92ed59a5ebef116b20aacde29b2b202372ad9b436ccbdaee4cd40e03a300d7",
+    "pulse.py": "154ddec18907feffd6b952a31ff76702170e9814a68ee008c395028ea8dce4a1",
+    "screen.py": "169624cf9fc785e84b455b869cceee49fe20eaef2355d6e5cc00ddcd1674d180"
+  },
+  "evidence": {
+    "sky130/routed.json": "8165b324de195ad957bcfbdc8918247ca398712075a9be201cab872c0b7411c5",
+    "sky130/pin_checks.json": "f5ee41f8b34b15b83b66daeaf726c64e67f95359509fb349b6ca552877cd1040",
+    "arithmetic/gates/parity_edges.json": "c45d58339207f551a60a14a52b2cb004e73c7e45f0dd12ce35bd72c6adf2382e",
+    "arithmetic/gates/dot4_unbalanced.json": "6251c9752b58bda09318e96400a45309765398b9e99f52988be51e320b5765ea"
+  },
+  "layouts": {
+    "dot4_pipe": {
+      "sha256": {
+        "routed.v": "5e3603f87aef0d08b2527921612fe65e6074be8c0fbb55dd89beb5d52531fecc",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "00388d90638fb69335b8047cb7c795849581e7ca3b1cc8f70983efc13e711192",
+        "routed.spef": "19e18c67260202e9553eccf7a610c2fdaaa6d7ad36e926806d0b7c647e47bd0a",
+        "timing.json": "712ef0c0d1a78079dcadafbb22713c9b7e441a15ae788815584ff3cb2ab51c81"
+      },
+      "pulses": {
+        "tt_025C_1v80": {
+          "min_period_ps": 782,
+          "limiting_pin": "_561_/CLK",
+          "polarity": "high",
+          "checks": 148,
+          "required_ps": 337.207,
+          "actual_ps": 4966.3849,
+          "slack_ps": 4629.1776
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 509,
+          "limiting_pin": "_561_/CLK",
+          "polarity": "high",
+          "checks": 148,
+          "required_ps": 215.1216,
+          "actual_ps": 4980.978,
+          "slack_ps": 4765.8563
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 3503,
+          "limiting_pin": "_561_/CLK",
+          "polarity": "high",
+          "checks": 148,
+          "required_ps": 1473.9021,
+          "actual_ps": 4742.6977,
+          "slack_ps": 3268.7957
+        }
+      }
+    },
+    "dot4_wave": {
+      "sha256": {
+        "routed.v": "7898049e38d6167f1570e7a2d447ee618289e80585ed8802f85c03c9d4204bd0",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "db757cb15633636b1dd5f6f91b359db2186a9164fe7d2140056181142c67f10c",
+        "routed.spef": "696ac9ca91d1bb51a5586c8191437fbf1e4d8587c01d3fdc2665287e4b8f0152",
+        "timing.json": "90e8e465f42a42185b71574ce26c455f3b14ff659da69bcb3ce33ae97bb98381"
+      },
+      "pulses": {
+        "tt_025C_1v80": {
+          "min_period_ps": 793,
+          "limiting_pin": "_579_/CLK",
+          "polarity": "high",
+          "checks": 84,
+          "required_ps": 357.5414,
+          "actual_ps": 4981.5397,
+          "slack_ps": 4623.9982
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 524,
+          "limiting_pin": "_579_/CLK",
+          "polarity": "high",
+          "checks": 84,
+          "required_ps": 233.667,
+          "actual_ps": 4992.0774,
+          "slack_ps": 4758.4105
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 3354,
+          "limiting_pin": "_593_/CLK",
+          "polarity": "high",
+          "checks": 84,
+          "required_ps": 1556.9831,
+          "actual_ps": 4900.0831,
+          "slack_ps": 3343.1001
+        }
+      }
+    },
+    "parity_pipe": {
+      "sha256": {
+        "routed.v": "b904455e550775a03073cc74dfcb3a73eb8b35fbb9d1135318f1b590298c1f48",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "dfbc5331dc127689ad13848e4a9b0bd4942d215f5815e0f60fa15603d8a522c5",
+        "routed.spef": "aa22e4093b56401c25a6a7a38fe000bbc1273d4d2407c35b00a13ff8ceef361e",
+        "timing.json": "dab8ad6db00bcc0192ffde357f453c720ab5562ff86b341d825321e5a795342b"
+      },
+      "pulses": {
+        "tt_025C_1v80": {
+          "min_period_ps": 728,
+          "limiting_pin": "_128_/CLK",
+          "polarity": "high",
+          "checks": 146,
+          "required_ps": 314.0017,
+          "actual_ps": 4970.099,
+          "slack_ps": 4656.0974
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 465,
+          "limiting_pin": "_128_/CLK",
+          "polarity": "high",
+          "checks": 146,
+          "required_ps": 195.9095,
+          "actual_ps": 4983.707,
+          "slack_ps": 4787.7975
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 3262,
+          "limiting_pin": "_128_/CLK",
+          "polarity": "high",
+          "checks": 146,
+          "required_ps": 1376.4868,
+          "actual_ps": 4765.7695,
+          "slack_ps": 3389.2825
+        }
+      }
+    },
+    "parity_wave": {
+      "sha256": {
+        "routed.v": "eaed973fecf7a0591edb1cc77877badef9c48cd39760484400b64be6bc7c3ce4",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "10d9b30d73d1c7ac80e89091b47bb39f850c80a7922b84e5a944ce20fc841c38",
+        "routed.spef": "8d4273e15c1c4508016bcdef5d70207b4accf4a6b016b41c59b04d70ae0481b7",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "pulses": {
+        "tt_025C_1v80": {
+          "min_period_ps": 700,
+          "limiting_pin": "_143_/CLK",
+          "polarity": "high",
+          "checks": 130,
+          "required_ps": 302.5448,
+          "actual_ps": 4972.6143,
+          "slack_ps": 4670.0697
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 439,
+          "limiting_pin": "_143_/CLK",
+          "polarity": "high",
+          "checks": 130,
+          "required_ps": 185.0424,
+          "actual_ps": 4985.9953,
+          "slack_ps": 4800.9529
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 3146,
+          "limiting_pin": "_143_/CLK",
+          "polarity": "high",
+          "checks": 130,
+          "required_ps": 1337.1586,
+          "actual_ps": 4784.3447,
+          "slack_ps": 3447.1862
+        }
+      }
+    }
+  },
+  "pins_sha256": "839dca4a9088eb1426c0a3e818524431dca8cc7b099cc0d6a7d4c8796293debd"
+}

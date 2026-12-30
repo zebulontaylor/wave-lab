@@ -1,0 +1,148 @@
+{
+  "verdict": "fail",
+  "n_corner": "tt",
+  "p_corner": "tt",
+  "vdd": 1.8,
+  "temp_c": 25,
+  "rc_scale": 1.0,
+  "ocv_dvth_v": 0.0,
+  "periods_ps": [
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0
+  ],
+  "clk_ins_ps": 565.5,
+  "capture_cycles": 5,
+  "expected_dots": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_setup": [
+    0,
+    615,
+    511,
+    null,
+    511,
+    615,
+    357,
+    333
+  ],
+  "observed_hold": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "min_csa_setup_slack_ps": 3.0,
+  "w_out": {
+    "expected": 1,
+    "observed": 1
+  },
+  "e0_peak_v": 1.7422,
+  "e1_peak_v": 1.8778,
+  "g1_peaks_v": [
+    1.8464,
+    1.8517
+  ],
+  "e0_min_width_ps": 205.1,
+  "e1_min_width_ps": 256.4,
+  "g1_pulse_counts": [
+    7,
+    6
+  ],
+  "dot_pj_per_dot": 12.5114,
+  "gen_pj_total": 5.3744,
+  "cts_pj_total": 1.0695,
+  "amort4_pj_per_dot": 14.1224,
+  "amort4_pj_per_mac": 3.5306,
+  "amort8_pj_per_dot": 13.3169,
+  "amort8_pj_per_mac": 3.3292,
+  "wire_stats": {
+    "top": {
+      "resistors": 78,
+      "ground_caps": 82,
+      "coupling_caps": 32,
+      "internal_nodes": 53,
+      "ground_ff": 337.656019,
+      "coupling_ff": 22.640839
+    },
+    "gen": {
+      "resistors": 173,
+      "ground_caps": 206,
+      "coupling_caps": 176,
+      "internal_nodes": 57,
+      "ground_ff": 65.623302,
+      "coupling_ff": 24.946333
+    },
+    "dot": {
+      "resistors": 1681,
+      "ground_caps": 1974,
+      "coupling_caps": 2351,
+      "internal_nodes": 603,
+      "ground_ff": 1039.683298,
+      "coupling_ff": 340.977823
+    }
+  },
+  "errors": [
+    {
+      "kind": "dot_q_setup",
+      "launch": 3,
+      "edge": 12,
+      "t_ps": 18765.5,
+      "expected": 512,
+      "observed": null,
+      "voltages": [
+        0.439,
+        0.253,
+        1.377,
+        0.002,
+        0.083,
+        0.001,
+        0.001,
+        -0.001,
+        -0.001,
+        1.798
+      ]
+    },
+    {
+      "kind": "dot_q_setup",
+      "launch": 7,
+      "edge": 16,
+      "t_ps": 24765.5,
+      "expected": 332,
+      "observed": 333,
+      "voltages": [
+        1.682,
+        0.0,
+        1.8,
+        1.8,
+        0.0,
+        0.001,
+        1.8,
+        0.0,
+        1.8,
+        -0.0
+      ]
+    }
+  ],
+  "samples_sha256": "14f08c0bdc72dac30d146080a24bf2b9d50169da9880ba9a9bab351f2d9aafb3"
+}

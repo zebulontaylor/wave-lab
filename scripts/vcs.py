@@ -19,6 +19,9 @@ CLOCK_PROBES = {
 CLOCK_LOGS = {"autoclock_tb": "clock.log", "oscillator_tb": "events.log"}
 GATE_PROJECTS = ("wave-gate", "wave-elastic", "wave-closedloop", "wave-pvt", "wave-pareto",
                  "wave-fec-gate", "wave-int8-gate")
+# (dot latency, scalar PEs per group edge). A zero group selects a scheduled dot.
+WS4 = {"pipe1": (1, 0), "pipe2": (2, 0), "pipe4": (4, 0),
+       "group1": (7, 1), "group2": (3, 2), "group4": (1, 4)}
 RV32_GRAPH = ("surfing/exec/rv32_surf_graph.sv", "rtl/rv32_surf_exec.sv")
 RV32_EARLY = ("wave-rv32-dual-early-pulses", "wave-rv32-scoreboard-pulses", "wave-rv32-busy-pulses")
 RV32_DUAL = ("wave-rv32-dual", "wave-rv32-dual-pulses", "wave-rv32-dual-short-pulses",
@@ -177,8 +180,14 @@ TESTS = {
                  control_sources(project)) for project in RV32_CONTROL},
     "wave-physical": ("parity_gate_tb", ("gate/cells.v", "build/route/parity_wave/routed.v",
                                          "gate/parity_gate_tb.sv")),
+    "wave-csa-explore": ("csa_explore_tb", ("rtl/csa_explore/dot4csa_explore.sv",
+                                            "tb/csa_explore_tb.sv")),
     "wave-array": ("dot4_tb", ("rtl/dot4.sv", "rtl/dot4csa.sv", "rtl/dot4cut.sv",
                                "rtl/dot4_tile.sv", "tb/dot4_tb.sv")),
+    "wave-ws4": ("ws4_tb", ("rtl/ws4/ws4_array.sv", "tb/ws4_tb.sv")),
+    "wave-m2-fast": ("ws4_m2_fast_tb", ("rtl/ws4/ws4_macro.sv", "rtl/ws4/ws4_m2_macro.sv",
+                                         "rtl/ws4/ws4_m2_fast_shell.sv", "rtl/ws4/ws4_m2_array.sv",
+                                         "tb/ws4_m2_fast_tb.sv")),
     "wave-int8": ("int8_tb", ("rtl/int8/int8_mul.sv", "rtl/int8/int8_array.sv", "tb/int8_tb.sv")),
     "wave-int8-mapped": ("int8_tb", ("build/int8/region.sv", "rtl/int8/int8_array.sv", "tb/int8_tb.sv")),
     "wave-int8-sliced": ("int8_tb", ("rtl/int8/int8_sliced.sv", "rtl/int8/int8_mul.sv",
@@ -593,6 +602,9 @@ def main():
             if args.trial not in modes:
                 parser.error(f"invalid option for {args.project}")
             extra.append("build/fec/" + FEC[args.project][2])
+        elif args.project == "wave-ws4":
+            if args.trial not in WS4:
+                parser.error("choose a WS4 variant from " + ", ".join(WS4))
         elif args.project == "wave-fec-trained":
             if args.trial not in ("fec4_wave", "fec8_wave", "fec_pow3_wave", "fec_pow15_wave"):
                 parser.error("expected a FEC training profile name")
@@ -693,7 +705,13 @@ def main():
         except (OSError, ValueError) as error:
             raise SystemExit(str(error)) from error
         return
-    timescale = "1ps/1ps" if top in ("int8_tb", "int8_fast_tb") else "1ns/1ps"
+    if top == "ws4_tb":
+        cycles, group = WS4[args.trial]
+        shared.extend((f"+define+WS4_DOT_CYCLES={cycles}", f"+define+WS4_PE_GROUP={group}"))
+        print(f"WS4 {args.trial} dot_cycles={cycles} pe_group={group}", flush=True)
+    elif top == "ws4_m2_fast_tb":
+        shared.append("+define+WS4_M2_FAST")
+    timescale = "1ps/1ps" if top in ("int8_tb", "int8_fast_tb", "ws4_tb") else "1ns/1ps"
     run(folder, "compile", *shared, "-timescale=" + timescale, "-o", "simv")
     trace_dot = args.project == "wave-rv32-dot-pulses" and args.trial == "trace"
     control_trace = args.project in ("wave-rv32-control-pulses", "wave-rv32-ops-pulses", "wave-rv32-fast-pulses")
@@ -716,7 +734,9 @@ def main():
     else:
         print(output, end="")
     marker = rf"^PASS {top}\b"
-    if top == "int8_fast_tb":
+    if top in ("ws4_tb", "ws4_m2_fast_tb"):
+        marker += r" cycles=[1-9]\d* outputs=4004$"
+    elif top == "int8_fast_tb":
         marker += r" cycles=12619 matrices=1190$"
     elif args.project in ("wave-int8-sliced", "wave-int8-sliced-mapped"):
         marker += r" cycles=272180 matrices=1186$"

@@ -1,0 +1,137 @@
+{
+  "tt_025C_1v80": {
+    "lo": 1456,
+    "hi": 1550,
+    "clock": 1143,
+    "pulse": {
+      "min_period_ps": 1433,
+      "sink": "wp_delay_94_0/A"
+    },
+    "window": {
+      "cycles": 2,
+      "phase_ps": 0,
+      "uncertainty_ps": 20,
+      "evidence": "endpoints_and_listed_internal_nodes",
+      "window_feasible": true,
+      "min_period_ps": 1456,
+      "max_period_ps": 1550,
+      "min_period_any_phase_ps": 1361,
+      "evaluated_period_ps": 1456,
+      "capture_ps": 2912,
+      "phase_window": {
+        "min_phase_ps": -1,
+        "max_phase_ps": 94,
+        "feasible": true
+      },
+      "feasible": true,
+      "worst_check": "setup",
+      "checks": {
+        "setup": {
+          "corner": "tt_025C_1v80",
+          "node": "d10_180_/D:rise",
+          "slack_ps": 1
+        },
+        "hold": {
+          "corner": "tt_025C_1v80",
+          "node": "d01_176_/D:rise",
+          "slack_ps": 94
+        },
+        "internal": {
+          "corner": "tt_025C_1v80",
+          "node": "wp_delay_95_1/X",
+          "slack_ps": 238
+        }
+      }
+    }
+  },
+  "ff_n40C_1v95": {
+    "lo": 910,
+    "hi": 919,
+    "clock": 794,
+    "pulse": {
+      "min_period_ps": 899,
+      "sink": "wp_delay_94_1/A"
+    },
+    "window": {
+      "cycles": 2,
+      "phase_ps": 0,
+      "uncertainty_ps": 20,
+      "evidence": "endpoints_and_listed_internal_nodes",
+      "window_feasible": true,
+      "min_period_ps": 910,
+      "max_period_ps": 919,
+      "min_period_any_phase_ps": 901,
+      "evaluated_period_ps": 910,
+      "capture_ps": 1820,
+      "phase_window": {
+        "min_phase_ps": 0,
+        "max_phase_ps": 9,
+        "feasible": true
+      },
+      "feasible": true,
+      "worst_check": "setup",
+      "checks": {
+        "setup": {
+          "corner": "ff_n40C_1v95",
+          "node": "m1_17/D:rise",
+          "slack_ps": 0
+        },
+        "hold": {
+          "corner": "ff_n40C_1v95",
+          "node": "d01_176_/D:fall",
+          "slack_ps": 9
+        },
+        "internal": {
+          "corner": "ff_n40C_1v95",
+          "node": "wp_delay_95_1/X",
+          "slack_ps": 139
+        }
+      }
+    }
+  },
+  "ss_n40C_1v40": {
+    "lo": 6531,
+    "hi": 5522,
+    "clock": 6038,
+    "pulse": {
+      "min_period_ps": 6531,
+      "sink": "wp_delay_94_1/A"
+    },
+    "window": {
+      "cycles": 2,
+      "phase_ps": 0,
+      "uncertainty_ps": 20,
+      "evidence": "endpoints_and_listed_internal_nodes",
+      "window_feasible": false,
+      "min_period_ps": 6034,
+      "max_period_ps": 5522,
+      "min_period_any_phase_ps": 6546,
+      "evaluated_period_ps": 6034,
+      "capture_ps": 12068,
+      "phase_window": {
+        "min_phase_ps": 0,
+        "max_phase_ps": -512,
+        "feasible": false
+      },
+      "feasible": false,
+      "worst_check": "hold",
+      "checks": {
+        "setup": {
+          "corner": "ss_n40C_1v40",
+          "node": "m1_39/D:fall",
+          "slack_ps": 0
+        },
+        "hold": {
+          "corner": "ss_n40C_1v40",
+          "node": "m1_23/D:fall",
+          "slack_ps": -512
+        },
+        "internal": {
+          "corner": "ss_n40C_1v40",
+          "node": "wp_delay_95_1/X",
+          "slack_ps": 234
+        }
+      }
+    }
+  }
+}

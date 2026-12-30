@@ -1,0 +1,17 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2026
+Contains Synopsys proprietary information.
+Compiler version Y-2026.03_Full64; Runtime version Y-2026.03_Full64;  Dec 30 08:14 2026
+Warning : License for product VCS-BASE-RUNTIME will expire within 25 days, on: 23-jan-2027.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+PASS ws4_m2_fast_tb cycles=13421 outputs=4004
+$finish called from file "/tmp/wavepipe.qWUNBn3A/tb/ws4_m2_fast_tb.sv", line 108.
+$finish at simulation time            134210000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 134210000 ps
+CPU Time:      0.210 seconds;       Data structure size:   0.0Mb
+Wed Dec 30 08:14:29 2026

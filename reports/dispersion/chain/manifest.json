@@ -1,0 +1,654 @@
+{
+  "model": "sky130_fd_pr",
+  "revision": "f62031a1be9aefe902d6d54cddd6f59b57627436",
+  "ngspice": "ngspice-45.2",
+  "depth": 24,
+  "supply_v": 1.8,
+  "temperature_c": 25,
+  "slew_ps": 30,
+  "data_width_ps": 150,
+  "fast_width_ps": 250,
+  "source_sha256": {
+    "wave-lab/reports/dispersion/chain/chain.py": "cf26fd66d2c029d29e79bed07f93a6706066fd75ec3b1a34200e1e594867890e",
+    "wave-physical/surfing/and.spice": "a93df1879c76ae4ca842c8fe509ed7b190d3bedbad7a28d7a601ee8590af931f",
+    "wave-physical/surfing/models.sha256": "7aaa2c2f1850fd6a4c860643b05bdc03aa5a54d5c37978c7efed476a8dad2a01",
+    "wave-physical/surfing/results.json": "fcc0c869d460c73e19389a61d086611d768d06d1f7bd5b56706b9fa8c0a708e1",
+    "wave-physical/surfing/sweep.py": "47c20ae20f5948291fbbd12755f8f257f9e0716354d701257bd409551484c2bf"
+  },
+  "runs": {
+    "tt_ground": {
+      "case": {
+        "name": "tt_ground",
+        "stride": 0,
+        "hop": 57,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 7038,
+      "sha256": {
+        "sp": "3b93405adbb3d4cfdc67ec559d43e40b1bc507d0a944fd1f0bf6ff7469e449cb",
+        "dat": "4975b1cf5725612cb23d320e122f910e97d150d7d1a6ca4d17dc5c0b160a1b08",
+        "log": "dd3b690f4de0df505b9c2c0190326a6a6ec5ea931b2220dc0cf047b6bc4aae7f"
+      },
+      "reset_failures": 0,
+      "min_g_v": 0.007249612123838,
+      "max_y_v": 1.884207430826
+    },
+    "tt_ground_1ps": {
+      "case": {
+        "name": "tt_ground_1ps",
+        "stride": 0,
+        "hop": 57,
+        "corner": "tt",
+        "step": 1,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 13924,
+      "sha256": {
+        "sp": "f59a633a2cfa00d8a0df51350bfe4e44716c786a19b07bfec1adec035228f23b",
+        "dat": "74161a5fdbe0cd9a64135559c019385a4ea2b06b58009ec9a8150418190f2934",
+        "log": "31a47787068f5d9ccfb479a3cd70a7c6f192029567c438a17ff3f5e855430dd5"
+      },
+      "reset_failures": 0,
+      "min_g_v": 0.007557591406755,
+      "max_y_v": 1.884463603464
+    },
+    "tt_every": {
+      "case": {
+        "name": "tt_every",
+        "stride": 1,
+        "hop": 57,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10580,
+      "sha256": {
+        "sp": "205f0a05ff3e07a626e7baad1ce7be8ea94f13a02427f132240b5eece85b32e7",
+        "dat": "62bd75f30e80867e293c3da77031a0c0d15566e36cd13f53bd6350966cd77fc2",
+        "log": "9ae973a02aefe80079391783d71ff25b8d05c285257102a6d85968b30ff5426a"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1715336268358,
+      "max_y_v": 1.891699298559
+    },
+    "tt_every_1ps": {
+      "case": {
+        "name": "tt_every_1ps",
+        "stride": 1,
+        "hop": 57,
+        "corner": "tt",
+        "step": 1,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 17361,
+      "sha256": {
+        "sp": "98c4a223a35fed936659db631b45f7c9ec347fa6ac8e1aa139081f554cc984ec",
+        "dat": "42b59881e6f7d7f455394b2c5d5fe53216d707cc78a967234a6966a0f552872e",
+        "log": "d9efec888540f74b7c45e64b8d8bd14d40f9b33a3e4476614ef79e2f080afbbf"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1719001130328,
+      "max_y_v": 1.891784134831
+    },
+    "tt_every_reverse": {
+      "case": {
+        "name": "tt_every_reverse",
+        "stride": 1,
+        "hop": 57,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          20,
+          -20,
+          40,
+          -40,
+          60,
+          -60,
+          80,
+          -80,
+          0
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10580,
+      "sha256": {
+        "sp": "2164932d7613270b0586c070b8c85d5473536aa885c02db9515866dffd8608b8",
+        "dat": "a675c907425a912e9174be53f8f31a35f068cb013c5485b8ebcf09690e8aa386",
+        "log": "06fca1e8bc3850bd702f4acac61d90df2d42e8d43ce5c8493df98de66f0c8001"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1720638302935,
+      "max_y_v": 1.89173527569
+    },
+    "tt_every2": {
+      "case": {
+        "name": "tt_every2",
+        "stride": 2,
+        "hop": 66,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 8773,
+      "sha256": {
+        "sp": "2deab9a005afa022ef5626860ba95a8402ea0b6fbbfb18403032b59ced4be69c",
+        "dat": "381af4ce07408deaf7c0bf98420bbdffb73fb76c0bc43ca40af8d13b4b584d91",
+        "log": "99530893db51833d6e02e7a6320c8cb16beac2a2ba7038c671460cc9ee66395f"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2464359683015,
+      "max_y_v": 1.89822441171
+    },
+    "tt_every2_1ps": {
+      "case": {
+        "name": "tt_every2_1ps",
+        "stride": 2,
+        "hop": 66,
+        "corner": "tt",
+        "step": 1,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 15618,
+      "sha256": {
+        "sp": "5ebfbedd513ea0c982ffeffbbf3493fbe9a3ff1ea4c624d795e6d9aaa9189369",
+        "dat": "3175234757e69a3d8a01eccf06bb412c074ef83d377190b8e2e235e344f5108f",
+        "log": "57b07145db321c8af171bf348663ea441d8aa30b2a7a351ff432ed29ad331d5c"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2471271575885,
+      "max_y_v": 1.898503557934
+    },
+    "tt_every2_reverse": {
+      "case": {
+        "name": "tt_every2_reverse",
+        "stride": 2,
+        "hop": 66,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          20,
+          -20,
+          40,
+          -40,
+          60,
+          -60,
+          80,
+          -80,
+          0
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 8773,
+      "sha256": {
+        "sp": "2b6b644cfdfe7187fdda9cec6036fdd54b384b0f172006ed45a5dbb73701319b",
+        "dat": "54e2a0649a02427d75b460c07c9d7b8a5534c55f97c722fc9ef72ca8e9e2973a",
+        "log": "9f821f5b6cc27fab0733b1b7d643d08479310f50d8977ddeaa1d1e71a49e116d"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2465410902601,
+      "max_y_v": 1.898226083931
+    },
+    "tt_every4": {
+      "case": {
+        "name": "tt_every4",
+        "stride": 4,
+        "hop": 69,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 7902,
+      "sha256": {
+        "sp": "7494e9a45eaa417d30324b890e7be854fe2bc4f09c897a8001dfa78c242eccae",
+        "dat": "aa33daab6627a3801649f8407860239c11ba7c8e6dd38a0eb8a3637e366a3a5b",
+        "log": "c8b84bbfd9c509a3f83f93f0a4f091d44cd0deea3db5976e86c28cfc430cbbd6"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.251077288122,
+      "max_y_v": 1.900039040224
+    },
+    "tt_every4_1ps": {
+      "case": {
+        "name": "tt_every4_1ps",
+        "stride": 4,
+        "hop": 69,
+        "corner": "tt",
+        "step": 1,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 14754,
+      "sha256": {
+        "sp": "50a6be652bfdcd31794c225fcb7a0323a3e15ba9e7edd8d656485d0e788f160b",
+        "dat": "7e9e454abf4fd5fb76ab032fdca898a49b0c70eedd42beade23695e657cc6ef8",
+        "log": "952cfb2e8c46b170b56cac716a34f8ca25ced4abac33727e1d71cf05fd7650d1"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2513901736792,
+      "max_y_v": 1.900274915669
+    },
+    "tt_every4_reverse": {
+      "case": {
+        "name": "tt_every4_reverse",
+        "stride": 4,
+        "hop": 69,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          20,
+          -20,
+          40,
+          -40,
+          60,
+          -60,
+          80,
+          -80,
+          0
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 7902,
+      "sha256": {
+        "sp": "fd270f29efeb37568b4e6bdc2e238497a98388ddc98c6b72b582b7771dcbc5e1",
+        "dat": "3a688cc2c4843945a4537683180c38e29e10f3ad3f5cd27ce55fcc20716bf2c6",
+        "log": "7449257bd5f2753067f5e176c26e5c25571d15d5fa05da23b7aee6949e63ef3e"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2510467046626,
+      "max_y_v": 1.900088125569
+    },
+    "tt_stale": {
+      "case": {
+        "name": "tt_stale",
+        "stride": 1,
+        "hop": 54,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10526,
+      "sha256": {
+        "sp": "79b5e196b8584daec98c44a337dc98e9a7fa1a22bbb48c35b279bd389ea28a22",
+        "dat": "8f8f4ab4fd15e0365a0a53aec7a04a057c3461d71963a70e659b1c09241d9188",
+        "log": "1a651953430482e12a3eba57626f26163233ab0c6d91fe60968e53652d03cc5f"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1689768799244,
+      "max_y_v": 1.891745383374
+    },
+    "tt_stale_1ps": {
+      "case": {
+        "name": "tt_stale_1ps",
+        "stride": 1,
+        "hop": 54,
+        "corner": "tt",
+        "step": 1,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 17353,
+      "sha256": {
+        "sp": "abd60e9fcd917860b593d1d43cb574f4a108da02f7b4482d61f2f22d6e3d0c84",
+        "dat": "402f03ac37597630d25dcbec87e1630ca05a2838dc9fa36f2ecd2c7c944d1e36",
+        "log": "c6dfe89290ec6e1bac43e4c539e1282dbd1488af2cce6c55d8af3a5a2adc6837"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1695326054438,
+      "max_y_v": 1.891989922146
+    },
+    "tt_wide": {
+      "case": {
+        "name": "tt_wide",
+        "stride": 1,
+        "hop": 57,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -160,
+          160,
+          -120,
+          120,
+          -80,
+          80,
+          -40,
+          40
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10574,
+      "sha256": {
+        "sp": "62ae72fa8ea3154c4671d1394760474edbe7fc566d0ea4599e22a0c822027fe3",
+        "dat": "17775885c43b437ca3c619387d27530456621f4cc36a701a6d73beedc5209a60",
+        "log": "043c7df0567b47d784757028c0ffba37584db6eae7add7d0ac28c8a5fc8ea3b0"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1805982684375,
+      "max_y_v": 1.893931747628
+    },
+    "ff_ground": {
+      "case": {
+        "name": "ff_ground",
+        "stride": 0,
+        "hop": 57,
+        "corner": "ff",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 7038,
+      "sha256": {
+        "sp": "fcb526a359329f30dfaceabfc4efeccceabc7b392710e41039b3f59eec163e87",
+        "dat": "d6bd759a288ea5b30b30d37725c84c98c5c555c47db8cf1dc92383fa341a8d75",
+        "log": "b3bde87ed5457c754e1d2d3dcb6899fbfec524e4be8a6435e6b9145ec878aa3a"
+      },
+      "reset_failures": 0,
+      "min_g_v": 0.01839057806403,
+      "max_y_v": 1.862020580414
+    },
+    "ff_every": {
+      "case": {
+        "name": "ff_every",
+        "stride": 1,
+        "hop": 57,
+        "corner": "ff",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10580,
+      "sha256": {
+        "sp": "ef35151bff758a2e60c8207346f129769fd622624f2da77ef698c163210d154f",
+        "dat": "9614c822fef2a8e7a9b1e03baaf1f493a6a831c01b9e1865795b356d62ff1dd1",
+        "log": "f7b28d63e55455541032709b22e5c007d4c489f7333193bad46d8fe103296be4"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.187912783182,
+      "max_y_v": 1.88971003823
+    },
+    "ss_ground": {
+      "case": {
+        "name": "ss_ground",
+        "stride": 0,
+        "hop": 57,
+        "corner": "ss",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 7038,
+      "sha256": {
+        "sp": "dd1ecc47d70d8b2cad13fbd38f6bf64b54627c12b57381cacaef5bcff2b581a3",
+        "dat": "d60981dcba22d63d4c1947efe022a398ff2ede4ff8b3064e5f4100ed47520150",
+        "log": "fd85f6aa34e7466200891ee231723078c73630b66c28d3d1c5d7c2b1b4310737"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.0747218631593,
+      "max_y_v": 1.888733432812
+    },
+    "ss_every": {
+      "case": {
+        "name": "ss_every",
+        "stride": 1,
+        "hop": 57,
+        "corner": "ss",
+        "step": 2,
+        "offsets": [
+          0,
+          -80,
+          80,
+          -60,
+          60,
+          -40,
+          40,
+          -20,
+          20
+        ],
+        "period": 960,
+        "center": -27.5
+      },
+      "samples": 10580,
+      "sha256": {
+        "sp": "b34778f9a1562b6b520a1a88cce8cb8b9a1724839674ec9b2fb75b2af2672fb8",
+        "dat": "ba61eb93024e1ed61e1a517c163bdf2dc8a46cdad518ee18d7d12bb380f5ce8d",
+        "log": "f17fb0081fc7d164ed6dc4f04a7c482ca031c59a709bcd3d1c9a5aea2433e4b3"
+      },
+      "reset_failures": 48,
+      "min_g_v": -0.2935741086592,
+      "max_y_v": 1.908924572332
+    },
+    "tt_isolated1": {
+      "case": {
+        "name": "tt_isolated1",
+        "stride": 1,
+        "hop": 53.838581333463836,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -26.919290666731918,
+          26.919290666731918
+        ],
+        "period": 1292.1259520031322,
+        "center": -27.42295543626985
+      },
+      "samples": 6664,
+      "sha256": {
+        "sp": "4eba4b20dd854855aa1f021ed5b5aea976b125bf970aa81359bb51cb4026daba",
+        "dat": "e3a8da61ca4fd2cb14f2a1314fc9eb8902cb3ee9eb45b396fe0361ea2ffe9fcf",
+        "log": "d2df9fdae6848f45c381a8e7a86ac31d099da2637f34ec1d5c4bf7f4ce7ea78e"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.1246549140031,
+      "max_y_v": 1.890255533131
+    },
+    "tt_isolated2": {
+      "case": {
+        "name": "tt_isolated2",
+        "stride": 2,
+        "hop": 59.550190763758266,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -26.919290666731918,
+          26.919290666731918
+        ],
+        "period": 1292.1259520031322,
+        "center": -33.632565816270684
+      },
+      "samples": 5879,
+      "sha256": {
+        "sp": "32d36518aecf6453043ba84a27ec566c947a886edeb4c0ce668abca64dbf3889",
+        "dat": "b540510ed07de3d70c4d5f2ed1b482cf020a6cf15e15ae71616d57e099212c82",
+        "log": "2bbff60b145f3ce09babf9d8bdf86f3bf8270962fa14a34709aa0eab31b69f9b"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2194187834768,
+      "max_y_v": 1.895172615842
+    },
+    "tt_isolated4": {
+      "case": {
+        "name": "tt_isolated4",
+        "stride": 4,
+        "hop": 62.20965688701394,
+        "corner": "tt",
+        "step": 2,
+        "offsets": [
+          0,
+          -26.919290666731918,
+          26.919290666731918
+        ],
+        "period": 1292.1259520031322,
+        "center": -36.508625569394034
+      },
+      "samples": 5427,
+      "sha256": {
+        "sp": "2b94ad9bcd3d5f7c83e2db8253688e917dbf59fd9f20f00971e2436dd64e5a83",
+        "dat": "f25f9f8323ff66f3631d829524d0393cd9795f43b8841c77645328dda8cd88be",
+        "log": "efb368d3533b75ed24d4e7198200f326fa1874a83500b7db0b5e5a63c390d156"
+      },
+      "reset_failures": 0,
+      "min_g_v": -0.2408709426709,
+      "max_y_v": 1.897281934815
+    }
+  },
+  "events_sha256": "e63821ac3ea84f55abdd5bdf150b71d6b701ce780550b3de6c97b9524d20aebb"
+}

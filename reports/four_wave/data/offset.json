@@ -1,0 +1,145 @@
+{
+  "pipe2d": {
+    "unpadded_limits_ps": [
+      [
+        2377,
+        732
+      ],
+      [
+        2308,
+        300
+      ]
+    ],
+    "continuous_reserve_ps": {
+      "-1500": {
+        "setup_upper_bound_ps": -877
+      },
+      "-400": 223.45,
+      "-200": 415.11,
+      "-100": 415.11,
+      "0": 415.11,
+      "100": 415.11,
+      "200": 415.11,
+      "400": 292.32,
+      "1500": {
+        "setup_upper_bound_ps": -808
+      }
+    }
+  },
+  "compact_cut15": {
+    "unpadded_limits_ps": [
+      [
+        2974,
+        864
+      ],
+      [
+        1743,
+        298
+      ]
+    ],
+    "continuous_reserve_ps": {
+      "-1500": {
+        "setup_upper_bound_ps": -1474
+      },
+      "-400": {
+        "setup_upper_bound_ps": -374
+      },
+      "-200": {
+        "setup_upper_bound_ps": -174
+      },
+      "-100": {
+        "setup_upper_bound_ps": -74
+      },
+      "0": 26.7,
+      "100": 126.7,
+      "200": 226.7,
+      "400": 334.28,
+      "1500": {
+        "setup_upper_bound_ps": -243
+      }
+    },
+    "quantized": {
+      "200": {
+        "setup_ps": 1450,
+        "hold_ps": 1631,
+        "directional_ps": 1314,
+        "internal_ps": 1140,
+        "data_window_ps": [
+          1450,
+          1631
+        ],
+        "cells": 647
+      },
+      "400": {
+        "setup_ps": 1444,
+        "hold_ps": 1651,
+        "directional_ps": 1323,
+        "internal_ps": 1140,
+        "data_window_ps": [
+          1444,
+          1651
+        ],
+        "cells": 761
+      }
+    }
+  },
+  "fw4_mid21": {
+    "limits_ps": [
+      [
+        2864,
+        1585
+      ],
+      [
+        2911,
+        1550
+      ]
+    ],
+    "period_floor_ps": 1433,
+    "allowed_offset_ps": [
+      -50,
+      85
+    ],
+    "best_offset_ps": 17,
+    "fastest_period_and_offset_ps": [
+      1444,
+      -24
+    ],
+    "windows_and_slack_ps": {
+      "-1500": [
+        2182,
+        50,
+        -1450
+      ],
+      "-50": [
+        1457,
+        1500,
+        0
+      ],
+      "-24": [
+        1444,
+        1526,
+        26
+      ],
+      "0": [
+        1456,
+        1550,
+        50
+      ],
+      "17": [
+        1464,
+        1567,
+        67
+      ],
+      "85": [
+        1498,
+        1500,
+        0
+      ],
+      "1500": [
+        2206,
+        85,
+        -1415
+      ]
+    }
+  }
+}

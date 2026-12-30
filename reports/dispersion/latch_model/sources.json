@@ -1,0 +1,554 @@
+{
+  "middle_d_sha256": "12d60881559c5153a8940ac19711590c4f9821079bcfde2d68a82a2d997a935f",
+  "designs": {
+    "csax_latchleanfix": {
+      "run": "run.l3azJVG0",
+      "sdf_sha256": "207d529632d1b8418b6957284cee2185b18c886b2914e847ae8d25e8c660f127",
+      "probe_sha256": "855242e473b9f56ebbe5c5f5c7ac9a1c0a10c3ad479f92b34de090d35191cf28",
+      "pins": [
+        {
+          "clock": "CLK",
+          "rise_fs": 430171,
+          "fall_fs": 410471,
+          "capture_rise_fs": 430399,
+          "arcs_fs": {
+            "CLK": [
+              325211,
+              333237
+            ]
+          },
+          "wire_fs": [
+            73,
+            73
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 430233,
+          "fall_fs": 410528,
+          "capture_rise_fs": 430228,
+          "arcs_fs": {
+            "CLK": [
+              325384,
+              333478
+            ]
+          },
+          "wire_fs": [
+            72,
+            72
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 430276,
+          "fall_fs": 410567,
+          "capture_rise_fs": 430320,
+          "arcs_fs": {
+            "CLK": [
+              325658,
+              333864
+            ]
+          },
+          "wire_fs": [
+            77,
+            77
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 430387,
+          "fall_fs": 410670,
+          "capture_rise_fs": 430400,
+          "arcs_fs": {
+            "CLK": [
+              325464,
+              333590
+            ]
+          },
+          "wire_fs": [
+            72,
+            71
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 434393,
+          "fall_fs": 413273,
+          "capture_rise_fs": 434379,
+          "arcs_fs": {
+            "GATE": [
+              299393,
+              334824
+            ],
+            "D": [
+              224628,
+              320953
+            ]
+          },
+          "wire_fs": [
+            73,
+            73
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 426287,
+          "fall_fs": 407629,
+          "capture_rise_fs": 430667,
+          "arcs_fs": {
+            "GATE": [
+              294842,
+              329358
+            ],
+            "D": [
+              214670,
+              312351
+            ]
+          },
+          "wire_fs": [
+            44,
+            43
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 430582,
+          "fall_fs": 410794,
+          "capture_rise_fs": 430631,
+          "arcs_fs": {
+            "GATE": [
+              297026,
+              331965
+            ],
+            "D": [
+              215711,
+              313802
+            ]
+          },
+          "wire_fs": [
+            63,
+            63
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 431098,
+          "fall_fs": 411291,
+          "capture_rise_fs": 431046,
+          "arcs_fs": {
+            "GATE": [
+              298701,
+              334361
+            ],
+            "D": [
+              225534,
+              322116
+            ]
+          },
+          "wire_fs": [
+            79,
+            79
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 430718,
+          "fall_fs": 410928,
+          "capture_rise_fs": 431051,
+          "arcs_fs": {
+            "GATE": [
+              296025,
+              330533
+            ],
+            "D": [
+              220743,
+              315581
+            ]
+          },
+          "wire_fs": [
+            58,
+            58
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 430213,
+          "fall_fs": 410447,
+          "capture_rise_fs": 430479,
+          "arcs_fs": {
+            "GATE": [
+              296995,
+              331929
+            ],
+            "D": [
+              222040,
+              317375
+            ]
+          },
+          "wire_fs": [
+            63,
+            63
+          ]
+        }
+      ]
+    },
+    "csax_latchpad": {
+      "run": "run.50MYxq5R",
+      "sdf_sha256": "08eede65c84fa4561dbb19faa83e7a5e690fc6bfaf5e5d9cf205440dfe390113",
+      "probe_sha256": "1db3b15e5016e80c3c6ddcb2742781490f47a42e11223319441f671a5c5509ea",
+      "pins": [
+        {
+          "clock": "CLK",
+          "rise_fs": 426751,
+          "fall_fs": 408017,
+          "capture_rise_fs": 426312,
+          "arcs_fs": {
+            "CLK": [
+              323355,
+              330763
+            ]
+          },
+          "wire_fs": [
+            59,
+            59
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 427397,
+          "fall_fs": 408622,
+          "capture_rise_fs": 427074,
+          "arcs_fs": {
+            "CLK": [
+              325376,
+              333593
+            ]
+          },
+          "wire_fs": [
+            76,
+            76
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 427330,
+          "fall_fs": 408560,
+          "capture_rise_fs": 427425,
+          "arcs_fs": {
+            "CLK": [
+              323284,
+              330657
+            ]
+          },
+          "wire_fs": [
+            58,
+            58
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 427728,
+          "fall_fs": 408932,
+          "capture_rise_fs": 427753,
+          "arcs_fs": {
+            "CLK": [
+              326000,
+              334463
+            ]
+          },
+          "wire_fs": [
+            78,
+            78
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 427818,
+          "fall_fs": 409015,
+          "capture_rise_fs": 427824,
+          "arcs_fs": {
+            "GATE": [
+              298256,
+              333809
+            ],
+            "D": [
+              219296,
+              318339
+            ]
+          },
+          "wire_fs": [
+            78,
+            78
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 433801,
+          "fall_fs": 413268,
+          "capture_rise_fs": 433777,
+          "arcs_fs": {
+            "GATE": [
+              301011,
+              336987
+            ],
+            "D": [
+              218508,
+              317689
+            ]
+          },
+          "wire_fs": [
+            80,
+            80
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 443337,
+          "fall_fs": 419758,
+          "capture_rise_fs": 443379,
+          "arcs_fs": {
+            "GATE": [
+              305660,
+              342135
+            ],
+            "D": [
+              221164,
+              320945
+            ]
+          },
+          "wire_fs": [
+            62,
+            62
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 444740,
+          "fall_fs": 421082,
+          "capture_rise_fs": 444862,
+          "arcs_fs": {
+            "GATE": [
+              302053,
+              336966
+            ],
+            "D": [
+              227461,
+              324581
+            ]
+          },
+          "wire_fs": [
+            62,
+            62
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 445221,
+          "fall_fs": 421538,
+          "capture_rise_fs": 445232,
+          "arcs_fs": {
+            "GATE": [
+              302226,
+              337211
+            ],
+            "D": [
+              219268,
+              334734
+            ]
+          },
+          "wire_fs": [
+            61,
+            61
+          ]
+        },
+        {
+          "clock": "GATE",
+          "rise_fs": 445345,
+          "fall_fs": 421654,
+          "capture_rise_fs": 445329,
+          "arcs_fs": {
+            "GATE": [
+              304404,
+              340329
+            ],
+            "D": [
+              220603,
+              318975
+            ]
+          },
+          "wire_fs": [
+            81,
+            81
+          ]
+        }
+      ]
+    },
+    "csax_fallpad": {
+      "run": "run.jg7ghx7q",
+      "sdf_sha256": "9cce4db1b291a4be4a47371f005cbc43eab65168cb8208217d5577e6fd55cb86",
+      "probe_sha256": "27764a7be998df8a6ec1850f50d0745cb958b93aedbbf01817803d04fe83e0c1",
+      "pins": [
+        {
+          "clock": "CLK",
+          "rise_fs": 441424,
+          "fall_fs": 418735,
+          "capture_rise_fs": 441457,
+          "arcs_fs": {
+            "CLK": [
+              328283,
+              336631
+            ]
+          },
+          "wire_fs": [
+            76,
+            76
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 441081,
+          "fall_fs": 418413,
+          "capture_rise_fs": 440713,
+          "arcs_fs": {
+            "CLK": [
+              328460,
+              336883
+            ]
+          },
+          "wire_fs": [
+            79,
+            79
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 440205,
+          "fall_fs": 417590,
+          "capture_rise_fs": 440754,
+          "arcs_fs": {
+            "CLK": [
+              326623,
+              334311
+            ]
+          },
+          "wire_fs": [
+            63,
+            63
+          ]
+        },
+        {
+          "clock": "CLK",
+          "rise_fs": 439936,
+          "fall_fs": 417337,
+          "capture_rise_fs": 439815,
+          "arcs_fs": {
+            "CLK": [
+              326107,
+              333589
+            ]
+          },
+          "wire_fs": [
+            60,
+            60
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 439935,
+          "fall_fs": 416766,
+          "capture_rise_fs": 439901,
+          "arcs_fs": {
+            "CLK_N": [
+              342184,
+              400377
+            ]
+          },
+          "wire_fs": [
+            61,
+            61
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 424509,
+          "fall_fs": 405947,
+          "capture_rise_fs": 424448,
+          "arcs_fs": {
+            "CLK_N": [
+              336827,
+              394969
+            ]
+          },
+          "wire_fs": [
+            61,
+            61
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 424474,
+          "fall_fs": 405915,
+          "capture_rise_fs": 424391,
+          "arcs_fs": {
+            "CLK_N": [
+              336328,
+              394416
+            ]
+          },
+          "wire_fs": [
+            59,
+            59
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 424062,
+          "fall_fs": 405532,
+          "capture_rise_fs": 424321,
+          "arcs_fs": {
+            "CLK_N": [
+              336806,
+              394946
+            ]
+          },
+          "wire_fs": [
+            61,
+            61
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 424226,
+          "fall_fs": 405684,
+          "capture_rise_fs": 424286,
+          "arcs_fs": {
+            "CLK_N": [
+              338659,
+              397000
+            ]
+          },
+          "wire_fs": [
+            72,
+            72
+          ]
+        },
+        {
+          "clock": "CLK_N",
+          "rise_fs": 424297,
+          "fall_fs": 405750,
+          "capture_rise_fs": 424348,
+          "arcs_fs": {
+            "CLK_N": [
+              343816,
+              402717
+            ]
+          },
+          "wire_fs": [
+            100,
+            100
+          ]
+        }
+      ]
+    }
+  }
+}

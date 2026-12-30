@@ -1,0 +1,110 @@
+{
+  "period_ps": 1000,
+  "supply_v": 1.8,
+  "corner": "tt",
+  "inputs": [
+    402652741,
+    2048209145,
+    4211198556,
+    2959007432,
+    2512048501,
+    1160075671,
+    4089715481,
+    2929227119,
+    402652741,
+    2048209145,
+    4211198556
+  ],
+  "answers": [
+    248,
+    81,
+    302,
+    315,
+    249,
+    118,
+    96,
+    314,
+    248,
+    81,
+    302
+  ],
+  "runs": {
+    "full_warm": {
+      "deck_sha256": "a61df228a5bda8aed449a8a8bd8d6c153d6d19f6390e9b4942e9fe2b522b3aab",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "bef2523848b802876828cb60ed31e0bda03dd25f83a10fdb92afc7398103cec8",
+      "samples": 2726,
+      "ngspice": "ngspice-45.2",
+      "step_ps": 5,
+      "assisted": 452,
+      "read_ps": 2000,
+      "stored": [
+        248,
+        81,
+        302,
+        315,
+        249,
+        118,
+        96,
+        314,
+        248,
+        81,
+        302
+      ],
+      "read_errors": [],
+      "failures": {},
+      "first_bad_level": null,
+      "read_window_ps": [
+        1572.5,
+        2432.5
+      ],
+      "last_observed_until_ps": 2400.0,
+      "passed": true
+    },
+    "logic_warm": {
+      "deck_sha256": "f2fce013995585328e20f11f4daf18464da788fa72f1dbbd386361d29007cd77",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "91d4422a832c4611c9dec8e830050821f2018a164eab34e1b6df02eb4e32ae71",
+      "samples": 2726,
+      "ngspice": "ngspice-45.2",
+      "step_ps": 5,
+      "assisted": 238,
+      "read_ps": 2000,
+      "stored": [
+        248,
+        81,
+        302,
+        315,
+        249,
+        118,
+        96,
+        314,
+        248,
+        81,
+        302
+      ],
+      "read_errors": [],
+      "failures": {},
+      "first_bad_level": null,
+      "read_window_ps": [
+        1617.5,
+        2488.5
+      ],
+      "last_observed_until_ps": 2400.0,
+      "passed": true
+    }
+  },
+  "pulse_table_sha256": "e454ad240be0e8944345d8060018244e50d3b08b8cbe5889abc3df130c6b70e1"
+}

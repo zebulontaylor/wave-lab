@@ -8,8 +8,9 @@ case "$project" in
     # vcs.py validates exact RV32 targets before generating or staging files.
     wave-rv32-*) repo=wave-rv32 ;;
     wave-defer) repo=wave-eda ;;
+    wave-csa-explore) repo=wave-array ;;
     wave-fec-gate|wave-int8-gate) repo=wave-physical ;;
-    wave-fec*|wave-generic|wave-int8|wave-int8-mapped) repo=wave-array ;;
+    wave-fec*|wave-generic|wave-int8|wave-int8-mapped|wave-ws4|wave-m2-fast) repo=wave-array ;;
     wave-int8-sliced|wave-int8-sliced-mapped|wave-int8-fast|wave-int8-fast-mapped) repo=wave-array ;;
     wave-small|wave-array-elastic|wave-tiled|wave-clock|wave-surfing|wave-surfing-optimized|wave-surfing-single-rail|wave-surfing-single-rail-dot) repo=wave-array ;;
     wave-fixtures|wave-gate|wave-elastic|wave-closedloop|wave-pvt|wave-pareto) repo=wave-physical ;;
@@ -31,6 +32,11 @@ elif [[ $project == wave-surfing-single-rail || $project == wave-surfing-single-
     [[ $# == 2 && -d $2 ]] || { echo "Expected a mapped single-rail directory" >&2; exit 2; }
     variant=$(cd -- "$2" && pwd -P)
     set -- "$project"
+elif [[ $project == wave-ws4 ]]; then
+    [[ $# == 2 && $2 =~ ^(pipe|group)[124]$ ]] || {
+        echo "Expected wave-ws4 with pipe1, pipe2, pipe4, group1, group2 or group4" >&2
+        exit 2
+    }
 elif [[ $project == wave-generic ]]; then
     candidates=("${@:2}")
 elif [[ $project == wave-surfing-optimized ]]; then

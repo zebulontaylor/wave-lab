@@ -1,0 +1,26 @@
+
+=== Hierarchical 16-Corner STA: ws4_m2_array4 (array4) | OCV=+-0% ===
+Corner            | Pass | ckSkw | ffMax  | S0su   S1su   | pw_m  wt_m  | [T_lo .. T_hi]    Band 
+------------------------------------------------------------------------------------------------------------------
+tt_025C_1v80      | FAIL |  32.0 |   1252 |   1603    575 |   119   432 | [  3526 ..   1870] 0.53x
+Summary (ws4_m2_array4): 0/1 corners PASSED (OCV=+-0%).
+
+=== Hierarchical 16-Corner STA: ws4_m2_array4 (array4) | OCV=+-0% ===
+Corner            | Pass | ckSkw | ffMax  | S0su   S1su   | pw_m  wt_m  | [T_lo .. T_hi]    Band 
+------------------------------------------------------------------------------------------------------------------
+tt_025C_1v80      | FAIL |  32.0 |   1252 |   1603    576 |   118   432 | [  3526 ..   1870] 0.53x
+Summary (ws4_m2_array4): 0/1 corners PASSED (OCV=+-0%).
+tt_025C_1v80       FAIL   3525.9 ..   1731.0 ps, FF hold +293.0 ps
+
+=== Hierarchical 16-Corner STA: ws4_m2_array4 (array4) | OCV=+-5% ===
+Corner            | Pass | ckSkw | ffMax  | S0su   S1su   | pw_m  wt_m  | [T_lo .. T_hi]    Band 
+------------------------------------------------------------------------------------------------------------------
+tt_025C_1v80      | FAIL |  32.0 |   1252 |   1233      1 |   105   341 | [  3819 ..   1775] 0.47x
+Summary (ws4_m2_array4): 0/1 corners PASSED (OCV=+-5%).
+
+=== Hierarchical 16-Corner STA: ws4_m2_array4 (array4) | OCV=+-5% ===
+Corner            | Pass | ckSkw | ffMax  | S0su   S1su   | pw_m  wt_m  | [T_lo .. T_hi]    Band 
+------------------------------------------------------------------------------------------------------------------
+tt_025C_1v80      | FAIL |  32.0 |   1252 |   1233      2 |   104   341 | [  3819 ..   1776] 0.47x
+Summary (ws4_m2_array4): 0/1 corners PASSED (OCV=+-5%).
+tt_025C_1v80       FAIL   3819.1 ..   1592.7 ps, FF hold +255.5 ps

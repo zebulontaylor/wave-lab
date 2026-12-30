@@ -1,0 +1,122 @@
+{
+  "verdict": "pass",
+  "n_corner": "tt",
+  "p_corner": "tt",
+  "vdd": 1.8,
+  "temp_c": 25,
+  "rc_scale": 1.0,
+  "ocv_dvth_v": 0.0,
+  "periods_ps": [
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0
+  ],
+  "clk_ins_ps": 574.6,
+  "capture_cycles": 5,
+  "expected_dots": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_setup": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_hold": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "min_csa_setup_slack_ps": 147.1,
+  "w_out": {
+    "expected": 1,
+    "observed": 1
+  },
+  "e0_peak_v": 1.8473,
+  "e1_peak_v": 1.8792,
+  "g1_peaks_v": [
+    1.859,
+    1.8562
+  ],
+  "e0_min_width_ps": 297.9,
+  "e1_min_width_ps": 257.7,
+  "g1_pulse_counts": [
+    7,
+    6
+  ],
+  "g1_slots": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "dot_pj_per_dot": 12.8357,
+  "gen_pj_total": 5.4647,
+  "cts_pj_total": 1.1013,
+  "amort4_pj_per_dot": 14.4771,
+  "amort4_pj_per_mac": 3.6193,
+  "amort8_pj_per_dot": 13.6564,
+  "amort8_pj_per_mac": 3.4141,
+  "wire_stats": {
+    "top": {
+      "resistors": 54,
+      "ground_caps": 58,
+      "coupling_caps": 44,
+      "internal_nodes": 29,
+      "ground_ff": 231.31647,
+      "coupling_ff": 50.335655
+    },
+    "gen": {
+      "resistors": 172,
+      "ground_caps": 208,
+      "coupling_caps": 184,
+      "internal_nodes": 57,
+      "ground_ff": 68.833229,
+      "coupling_ff": 25.711124
+    },
+    "dot": {
+      "resistors": 1699,
+      "ground_caps": 1971,
+      "coupling_caps": 2531,
+      "internal_nodes": 621,
+      "ground_ff": 1101.418267,
+      "coupling_ff": 360.099021
+    }
+  },
+  "errors": [],
+  "samples_sha256": "d275d83df55b6aced4daf73439bb2b6605efed369925cd629f3560bf40453d16"
+}

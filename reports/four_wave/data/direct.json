@@ -1,0 +1,53 @@
+{
+  "stage": "TT data estimate",
+  "cycles": 4,
+  "target_ps": 1500,
+  "delay_cells": 1936,
+  "delay_area_um2": 10920.4736,
+  "checks": {
+    "drive-tile_k3b": {
+      "setup_ps": 1474,
+      "hold_ps": 1532,
+      "directional_ps": 1363,
+      "internal_ps": 1168,
+      "data_window_ps": [
+        1474,
+        1532
+      ],
+      "seed_clock_floor_ps": 1418
+    },
+    "drive-tile_k4": {
+      "setup_ps": 1474,
+      "hold_ps": 1506,
+      "directional_ps": 1365,
+      "internal_ps": 1180,
+      "data_window_ps": [
+        1474,
+        1506
+      ],
+      "seed_clock_floor_ps": 1167
+    },
+    "tile_k3f-tt": {
+      "setup_ps": 1485,
+      "hold_ps": 1532,
+      "directional_ps": 1397,
+      "internal_ps": 1212,
+      "data_window_ps": [
+        1485,
+        1532
+      ],
+      "seed_clock_floor_ps": 1147
+    },
+    "tile_k3g-tt": {
+      "setup_ps": 1491,
+      "hold_ps": 1521,
+      "directional_ps": 1446,
+      "internal_ps": 1261,
+      "data_window_ps": [
+        1491,
+        1521
+      ],
+      "seed_clock_floor_ps": 1179
+    }
+  }
+}

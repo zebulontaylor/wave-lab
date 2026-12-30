@@ -1,0 +1,35 @@
+[
+  {
+    "corner": "tt_025C_1v80",
+    "passed": false,
+    "clk_skew_ps": 27.6,
+    "shell_ff_max_ps": 1225.0,
+    "csa_arr_ps": 5298.3,
+    "s0_su_m_ps": 257.1,
+    "s1_su_m_ps": 402.1,
+    "pw_m_ps": 147.9,
+    "wtog_m_ps": 452.3,
+    "t_lo_ps": 1959.6,
+    "t_hi_ps": 1471.1,
+    "band_ratio": 0.751,
+    "capture_cycles": 5,
+    "front": [],
+    "slot": 1,
+    "next_select_ps": 1297.0,
+    "bank0_hold_ps": 1959.6,
+    "bank1_hold_ps": 1341.3,
+    "capture_ps": 1079.7,
+    "earliest_data_ps": [
+      1542.1,
+      3695.7
+    ],
+    "latest_data_ps": [
+      3015.3,
+      4385.3
+    ],
+    "latest_close_ps": [
+      3481.8,
+      5017.0
+    ]
+  }
+]

@@ -1,0 +1,509 @@
+{
+  "surf_2500": {
+    "variant": "surf",
+    "period_ps": 2500,
+    "latency": 7,
+    "dot_cycles": 2,
+    "cell_um2": 29489.5328,
+    "gmac_s": 6.4,
+    "gmac_s_mm2": 217.02615783726492,
+    "mw": 28.88774228441263,
+    "pj_per_cycle_16mac": 72.21935571103158,
+    "pj_per_mac": 4.513709731939474,
+    "liberty": {
+      "cell_pins_annotated": 10220,
+      "drivers_cross_checked": 3113,
+      "clock_buffer_load_ff": 2502.6651995078196,
+      "internal_w": 0.01635365,
+      "switching_w": 0.00952944253,
+      "leakage_w": 1.12625438e-08,
+      "total_w": 0.0258831047,
+      "sequential_w": 0.0109988842,
+      "clock_w": 0.00551747112,
+      "combinational_w": 0.00936673302
+    },
+    "relay_intrinsic_pj": 0.6742755947775868,
+    "relay_bias_pj": 6.837318366253995,
+    "relay_x_switching_pj": 1.1059248481667017,
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.Zccu99wK"
+  },
+  "pipe2_2400": {
+    "variant": "pipe2",
+    "period_ps": 2400,
+    "latency": 7,
+    "dot_cycles": 2,
+    "cell_um2": 29025.3376,
+    "gmac_s": 6.666666666666667,
+    "gmac_s_mm2": 229.6843798525419,
+    "mw": 26.6505703,
+    "pj_per_cycle_16mac": 63.961368719999996,
+    "pj_per_mac": 3.9975855449999997,
+    "liberty": {
+      "cell_pins_annotated": 9874,
+      "drivers_cross_checked": 2990,
+      "clock_buffer_load_ff": 2815.3845221942292,
+      "internal_w": 0.0180130079,
+      "switching_w": 0.00863755029,
+      "leakage_w": 1.1728444e-08,
+      "total_w": 0.0266505703,
+      "sequential_w": 0.0137886433,
+      "clock_w": 0.00661498401,
+      "combinational_w": 0.00624698028
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.OWHzATrM"
+  },
+  "pipe4_1800": {
+    "variant": "pipe4",
+    "period_ps": 1800,
+    "latency": 9,
+    "dot_cycles": 4,
+    "cell_um2": 33158.0512,
+    "gmac_s": 8.88888888888889,
+    "gmac_s_mm2": 268.07633643104117,
+    "mw": 42.815297799999996,
+    "pj_per_cycle_16mac": 77.06753604,
+    "pj_per_mac": 4.8167210025,
+    "liberty": {
+      "cell_pins_annotated": 10501,
+      "drivers_cross_checked": 3183,
+      "clock_buffer_load_ff": 3325.383794960642,
+      "internal_w": 0.0303812586,
+      "switching_w": 0.0124340244,
+      "leakage_w": 1.33919986e-08,
+      "total_w": 0.0428152978,
+      "sequential_w": 0.0254165214,
+      "clock_w": 0.00991535001,
+      "combinational_w": 0.00748345349
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.PXhP3My9"
+  },
+  "pipe4_2500": {
+    "variant": "pipe4",
+    "period_ps": 2500,
+    "latency": 9,
+    "dot_cycles": 4,
+    "cell_um2": 33158.0512,
+    "gmac_s": 6.4,
+    "gmac_s_mm2": 193.01496223034965,
+    "mw": 30.8271386,
+    "pj_per_cycle_16mac": 77.0678465,
+    "pj_per_mac": 4.81674040625,
+    "liberty": {
+      "cell_pins_annotated": 10501,
+      "drivers_cross_checked": 3183,
+      "clock_buffer_load_ff": 3325.383794960642,
+      "internal_w": 0.0218746085,
+      "switching_w": 0.00895251706,
+      "leakage_w": 1.33920954e-08,
+      "total_w": 0.0308271386,
+      "sequential_w": 0.0182999,
+      "clock_w": 0.00713905087,
+      "combinational_w": 0.00538811646
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "/home/zeb/Desktop/WavePipe/wave-physical/build/vcs/run.lpJKeHDa"
+  },
+  "timing_surf": {
+    "cell_um2": 29489.5328,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 968.4288,
+      "delay_cells": 640.6144,
+      "dot_logic": 6896.6144,
+      "pulse_trees": 300.288,
+      "relays": 1376.32,
+      "shell_logic": 7978.9024,
+      "shell_registers": 11328.3648
+    },
+    "static_min_ps": 1757,
+    "ff_max_ps": 1757,
+    "in_min_ps": 1330,
+    "clk_pw_ps": 714,
+    "clock_load_ff": 2502.6652,
+    "latency": 7,
+    "dot_cycles": 2
+  },
+  "timing_pipe2": {
+    "cell_um2": 29025.3376,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 1081.0368,
+      "dot_logic": 6851.5712,
+      "midpoint_ffs": 2081.9968,
+      "shell_logic": 7548.4896,
+      "shell_registers": 11462.2432
+    },
+    "static_min_ps": 2347,
+    "ff_max_ps": 2347,
+    "in_min_ps": 1332,
+    "clk_pw_ps": 730,
+    "clock_load_ff": 2815.3845,
+    "latency": 7,
+    "dot_cycles": 2
+  },
+  "timing_pipe4": {
+    "cell_um2": 33158.0512,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 1044.752,
+      "dot_logic": 6851.5712,
+      "midpoint_ffs": 6726.4512,
+      "shell_logic": 7086.7968,
+      "shell_registers": 11448.48
+    },
+    "static_min_ps": 1766,
+    "ff_max_ps": 1766,
+    "in_min_ps": 1267,
+    "clk_pw_ps": 701,
+    "clock_load_ff": 3325.3838,
+    "latency": 9,
+    "dot_cycles": 4
+  },
+  "surf_pulses_opensta": {
+    "min_period_ps": 2434,
+    "intrinsic_min_ps": 2370,
+    "period_ps": 2500,
+    "phases_ps": [
+      2999,
+      4607
+    ],
+    "eval_ps": [
+      3236,
+      4896
+    ],
+    "widths_ps": [
+      2172,
+      1103
+    ],
+    "eval_width_ps": 180,
+    "extra_guard_ps": 32,
+    "x_load_ff": [
+      2.274938,
+      19.962381
+    ]
+  },
+  "ngspice_transient_2500": {
+    "period_ps": 2500,
+    "read_ps": 4608,
+    "margin_ps": [
+      280,
+      219.458
+    ],
+    "observed_eq_expected": true,
+    "occupied_pj": 9.043421,
+    "errors": {
+      "pulse": 2
+    },
+    "stage_min_d_margin_ps": [
+      498.738,
+      264.647
+    ]
+  },
+  "ngspice_transient_1900_1540": {
+    "period_ps": 1900,
+    "read_ps": 3418,
+    "margin_ps": [
+      69,
+      433.406
+    ],
+    "observed_eq_expected": true,
+    "occupied_pj": 8.340216,
+    "errors": {
+      "pulse": 2
+    },
+    "stage_min_d_margin_ps": [
+      191.582,
+      56.077
+    ]
+  },
+  "group1_3800": {
+    "variant": "group1",
+    "period_ps": 3800,
+    "latency": 12,
+    "dot_cycles": 7,
+    "cell_um2": 35576.6208,
+    "gmac_s": 4.2105263157894735,
+    "gmac_s_mm2": 118.35093443696242,
+    "mw": 21.211816000000002,
+    "pj_per_cycle_16mac": 80.60490080000001,
+    "pj_per_mac": 5.037806300000001,
+    "liberty": {
+      "cell_pins_annotated": 11479,
+      "drivers_cross_checked": 3543,
+      "clock_buffer_load_ff": 3164.315563861011,
+      "internal_w": 0.0148661761,
+      "switching_w": 0.00634562457,
+      "leakage_w": 1.46359733e-08,
+      "total_w": 0.021211816,
+      "sequential_w": 0.0106691131,
+      "clock_w": 0.00458517112,
+      "combinational_w": 0.0059575499
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "../../../wave-physical/build/vcs/run.yPyIK96F"
+  },
+  "timing_group1": {
+    "cell_um2": 35576.6208,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 1097.3024,
+      "logic": 17754.528,
+      "registers": 16724.7904
+    },
+    "static_min_ps": 3757,
+    "ff_max_ps": 3757,
+    "in_min_ps": 1257,
+    "clk_pw_ps": 681,
+    "clock_load_ff": 3164.3156,
+    "latency": 12,
+    "dot_cycles": 7,
+    "pe_group": 1,
+    "placement": "flat",
+    "annotation": {
+      "cell_arcs": 8061,
+      "conditional_arcs": 1916,
+      "wires": 7922,
+      "flops": 819
+    },
+    "tools": {
+      "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+      "sta": "2.7.0",
+      "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+      "vcs": "Y-2026.03_Full64"
+    },
+    "sha256": {
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "ws4_array.sv": "9a836ef11496aee469c4e2366e8d1c55179499f953d4fa8714961afdbaf3794a",
+      "mapped.v": "d121c0b3006ab5fdc9aa73ba32243ec7061916d46dca00b90e2bd38f3567e383",
+      "cells.tsv": "095ebf1a298acc1710db167ab5912c01f1ac9829e9ec2f3622ff30234009c21a",
+      "routed.v": "90f2d6b684c5977c02fbda97d240b0d975433a1d4979c7529e64ecebe25ecc0b",
+      "routed.spef": "8adefee3b15c4706a4b68c206912a8865beece58aff2d5180c5b2023b6cd8af4",
+      "relay.lib": "558bf9127fc4c70d06b19c8e03af8ac07d4ea6d7174c448537d3e5d9fa66b258",
+      "paths.tsv": "b14cb56b4a89d7dfd42abc946b33f12d5f083d99440076314322ec744205ace2",
+      "cells.v": "6a6ee6b7d94823fabae9a1b345c1ac3d0224efafb7a513411b04108f9fd36371",
+      "power_tb.sv": "46e568bdb5cd87b34a3b985464bd7110c130be7359437b1fb9ebd56b5ca18a75",
+      "vectors.hex": "ddab108a6e92ff043226fff8553dcd4ed4ca491931922b36347938350da2f16f",
+      "power.sdf": "0c015642b2ae2d58e7bcd7da6fbbec71f36d3b42df33e82d9bbfcd03656ae4a6"
+    },
+    "seed": "0x5eed4444"
+  },
+  "group2_3600": {
+    "variant": "group2",
+    "period_ps": 3600,
+    "latency": 8,
+    "dot_cycles": 3,
+    "cell_um2": 31700.4032,
+    "gmac_s": 4.444444444444445,
+    "gmac_s_mm2": 140.201511520347,
+    "mw": 19.2065574,
+    "pj_per_cycle_16mac": 69.14360664,
+    "pj_per_mac": 4.321475415,
+    "liberty": {
+      "cell_pins_annotated": 10663,
+      "drivers_cross_checked": 3268,
+      "clock_buffer_load_ff": 2509.1416032581305,
+      "internal_w": 0.0128310183,
+      "switching_w": 0.00637552654,
+      "leakage_w": 1.32357814e-08,
+      "total_w": 0.0192065574,
+      "sequential_w": 0.00811605249,
+      "clock_w": 0.00430894969,
+      "combinational_w": 0.00678154221
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "../../../wave-physical/build/vcs/run.9E5G8ifg"
+  },
+  "timing_group2": {
+    "cell_um2": 31700.4032,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 1091.0464,
+      "logic": 18465.2096,
+      "registers": 12144.1472
+    },
+    "static_min_ps": 3566,
+    "ff_max_ps": 3566,
+    "in_min_ps": 1223,
+    "clk_pw_ps": 725,
+    "clock_load_ff": 2509.1416,
+    "latency": 8,
+    "dot_cycles": 3,
+    "pe_group": 2,
+    "placement": "flat",
+    "annotation": {
+      "cell_arcs": 7730,
+      "conditional_arcs": 1882,
+      "wires": 7384,
+      "flops": 595
+    },
+    "tools": {
+      "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+      "sta": "2.7.0",
+      "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+      "vcs": "Y-2026.03_Full64"
+    },
+    "sha256": {
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "ws4_array.sv": "9a836ef11496aee469c4e2366e8d1c55179499f953d4fa8714961afdbaf3794a",
+      "mapped.v": "f370cbcc7b894b7ea0dc359590b699e2cd04b0da910df48007ff259ad2fc4699",
+      "cells.tsv": "3ce5eeec3b4e19fc244ad97eb786d899713a2b42616decf0217913ed15b8471a",
+      "routed.v": "de3be5d525187e3bbaf29b7e3bd43d759e95680e23f2f2e700839041b75da155",
+      "routed.spef": "9592940b641f6bf16b6c7480838130973e95b4810475bdda093a595cb8ef3b55",
+      "relay.lib": "558bf9127fc4c70d06b19c8e03af8ac07d4ea6d7174c448537d3e5d9fa66b258",
+      "paths.tsv": "47c2a846f3e87f376a4dd260d4739fce6486b11e0a1b10ed4964940e288ee658",
+      "cells.v": "c7849a6c3eee043ba654e30a6d9ff7909417b1ce7de25f703b310ab252942f36",
+      "power_tb.sv": "9290078c4a3462cb573c5403818a924eddfbdfa5601b21c511be29590c6cbbf2",
+      "vectors.hex": "ddab108a6e92ff043226fff8553dcd4ed4ca491931922b36347938350da2f16f",
+      "power.sdf": "decb581ee7ea152f54f11b277abe44343a0f61b5e5a3063162efdbf2d937f66b"
+    },
+    "seed": "0x5eed4444"
+  },
+  "group4_5300": {
+    "variant": "group4",
+    "period_ps": 5300,
+    "latency": 6,
+    "dot_cycles": 1,
+    "cell_um2": 28071.9232,
+    "gmac_s": 3.018867924528302,
+    "gmac_s_mm2": 107.54047391125314,
+    "mw": 12.401466300000001,
+    "pj_per_cycle_16mac": 65.72777139,
+    "pj_per_mac": 4.107985711875,
+    "liberty": {
+      "cell_pins_annotated": 10184,
+      "drivers_cross_checked": 3078,
+      "clock_buffer_load_ff": 2270.6838715075633,
+      "internal_w": 0.00787336379,
+      "switching_w": 0.00452809036,
+      "leakage_w": 1.17280159e-08,
+      "total_w": 0.0124014663,
+      "sequential_w": 0.00449331105,
+      "clock_w": 0.00270428136,
+      "combinational_w": 0.00520386919
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "../../../wave-physical/build/vcs/run.zApbJwCE"
+  },
+  "timing_group4": {
+    "cell_um2": 28071.9232,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 1069.776,
+      "logic": 17254.048,
+      "registers": 9748.0992
+    },
+    "static_min_ps": 5280,
+    "ff_max_ps": 5280,
+    "in_min_ps": 1190,
+    "clk_pw_ps": 612,
+    "clock_load_ff": 2270.6839,
+    "latency": 6,
+    "dot_cycles": 1,
+    "pe_group": 4,
+    "placement": "flat",
+    "annotation": {
+      "cell_arcs": 7582,
+      "conditional_arcs": 1950,
+      "wires": 7091,
+      "flops": 483
+    },
+    "tools": {
+      "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+      "sta": "2.7.0",
+      "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+      "vcs": "Y-2026.03_Full64"
+    },
+    "sha256": {
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "ws4_array.sv": "9a836ef11496aee469c4e2366e8d1c55179499f953d4fa8714961afdbaf3794a",
+      "mapped.v": "1dc0f71500c062ed50a5f160abf61e648e6a7a66cbf0e728daa31ce113338809",
+      "cells.tsv": "164c281574ce40a0ff607555412d76d6e9dff8f549f2d3ea38db9098795d2d75",
+      "routed.v": "c65c89ac8ce5cc666eace53428dba7f52968a0c8ce3512f58ffcd6480434f212",
+      "routed.spef": "a2f71f3e91cefb1713476658ebb6b94c535e9ccb74387901dd50b70a48be5adf",
+      "relay.lib": "558bf9127fc4c70d06b19c8e03af8ac07d4ea6d7174c448537d3e5d9fa66b258",
+      "paths.tsv": "f9baebb0cf9e5f7c717fe27fc579ff8490f8a1121bd2b2238e4da3580aa5e070",
+      "cells.v": "e91baf4282ce511008cb4af63478b9b31b1a47fea5bd60cf3dbfe3f141dee5ef",
+      "power_tb.sv": "4cfd40e7bb265ea0be4a6e5ce53d75f04bb7a2140b2280d894746330f0f713c2",
+      "vectors.hex": "ddab108a6e92ff043226fff8553dcd4ed4ca491931922b36347938350da2f16f",
+      "power.sdf": "631853cb0da25d8bc1d6b20d45a332ea571de96cc0584cb189c98b7348e0ab03"
+    },
+    "seed": "0x5eed4444"
+  },
+  "pipe1_4100": {
+    "variant": "pipe1",
+    "period_ps": 4100,
+    "latency": 6,
+    "dot_cycles": 1,
+    "cell_um2": 26442.8608,
+    "gmac_s": 3.9024390243902443,
+    "gmac_s_mm2": 147.58006154879598,
+    "mw": 14.0023185,
+    "pj_per_cycle_16mac": 57.409505849999995,
+    "pj_per_mac": 3.5880941156249997,
+    "liberty": {
+      "cell_pins_annotated": 9483,
+      "drivers_cross_checked": 2849,
+      "clock_buffer_load_ff": 2434.1976324155844,
+      "internal_w": 0.00914184283,
+      "switching_w": 0.00486046588,
+      "leakage_w": 1.06048823e-08,
+      "total_w": 0.0140023185,
+      "sequential_w": 0.0066707558,
+      "clock_w": 0.00338299247,
+      "combinational_w": 0.00394857116
+    },
+    "opensta": "OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.",
+    "logs": "../../../wave-physical/build/vcs/run.Sd5YRwQz"
+  },
+  "timing_pipe1": {
+    "cell_um2": 26442.8608,
+    "core_um2": 67039.296,
+    "groups_um2": {
+      "clock_tree": 962.1728,
+      "dot_logic": 6851.5712,
+      "shell_logic": 7305.7568,
+      "shell_registers": 11323.36
+    },
+    "static_min_ps": 4023,
+    "ff_max_ps": 4023,
+    "in_min_ps": 1289,
+    "clk_pw_ps": 703,
+    "clock_load_ff": 2434.1976,
+    "latency": 6,
+    "dot_cycles": 1,
+    "pe_group": 0,
+    "placement": "flat",
+    "annotation": {
+      "cell_arcs": 7087,
+      "conditional_arcs": 2056,
+      "wires": 6615,
+      "flops": 553
+    },
+    "tools": {
+      "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+      "sta": "2.7.0",
+      "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+      "vcs": "Y-2026.03_Full64"
+    },
+    "sha256": {
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "ws4_array.sv": "9a836ef11496aee469c4e2366e8d1c55179499f953d4fa8714961afdbaf3794a",
+      "mapped.v": "62721e4e3bddd20e1f1425fb5c534892f5c3bc3f5dbfb7c74042c3d0b6f77e09",
+      "cells.tsv": "85b5af65e278df0dd47b8e8416b54f9066f482841e6132ced2c3cb7475a75ca7",
+      "routed.v": "5cffeae53a0e3705af889bcef62e4b5152124c93dad697cdc50f5e59f069e857",
+      "routed.spef": "d87aa16b8a6d74c3f1398c2f04f1ba3b8f5c34668574093776c7086b29d0c0f7",
+      "relay.lib": "558bf9127fc4c70d06b19c8e03af8ac07d4ea6d7174c448537d3e5d9fa66b258",
+      "paths.tsv": "6c3ae9ab05afbc6d8ee9722f86ed0814bc9de6188a86af40360ce4ada8130047",
+      "region.v": "8b055214ded6784319b38b976be1f17d558a2397f44dfde99b33148ccfbd2058",
+      "cells.v": "ccd5869c66fbfbdec87d102c6e21f8a13fa4a22b9574ef3867aa7068aeabd1e8",
+      "power_tb.sv": "cfaee5884af37e014e0994986d18de16b749ab4552b40f7995a83d8e12d7e30d",
+      "vectors.hex": "ddab108a6e92ff043226fff8553dcd4ed4ca491931922b36347938350da2f16f",
+      "power.sdf": "6c56ddeca788d6a0e30b92157ab8b5779385f9a867dac1d5a1c78a44a42ef21a"
+    },
+    "seed": "0x5eed4444",
+    "midpoint_ffs_per_col": 0
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "period_ps": 1000,
+  "supply_v": 1.8,
+  "corner": "tt",
+  "inputs": [
+    4211198556,
+    2959007432,
+    2512048501,
+    1160075671,
+    4089715481,
+    2929227119,
+    402652741,
+    2048209145
+  ],
+  "answers": [
+    302,
+    315,
+    249,
+    118,
+    96,
+    314,
+    248,
+    81
+  ],
+  "runs": {
+    "off_5_10_1250_2500_5ps": {
+      "mode": "off",
+      "step_ps": 5,
+      "read_ps": 4000,
+      "checked_events": 4312,
+      "restart_delay_ps": 170,
+      "tx_drive_um": 2.4,
+      "skew": null,
+      "stored": [
+        302,
+        315,
+        505,
+        118,
+        96,
+        314,
+        504,
+        81
+      ],
+      "assisted": 0,
+      "banks": [
+        {
+          "level": 5,
+          "bits": 40,
+          "phase_ps": 1250,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              33.06,
+              39.537
+            ],
+            "setup": [
+              307.5,
+              8450.0
+            ],
+            "hold": [
+              527.5,
+              10150.0
+            ],
+            "tx_lead": [
+              65.427,
+              8813.001
+            ],
+            "tx_trail": [
+              617.163,
+              9599.903
+            ],
+            "cq": [
+              190.917,
+              227.459
+            ],
+            "rx": [
+              143.914,
+              173.558
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": 140.5,
+            "hold": 501.5,
+            "tx_lead": 45.427,
+            "tx_trail": 591.163
+          },
+          "errors": []
+        },
+        {
+          "level": 10,
+          "bits": 15,
+          "phase_ps": 2500,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              32.975,
+              39.462
+            ],
+            "setup": [
+              112.5,
+              9700.0
+            ],
+            "hold": [
+              697.5,
+              8900.0
+            ],
+            "tx_lead": [
+              36.78,
+              10034.31
+            ],
+            "tx_trail": [
+              614.355,
+              8350.239
+            ],
+            "cq": [
+              190.471,
+              227.735
+            ],
+            "rx": [
+              143.83,
+              173.553
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": -54.5,
+            "hold": 671.5,
+            "tx_lead": 16.78,
+            "tx_trail": 588.355
+          },
+          "errors": [
+            "negative margin"
+          ]
+        }
+      ],
+      "read_errors": [
+        2,
+        6
+      ],
+      "failures": {
+        "runt": 2,
+        "missing": 1
+      },
+      "first_bad_level": 9,
+      "first_bad_event": {
+        "case": "off_5_10_1250_2500_5ps",
+        "level": 9,
+        "kind": "gate",
+        "gate": 395,
+        "launch": 5,
+        "bit": 0,
+        "actual": 0,
+        "arrival_ps": 2077.914,
+        "width_ps": 129.919,
+        "peak_v": 1.61923,
+        "tap_ps": 1946.915,
+        "status": "runt",
+        "rise10_ps": 2049.827,
+        "fall10_ps": 2231.115
+      },
+      "storage_error": null,
+      "weak_timing_pulses": 320,
+      "first_weak_timing": {
+        "case": "off_5_10_1250_2500_5ps",
+        "level": 5,
+        "kind": "relaunch",
+        "pin": "cmd273",
+        "pulses": 8,
+        "weak": 8,
+        "min_v": 1.54866,
+        "max_v": 1.56715,
+        "min_width_ps": 114.225,
+        "max_width_ps": 114.59
+      },
+      "passed": false,
+      "deck_sha256": "f2842c5e27468ec4dcb21f427ec708a089178551a549d530bebf9ee409bfa1ef",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "hd.spice": "5bd13969f41aa52934775571b22d8c08ba61a65673ceab682068fc8304a258fc",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "1245f3079731ec254788aa7dd5235f4c99081ef27c35e96874a4ea1c6759b10f",
+      "samples": 2790,
+      "ngspice": "ngspice-45.2"
+    },
+    "full_5_10_1250_2500_5ps": {
+      "mode": "full",
+      "step_ps": 5,
+      "read_ps": 4000,
+      "checked_events": 4312,
+      "restart_delay_ps": 170,
+      "tx_drive_um": 2.4,
+      "skew": null,
+      "stored": [
+        302,
+        315,
+        249,
+        118,
+        96,
+        314,
+        248,
+        81
+      ],
+      "assisted": 452,
+      "banks": [
+        {
+          "level": 5,
+          "bits": 40,
+          "phase_ps": 1250,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              33.962,
+              39.802
+            ],
+            "setup": [
+              387.5,
+              8450.0
+            ],
+            "hold": [
+              482.5,
+              10150.0
+            ],
+            "tx_lead": [
+              65.427,
+              8813.003
+            ],
+            "tx_trail": [
+              617.16,
+              9599.915
+            ],
+            "cq": [
+              190.941,
+              227.463
+            ],
+            "rx": [
+              143.67,
+              173.556
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": 220.5,
+            "hold": 456.5,
+            "tx_lead": 45.427,
+            "tx_trail": 591.16
+          },
+          "errors": []
+        },
+        {
+          "level": 10,
+          "bits": 15,
+          "phase_ps": 2500,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              33.933,
+              39.496
+            ],
+            "setup": [
+              207.5,
+              9700.0
+            ],
+            "hold": [
+              647.5,
+              8900.0
+            ],
+            "tx_lead": [
+              36.78,
+              10034.31
+            ],
+            "tx_trail": [
+              614.355,
+              8350.223
+            ],
+            "cq": [
+              190.766,
+              227.484
+            ],
+            "rx": [
+              143.735,
+              174.552
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": 40.5,
+            "hold": 621.5,
+            "tx_lead": 16.78,
+            "tx_trail": 588.355
+          },
+          "errors": []
+        }
+      ],
+      "read_errors": [],
+      "failures": {},
+      "first_bad_level": null,
+      "first_bad_event": null,
+      "storage_error": null,
+      "weak_timing_pulses": 320,
+      "first_weak_timing": {
+        "case": "full_5_10_1250_2500_5ps",
+        "level": 5,
+        "kind": "relaunch",
+        "pin": "cmd273",
+        "pulses": 8,
+        "weak": 8,
+        "min_v": 1.54867,
+        "max_v": 1.56402,
+        "min_width_ps": 114.223,
+        "max_width_ps": 114.55
+      },
+      "read_window_ps": [
+        3507.5,
+        4382.5
+      ],
+      "last_observed_until_ps": 4400.0,
+      "passed": false,
+      "deck_sha256": "ea9a70b97f1477e8c749bcde00c2ca74084ba330ee441709bb703320cb2560a4",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "hd.spice": "5bd13969f41aa52934775571b22d8c08ba61a65673ceab682068fc8304a258fc",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "ee7d9c27f6503440f3d9a7365d6b595796031252c37a04b763ddb8f7b066d674",
+      "samples": 2790,
+      "ngspice": "ngspice-45.2"
+    },
+    "logic_5_10_1250_2500_5ps": {
+      "mode": "logic",
+      "step_ps": 5,
+      "read_ps": 4000,
+      "checked_events": 4312,
+      "restart_delay_ps": 170,
+      "tx_drive_um": 2.4,
+      "skew": null,
+      "stored": [
+        302,
+        315,
+        249,
+        118,
+        96,
+        314,
+        248,
+        81
+      ],
+      "assisted": 238,
+      "banks": [
+        {
+          "level": 5,
+          "bits": 40,
+          "phase_ps": 1250,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              33.243,
+              39.786
+            ],
+            "setup": [
+              362.5,
+              8450.0
+            ],
+            "hold": [
+              497.5,
+              10150.0
+            ],
+            "tx_lead": [
+              65.427,
+              8813.003
+            ],
+            "tx_trail": [
+              617.162,
+              9599.909
+            ],
+            "cq": [
+              190.938,
+              227.464
+            ],
+            "rx": [
+              143.681,
+              174.279
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": 195.5,
+            "hold": 471.5,
+            "tx_lead": 45.427,
+            "tx_trail": 591.162
+          },
+          "errors": []
+        },
+        {
+          "level": 10,
+          "bits": 15,
+          "phase_ps": 2500,
+          "observed_ps": {
+            "clock_high": [
+              500.0,
+              500.0
+            ],
+            "clock_low": [
+              500.0,
+              500.0
+            ],
+            "clock_slew": [
+              18.0,
+              18.0
+            ],
+            "data_slew": [
+              33.049,
+              39.482
+            ],
+            "setup": [
+              192.5,
+              9700.0
+            ],
+            "hold": [
+              672.5,
+              8900.0
+            ],
+            "tx_lead": [
+              36.78,
+              10034.31
+            ],
+            "tx_trail": [
+              614.355,
+              8350.223
+            ],
+            "cq": [
+              190.718,
+              227.483
+            ],
+            "rx": [
+              144.056,
+              174.643
+            ]
+          },
+          "slack_ps": {
+            "clock_high": 291.0,
+            "clock_low": 253.0,
+            "setup": 25.5,
+            "hold": 646.5,
+            "tx_lead": 16.78,
+            "tx_trail": 588.355
+          },
+          "errors": []
+        }
+      ],
+      "read_errors": [],
+      "failures": {},
+      "first_bad_level": null,
+      "first_bad_event": null,
+      "storage_error": null,
+      "weak_timing_pulses": 320,
+      "first_weak_timing": {
+        "case": "logic_5_10_1250_2500_5ps",
+        "level": 5,
+        "kind": "relaunch",
+        "pin": "cmd273",
+        "pulses": 8,
+        "weak": 8,
+        "min_v": 1.54866,
+        "max_v": 1.56347,
+        "min_width_ps": 114.224,
+        "max_width_ps": 114.528
+      },
+      "read_window_ps": [
+        3522.5,
+        4405.0
+      ],
+      "last_observed_until_ps": 4400.0,
+      "passed": false,
+      "deck_sha256": "062dcee0b6957df456854a64b19bb3d47ca554561cbbfa0e887915ec0fdfe232",
+      "includes_sha256": {
+        "and.spice": "f5018e3ee89e60e454bacb146fb7c74cb66244d96609984b648a4ffbf253e7b0",
+        "chain.spice": "d6387ed523fd79e9eb7e1ccea3b433f261cf29185ce64131c11174de89a430e0",
+        "dual.spice": "066c4b84b683bcc42cd36c7b33bd48d36f6d189c60a118527fafd23aa057e786",
+        "hd.spice": "5bd13969f41aa52934775571b22d8c08ba61a65673ceab682068fc8304a258fc",
+        "io.spice": "322e8f10503ed2e070cd2609d0eb2d787de44da0fd8d689daf3f474e7f26a73d",
+        "models.spice": "6cc47a962772d70a5ee33431b2a8ad0cf3c4bee31e07178d613e8c7acae14633"
+      },
+      "samples_sha256": "29eacf3690d60868a6c1f82b11969a200f0ba3013465184d9cbe76184b7a0b6c",
+      "samples": 2790,
+      "ngspice": "ngspice-45.2"
+    }
+  },
+  "pulse_table_sha256": "c5c8779e17720f3c71e365dfb110467660e99d3c7520e936de36ca64a7ec986d"
+}

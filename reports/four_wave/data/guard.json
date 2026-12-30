@@ -1,0 +1,183 @@
+{
+  "clock": {
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "skew_ps": 20
+  },
+  "nominal": {
+    "setup": [
+      89,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      50,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      282,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      67,
+      "wp_delay_94_0/A"
+    ],
+    "clock": [
+      357,
+      "clock width"
+    ]
+  },
+  "0": {
+    "setup": [
+      55,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      23,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      255,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      40,
+      "wp_delay_94_0/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "5000": {
+    "setup": [
+      41,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      15,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      233,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      23,
+      "wp_delay_94_0/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "10000": {
+    "setup": [
+      27,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      7,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      210,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      6,
+      "wp_delay_94_1/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "15000": {
+    "setup": [
+      12,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      -1,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      188,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      -13,
+      "wp_delay_94_1/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "20000": {
+    "setup": [
+      -2,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      -8,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      165,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      -32,
+      "wp_delay_94_1/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "30000": {
+    "setup": [
+      -30,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      -24,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      121,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      -71,
+      "wp_delay_94_1/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  },
+  "50000": {
+    "setup": [
+      -88,
+      "d10_180_/D:rise"
+    ],
+    "hold": [
+      -56,
+      "d01_176_/D:rise"
+    ],
+    "internal": [
+      32,
+      "wp_delay_95_1/X"
+    ],
+    "branch": [
+      -147,
+      "wp_delay_94_1/A"
+    ],
+    "clock": [
+      345,
+      "clock width"
+    ]
+  }
+}

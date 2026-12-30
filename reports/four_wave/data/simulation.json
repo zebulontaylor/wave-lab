@@ -1,0 +1,319 @@
+{
+  "direct_target": {
+    "run": "run.jCCGrQoL",
+    "trial": "fw4_direct",
+    "offset_ps": 0,
+    "tt_1500": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [],
+      "overlap_fs": 773311,
+      "hashes": {
+        "manifest.json": "007f8c92119f29316f3a0e0b80768f1f8127b9c9b551c40d9bc8eb824691c3e1",
+        "timing.json": "06cce84e69634fb4f927425d0253facfca4c66218b044f30befac189c09e5750",
+        "cases.json": "0a28e38f7bbc779e168327b9e1d5bdd09b888de89a488e9204241aceb8beb9e5"
+      },
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "spread": {
+        "dots": 38622,
+        "median_ps": 437.568,
+        "p99_ps": 855.504,
+        "max_ps": 1119.448
+      }
+    }
+  },
+  "mid21_target": {
+    "run": "run.aHUx4flr",
+    "trial": "fw4_mid21",
+    "offset_ps": 0,
+    "tt_1500": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 136765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 119395
+          }
+        }
+      ],
+      "overlap_fs": 876735,
+      "hashes": {
+        "manifest.json": "2ae7ae32c499312ba86aee161cea2b61f91464d430617c055331cb4db2a30fe9",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "spread": {
+        "dots": 38622,
+        "median_ps": 381.943,
+        "p99_ps": 892.445,
+        "max_ps": 1106.057
+      }
+    },
+    "tt_1456": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 48765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 163395
+          }
+        }
+      ],
+      "overlap_fs": 832735,
+      "hashes": {
+        "manifest.json": "2ae7ae32c499312ba86aee161cea2b61f91464d430617c055331cb4db2a30fe9",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3"
+    },
+    "tt_1550": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 236765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 69395
+          }
+        }
+      ],
+      "overlap_fs": 926735,
+      "hashes": {
+        "manifest.json": "2ae7ae32c499312ba86aee161cea2b61f91464d430617c055331cb4db2a30fe9",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3"
+    }
+  },
+  "direct_stress": {
+    "run": "run.qWHlPS9f",
+    "trial": "fw4_direct",
+    "offset_ps": 0,
+    "tt_1500": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [],
+      "overlap_fs": 773311,
+      "hashes": {
+        "manifest.json": "9f3d160db441da90d94ca2d8bd0559361c67bd17b9fd8fc8efc8851c3c79c7ea",
+        "timing.json": "06cce84e69634fb4f927425d0253facfca4c66218b044f30befac189c09e5750",
+        "cases.json": "0a28e38f7bbc779e168327b9e1d5bdd09b888de89a488e9204241aceb8beb9e5"
+      },
+      "sdf": "c607c295c6fef440d0eb6241ddfccf06b3297650491ed89f133e4ed56a6617aa",
+      "spread": {
+        "dots": 38411,
+        "median_ps": 420.967,
+        "p99_ps": 837.518,
+        "max_ps": 1124.302
+      }
+    }
+  },
+  "mid21_stress": {
+    "run": "run.GRCPwlrh",
+    "trial": "fw4_mid21",
+    "offset_ps": 0,
+    "tt_1500": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 136765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 119395
+          }
+        }
+      ],
+      "overlap_fs": 876735,
+      "hashes": {
+        "manifest.json": "8dc4dd6bc1bd8dbf64d9190dc13ad697f747bdb82b40c9e8b367b2c593d697bf",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3",
+      "spread": {
+        "dots": 38411,
+        "median_ps": 377.929,
+        "p99_ps": 856.704,
+        "max_ps": 1057.798
+      }
+    },
+    "tt_1456": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 48765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 163395
+          }
+        }
+      ],
+      "overlap_fs": 832735,
+      "hashes": {
+        "manifest.json": "8dc4dd6bc1bd8dbf64d9190dc13ad697f747bdb82b40c9e8b367b2c593d697bf",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3"
+    },
+    "tt_1550": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 236765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 69395
+          }
+        }
+      ],
+      "overlap_fs": 926735,
+      "hashes": {
+        "manifest.json": "8dc4dd6bc1bd8dbf64d9190dc13ad697f747bdb82b40c9e8b367b2c593d697bf",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "c8532f2d2b398b043972311be12fa38cc75ac95f54d01a40f86dfe4f812a83e0"
+      },
+      "sdf": "907e24e031ed1c9d517726ecc3d2baf43e5cc412844132ede6a6651ae190b9d3"
+    }
+  },
+  "mid21_ff": {
+    "run": "run.5E1TgyqD",
+    "trial": "fw4_mid21",
+    "offset_ps": 0,
+    "ff_914": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 8235
+          },
+          "hold": {
+            "pin": "m1_23/D",
+            "slack_fs": 72439
+          }
+        }
+      ],
+      "overlap_fs": 499724,
+      "hashes": {
+        "manifest.json": "db34bbab9a387ee3b269e1bf1c9245ceeccaae9b753d16176688853967276f55",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "bff0de45f0bb7e48f6ad85981c980c2e1c2797ce1744504d92d86d7ad554efd2"
+      },
+      "sdf": "ee374e5fb35216e8a04b54c166c1687d71a3bd4efe838590efbb846ea4648960"
+    }
+  },
+  "late17": {
+    "run": "run.z9owEhcD",
+    "trial": "fw4_mid21",
+    "offset_ps": 17,
+    "tt_1500": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 153765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 102395
+          }
+        }
+      ],
+      "overlap_fs": 876735,
+      "hashes": {
+        "manifest.json": "69d6ed4d895d13f6c7e350f7df7a2e530be221f8c3d7e610f465c4d044a6a225",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "0a28e38f7bbc779e168327b9e1d5bdd09b888de89a488e9204241aceb8beb9e5"
+      },
+      "sdf": "f4bd109377a6716070724d007114ae529b2bdae95ae3eff7f68a716151850285"
+    }
+  },
+  "early24": {
+    "run": "run.OHJS3NW7",
+    "trial": "fw4_mid21",
+    "offset_ps": -24,
+    "tt_1444": {
+      "words": 10000,
+      "outputs": 40,
+      "midpoint": [
+        {
+          "stage": 2,
+          "flops": 84,
+          "captures": 840000,
+          "setup": {
+            "pin": "m1_17/D",
+            "slack_fs": 765
+          },
+          "hold": {
+            "pin": "m1_70/D",
+            "slack_fs": 199395
+          }
+        }
+      ],
+      "overlap_fs": 820735,
+      "hashes": {
+        "manifest.json": "6b31c2ad3cf3ff9426afc2a7e07e09aa8f7f74c9e3fc9ec30bf64c1bd43a601a",
+        "timing.json": "9f0cc7fb7ff3857c0762ff30ec228d8cc33be0aaadf64b45708093107e02a8d3",
+        "cases.json": "30940b08215efb9de3bfedcc658fd612b4229363e92f54b52a83a3d35e309659"
+      },
+      "sdf": "07af39c77e8fd821934b567d091f5b1ee8e5dc0b2f0d0cce1a4a1f6bab1a6b0f"
+    }
+  }
+}

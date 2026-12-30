@@ -1,0 +1,198 @@
+{
+  "verdict": "pass",
+  "n_corner": "tt",
+  "p_corner": "tt",
+  "vdd": 1.8,
+  "temp_c": 25,
+  "rc_scale": 1.0,
+  "ocv_dvth_v": 0.0,
+  "periods_ps": [
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0,
+    1500.0
+  ],
+  "clk_ins_ps": 519.4,
+  "capture_cycles": 5,
+  "expected_dots": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_setup": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "observed_hold": [
+    0,
+    615,
+    511,
+    512,
+    511,
+    615,
+    357,
+    332
+  ],
+  "min_csa_setup_slack_ps": 186.9,
+  "w_out": {
+    "expected": 1,
+    "observed": 1
+  },
+  "e0_peak_v": 1.8549,
+  "e1_peak_v": 1.8768,
+  "g1_peaks_v": [
+    1.8466,
+    1.8456
+  ],
+  "e0_min_width_ps": 301.1,
+  "e1_min_width_ps": 264.8,
+  "g1_pulse_counts": [
+    6,
+    6
+  ],
+  "g1_slots": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "dot_pj_per_dot": 17.9377,
+  "gen_pj_total": 6.0755,
+  "cts_pj_total": 1.0375,
+  "amort4_pj_per_dot": 19.7159,
+  "amort4_pj_per_mac": 4.929,
+  "amort8_pj_per_dot": 18.8268,
+  "amort8_pj_per_mac": 4.7067,
+  "wire_stats": {
+    "top": {
+      "resistors": 63,
+      "ground_caps": 71,
+      "coupling_caps": 34,
+      "internal_nodes": 38,
+      "ground_ff": 241.368364,
+      "coupling_ff": 30.949791
+    },
+    "gen": {
+      "resistors": 251,
+      "ground_caps": 294,
+      "coupling_caps": 229,
+      "internal_nodes": 88,
+      "ground_ff": 78.352559,
+      "coupling_ff": 18.269096
+    },
+    "dot": {
+      "resistors": 1922,
+      "ground_caps": 2222,
+      "coupling_caps": 2887,
+      "internal_nodes": 692,
+      "ground_ff": 1219.322522,
+      "coupling_ff": 435.658182
+    }
+  },
+  "errors": [],
+  "samples_sha256": "c8b24776280f7c12fba11c25bb42a3496dd1b961138a59af63f6d0fbc1b68ede",
+  "compressor_pulses": {
+    "reg_fc0_0_drv0:Y": {
+      "count": 18,
+      "min_peak_v": 1.84079,
+      "min_width_ps": 299.5
+    },
+    "reg_fc0_0_drv1:Y": {
+      "count": 18,
+      "min_peak_v": 1.84917,
+      "min_width_ps": 298.2
+    },
+    "reg_fc0_0_drv2:Y": {
+      "count": 18,
+      "min_peak_v": 1.85035,
+      "min_width_ps": 295.9
+    },
+    "reg_fc0_1_drv0:Y": {
+      "count": 18,
+      "min_peak_v": 1.85382,
+      "min_width_ps": 306.2
+    },
+    "reg_fc0_1_drv1:Y": {
+      "count": 18,
+      "min_peak_v": 1.8541,
+      "min_width_ps": 305.5
+    },
+    "reg_fc0_1_drv2:Y": {
+      "count": 18,
+      "min_peak_v": 1.81391,
+      "min_width_ps": 303.0
+    },
+    "reg_fc0_2_drv0:Y": {
+      "count": 18,
+      "min_peak_v": 1.84742,
+      "min_width_ps": 301.2
+    },
+    "reg_fc0_2_drv1:Y": {
+      "count": 18,
+      "min_peak_v": 1.85091,
+      "min_width_ps": 300.6
+    },
+    "reg_fc0_2_drv2:Y": {
+      "count": 18,
+      "min_peak_v": 1.85679,
+      "min_width_ps": 299.9
+    },
+    "reg_fc0_3_drv0:Y": {
+      "count": 18,
+      "min_peak_v": 1.89385,
+      "min_width_ps": 317.2
+    },
+    "reg_fc1_0_drv0:Y": {
+      "count": 17,
+      "min_peak_v": 1.84644,
+      "min_width_ps": 302.9
+    },
+    "reg_fc1_0_drv1:Y": {
+      "count": 17,
+      "min_peak_v": 1.85731,
+      "min_width_ps": 299.8
+    },
+    "reg_fc1_0_drv2:Y": {
+      "count": 17,
+      "min_peak_v": 1.8554,
+      "min_width_ps": 301.5
+    },
+    "reg_fc1_1_drv0:Y": {
+      "count": 17,
+      "min_peak_v": 1.86462,
+      "min_width_ps": 313.2
+    },
+    "reg_fc1_1_drv1:Y": {
+      "count": 17,
+      "min_peak_v": 1.87269,
+      "min_width_ps": 312.4
+    }
+  }
+}
