@@ -1,5 +1,8 @@
 # Three days to test wave pipelining
 
+For the working examples, comparison reports and offline checks, see the
+[workspace guide](WORKSPACE.md). This plan describes the original three-day experiment.
+
 Aim for one useful block that accepts independent inputs on consecutive clocks, returns each result two cycles later, and beats its registered counterpart on a stated metric. Keep the 64-bit parity tree as a calibration case. Spend the optimization time on a four-product reduction. Keep the in-order CPU conventional until an execution unit earns a place in it.
 
 The [routed control experiment](reports/sky130/README.md) determines the starting point. At zero capture phase, the parity tree has three separate period ranges. They have no intersection. The unbalanced dot product and left shifter fail in every corner individually. Even with an unrestricted common capture offset, neither arithmetic block can match its baseline's period at the typical corner. Start by changing path delays.
