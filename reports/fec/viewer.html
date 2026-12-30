@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS(544,514) • WavePipe</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.42 system-ui,sans-serif;color:#142d44;background:#f2f6f9;--teal:#006c62;--muted:#486279;--border:#d2dce6;--blue:#245697;--purple:#6240a8;--rust:#a0431e}
+body{margin:0 auto;max-width:1480px;padding:14px 24px 24px;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-underline-offset:3px}
+header,nav,.line,.controls,.legend,.choice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+header,.line{justify-content:space-between}
+header{font-size:13px;margin-bottom:10px}
+header b,.eyebrow{letter-spacing:.08em;text-transform:uppercase;font:bold 12px system-ui;color:var(--teal)}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.6vw,31px);letter-spacing:-.03em}h2{font-size:17px}
+p{color:var(--muted)}.small,.legend,label,button{font-size:13px}
+select,input,button{font:inherit;border:1px solid #a7bbca;border-radius:5px;background:white;color:inherit;padding:5px 8px;max-width:100%}
+label{font-weight:600}select,input{font-weight:400}button,select{cursor:pointer}
+button:hover{background:#e6f4f2;border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #2684d8;outline-offset:2px}
+article,section,details{background:white;border:1px solid var(--border);border-radius:9px;padding:14px 16px;margin-top:12px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--teal);gap:12px}
+.stats div{border-left:3px solid var(--teal);padding-left:12px;color:var(--muted);font-size:13px}
+.stats b{display:block;font-size:22px;color:#152e46;letter-spacing:-.025em}
+.stats div:nth-child(2){border-color:var(--blue)}.stats div:nth-child(3){border-color:var(--purple)}.stats div:nth-child(4){border-color:var(--rust)}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(380px,1fr);gap:12px}
+.controls{margin:8px 0}.choice{gap:3px}.choice button{font-size:13px}.label{color:var(--muted);font-size:13px}
+#rate{width:105px}.legend{color:var(--muted);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;background:var(--teal);border-radius:2px;margin-right:4px}
+#plot{margin:11px 0}
+.track{display:grid;grid-template-columns:115px 1fr 80px;align-items:center;font-size:13px;gap:10px;margin:5px 0}
+.track>:last-child{text-align:right;font-size:12px;color:var(--muted)}
+.rail{position:relative;height:19px;background:repeating-linear-gradient(to right,#dce5ec 0 1px,#f5f8fb 1px 12.5%)}
+.rail i{position:absolute;top:1px;height:17px;background:var(--teal);border-radius:2px;min-width:1px}
+.rail .inferred{background:repeating-linear-gradient(135deg,#516e9f 0 3px,#7496c2 3px 6px)}
+.rail .alt{background:var(--purple)}.rail .input{background:#516275}
+.ticks{position:relative;height:16px}.ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+#grid{display:grid;grid-template-columns:22px repeat(32,1fr);gap:2px;align-items:center;padding:4px 0}
+#grid span{text-align:center;color:var(--muted);font-size:10px}
+#grid button{width:100%;border:0;min-width:0;height:12px;border-radius:1px;padding:0;background:#dfe8ee}
+#grid .parity,.parity{background:#a894d0}#grid .error,.error{background:#c35623}
+#grid button.selected,#grid button:hover{outline:2px solid #122e47;outline-offset:1px}
+#outcome{font-weight:600;color:var(--teal)}#outcome.fail{color:var(--rust)}
+#readout{background:#f2f6f9;border-radius:5px;padding:8px;margin-top:6px}
+#values{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 9px}
+#values code{font-size:14px;font-weight:600}#reads{font-size:12px}
+summary{cursor:pointer;font-weight:600}details p{margin-top:8px}.foot{font-size:12px;color:var(--muted);margin:9px 0}
+#probeOutput{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#probeOutput div{border-left:3px solid var(--teal);padding:5px 10px;background:#f2f6f9}
+#probeOutput div+div{border-color:var(--purple)}
+#probeOutput code{display:block;overflow-wrap:anywhere;font-weight:bold;margin:4px 0}
+#pulseEdge{vertical-align:middle;padding:0}
+.table{overflow:auto}table{width:100%;margin-top:6px;border-collapse:collapse;text-align:right}
+th,td{padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+@media(min-width:951px){
+ body{padding-top:9px}header{margin-bottom:5px}
+ article,section{padding:9px 13px;margin-top:6px}
+ .controls{margin:4px 0}.legend{margin:4px 0}
+ .track{margin-top:4px;margin-bottom:4px}
+ #grid button,#grid span{height:10px;line-height:10px}
+ #grid{padding-top:3px;padding-bottom:2px}
+ #readout{margin-top:3px;padding:6px}
+}
+@media(max-width:950px){.main{grid-template-columns:1fr}#grid button{height:16px}}
+@media(max-width:600px){body{padding:12px}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:17px}.track{grid-template-columns:90px 1fr 55px;font-size:11px;gap:6px}.track>:last-child{font-size:10px}.ticks span:nth-child(even){display:none}article,section{padding:10px}#grid{gap:1px}#grid button{height:12px}}
+</style>
+<header>
+<b>WavePipe / Ethernet FEC</b>
+<nav><a href="pareto.html#surfing">Pareto</a><a href="surfing.html#routed">Pulse tests</a><a href="rv32.html#dot8">RV32</a><a href="../reports/fec/README.md">FEC report</a></nav>
+</header>
+<div class="line">
+<h1>Follow a codeword through RS(544,514)</h1>
+<div class="choice" role="group" aria-label="Receive architecture">
+<button id="banked">Banked RX</button><button id="striped">Striped RX</button>
+</div>
+</div>
+<p>CAE VCS · Four codewords per group · 17 rows × 1,280 bits · 38 complete groups after reset</p>
+<section class="stats" aria-live="polite">
+<div>First row to first result<b id="latency"></b></div>
+<div>Receive path<b id="receiver"></b></div>
+<div>Inferred array storage<b id="bits"></b></div>
+<div>Projected MAC rate<b id="rateValue"></b></div>
+</section>
+<div class="line controls">
+<div class="controls"><label>Assumed MHz <input type="number" min="1" max="5000" step="any" id="rate" value="664.0625"></label><button id="target">800G target</button><button id="mapped">Key solver TT</button><span class="small" id="coded"></span></div>
+<span class="label">Clock assumptions project time and rate. Full-link timing remains unverified.</span>
+</div>
+<main class="main">
+<article>
+<div class="line"><h2>Group timing</h2><span class="label" id="start"></span></div>
+<div class="legend"><span><i class="dot"></i>Logged transfer</span><span><i class="dot" style="background:#7496c2"></i>Scheduled work</span><span><i class="dot" style="background:#6240a8"></i>Other receiver</span></div>
+<div id="plot"></div>
+<p class="small" id="difference"></p>
+<p class="small" id="resources"></p>
+</article>
+<article>
+<div class="line"><h2>Received symbols</h2><span id="outcome"></span></div>
+<div class="controls">
+<label>Group <select id="group"></select></label>
+<label>Word <select id="word"><option value="0">0A</option><option value="1">0B</option><option value="2">1A</option><option value="3">1B</option></select></label>
+<div class="choice"><button id="clean">Clean</button><button id="limit">15 errors</button><button id="failed">Rejected</button></div>
+</div>
+<p class="small" id="errors"></p>
+<div id="grid" aria-label="Rows zero through sixteen, 32 symbols per row"></div>
+<div class="legend"><span><i class="dot" style="background:#dfe8ee"></i>Message</span><span><i class="dot parity"></i>Parity</span><span><i class="dot error"></i>Changed</span><label>Symbol <input id="index" type="number" min="0" max="543" value="514"></label></div>
+<div id="readout" aria-live="polite"><div id="values"></div><p id="reads"></p></div>
+</article>
+</main>
+<details id="overlap">
+<summary>Pulse trace · 16 simultaneous syndrome engines on 152 consecutive edges</summary>
+<p>Separate CAE VCS run · 12 groups · 204 consecutive rows · 368 clocks to the first result. The 950 ps digital pulse model covers TX feedback, both syndrome passes and Chien search. The remaining RTL uses ideal register timing.</p>
+<div class="controls">
+<label>Edge <input type="range" id="pulseEdge" min="144" max="295" value="160"> <output id="edgeValue"></output></label>
+<label>Engine <select id="engine"></select></label>
+<label>Root <select id="root"></select></label>
+<span class="label">Sampled 500 ps after the rising edge</span>
+</div>
+<div id="probeOutput" aria-live="polite">
+<div>New 80-bit input<code id="launch"></code><span id="newChunk" class="small"></span></div>
+<div>Previous input’s 10-bit partial<code id="partial"></code><span id="oldChunk" class="small"></span></div>
+<div>Previous word at RX<code id="repair"></code><span id="lastWord" class="small"></span></div>
+</div>
+<p class="small">All 132 launch pairs and 300 prior result pairs in each observed engine carried valid complementary rails. The 30 partials per engine match the channel symbols on the preceding edge. <a href="../reports/fec/overlap.json">Trace hashes and counts</a></p>
+</details>
+<details>
+<summary>Timing by component · how close is the 1,505.882 ps target?</summary>
+<p>These registered alternatives use different pipelines from the links above. Each row gives a separate SKY130 pre-layout setup bound in ps. Lower is faster. TT, FF and SS refer to typical, fast and slow delay.</p>
+<div class="table"><table><thead><tr><th>Independent screen</th><th>TT</th><th>FF</th><th>SS</th><th>Cells, µm²</th></tr></thead><tbody id="components"></tbody></table></div>
+<p id="projection"></p>
+<p class="small">The sum counts two syndrome passes per engine and includes evaluator test registers. It excludes queues and integration. The slow corner misses the target. See the <a href="../reports/fec/README.md#what-timing-supports">component measurements</a>.</p>
+</details>
+<details>
+<summary>Read the timing and error records</summary>
+<p>The horizontal axis counts rising edges since the first accepted row of this group. The ranges on the right include both endpoints. The test records TX, channel and RX rows. Internal bars use the fixed stage schedule. A following group can start every 17 clocks. Groups 32–37 contain deliberate gaps.</p>
+<p>The test flips symbols between the encoder and the receiver. Each word can correct up to 15 bad symbols, including parity. The rejected example has 16 errors chosen to force a failure. Other patterns beyond 15 can decode to a different valid word. The display compares both receivers against a common checked trace.</p>
+<p>The key solver preset uses its mapped TT setup bound, including enable paths. The link also needs gearbox, parity, correction and memory timing. The full design has no routed timing result.</p>
+<p>Timing uses settled Boolean RTL. Separate pulse simulations test selected circuits. Generic Yosys counts exclude physical memory macros, clocks, wiring and the pulse network. At 664.0625 MHz the FEC input represents 803.125 Gb/s, including transcoding overhead. User packet throughput depends on framing and traffic.</p>
+</details>
+<p class="foot">Source files · <a href="../reports/fec/landmarks.json">Trace hashes</a> · <a href="../reports/fec/schedule.json">Schedule</a> · <a href="../../wave-array/surfing/fec/README.md">Port contract</a></p>
+<script>
+"use strict";
+const trace = LINK_DATA;
+const get=id=>document.getElementById(id);
+const number=n=>n.toLocaleString("en-US");
+const candidate=trace.candidate, screens=candidate.independent_screens;
+for(const [key,name] of Object.entries({tx:"TX · 32-symbol update",syndrome:"Syndromes · balanced",key:"Key · four contexts",evaluator:"Corrections · local control"})){
+ const row=get("components").insertRow();
+ for(const value of [name,...["tt","ff","ss"].map(k=>number(screens[k].component_ps[key])),number(candidate.area_um2[key])]){
+  row.insertCell().textContent=value;
+ }
+}
+get("projection").textContent="TX has "+screens.tt.tx_slack_ps+" ps of setup margin at TT. A banked link with these components would need "+candidate.schedule.edges.rx_first+" clocks and eight slots per engine. Sixteen engines add up to "+candidate.array_cells_mm2.toFixed(2)+" mm² of mapped cells.";
+const labels=["0A","0B","1A","1B"];
+for(let i=0;i<16;i++)get("engine").add(new Option(Math.floor(i/4)+" · "+labels[i%4],i));
+for(let i=0;i<30;i++)get("root").add(new Option(i,i));
+function drawOverlap(){
+ const probe=trace.probes[+get("pulseEdge").value-144], engine=+get("engine").value;
+ const root=+get("root").value, bank=Math.floor(engine/4), word=engine%4;
+ const at=t=>{
+  const elapsed=t-trace.timed[bank].projected.rx_launch;
+  const g=bank+4*Math.floor(elapsed/68), offset=8*(elapsed%68);
+  return {g,label:"Group "+g+" · "+labels[word]+" · symbols "+offset+"–"+(offset+7)};
+ };
+ const old=at(probe.tick-1), group=trace.timed[old.g], status=group.words[word];
+ get("edgeValue").textContent=probe.tick;
+ get("launch").textContent=probe.launch.slice(20*(15-engine),20*(16-engine));
+ const partial=(BigInt("0x"+probe.partial)>>BigInt(300*engine+10*root))&1023n;
+ get("partial").textContent=partial.toString(16).padStart(3,"0")+" hex · root "+root;
+ get("newChunk").textContent=at(probe.tick).label;
+ get("oldChunk").textContent=old.label;
+ get("repair").textContent=status.failed?"Rejected":status.corrected?status.corrected+" corrected":"Clean";
+ get("lastWord").textContent="Group "+old.g+" · "+labels[word]+" · edges "+group.projected.rx_first+"–"+group.projected.rx_last;
+}
+for(const id of ["pulseEdge","engine","root"])get(id).oninput=drawOverlap;
+drawOverlap();
+const modes={banked:"Banked",striped:"Striped"};
+let mode="striped", g=2, c=0, pos=514;
+const grid=get("grid"), tiles=[];
+for(let i=0;i<trace.groups.length;i++)get("group").add(new Option(String(i),i));
+function caption(label){const el=document.createElement("span"); el.textContent=label;grid.append(el)}
+caption("r");
+for(let i=0;i<32;i++)caption(i%4===0||i===31?i:"");
+for(let i=0;i<544;i++){
+ if(i%32===0)caption(i/32);
+ const tile=document.createElement("button");
+ tile.onclick=()=>{pos=i;drawSymbol()};
+ tile.onkeydown=event=>{
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-32,ArrowDown:32}[event.key];
+  if(step){event.preventDefault();pos=Math.max(0,Math.min(543,pos+step));drawSymbol();tiles[pos].focus()}
+ };
+ tiles.push(tile);grid.append(tile);
+}
+function drawSymbol(){
+ const a=trace.groups[g], w=a.words[c], edges=a[mode], row=Math.floor(pos/32);
+ get("index").value=pos;
+ const tx=w.tx.slice(3*pos,3*pos+3), changed=w.changes.find(x=>x[0]===pos);
+ const rx=changed?changed[1].toString(16).padStart(3,"0"):tx;
+ const input=pos>=514?"parity":tx, result=w.failed?rx:tx;
+ get("values").innerHTML=[["Input",input],["TX",tx],["Channel",rx],["Result",result]].map(([k,v])=>'<span>'+k+' <code>'+v+'</code></span>').join("");
+ get("reads").textContent="Hex · Row "+row+" · "+(pos>=514?"Parity":"Message")+" · TX "+(edges.tx_first+row)+" → channel "+(edges.channel_sample+row)+" → RX "+(edges.rx_first+row);
+ tiles.forEach((el,i)=>{el.classList.toggle("selected",i===pos);el.tabIndex=i===pos?0:-1});
+}
+function draw(){
+ const a=trace.groups[g], w=a.words[c], e=a[mode], other=mode==="banked"?"striped":"banked", ref=a[other], start=a.input[0];
+ const f=get("rate").valueAsNumber, valid=f>=1&&f<=5000;
+ const timing=t=>t+" ticks"+(valid?" · "+(t*1000/f).toFixed(1)+" ns":"");
+ for(const k of Object.keys(modes))get(k).setAttribute("aria-pressed",String(k===mode));
+ get("group").value=g;get("word").value=c;
+ get("latency").textContent=timing(e.rx_first-start);
+ get("receiver").textContent=timing(e.rx_first-e.channel_sample);
+ get("bits").textContent=number(trace[mode].memory_bits)+" bits";
+ get("rateValue").textContent=valid?(f*1.28*16/17).toFixed(2)+" Gb/s":"—";
+ get("coded").textContent=valid?(f*1.28).toFixed(2)+" Gb/s coded":"Choose 1–5,000 MHz";
+ get("start").textContent="Group "+g+" · start edge "+start;
+ const stages=[
+ ["Input",start,a.input[16],"input"],["TX engine",e.tx_launch,e.tx_engine_result+67,"inferred"],
+ ["TX rows",e.tx_first,e.tx_last,""],["Channel",e.channel_sample,e.channel_sample+16,""],
+ ["Syndromes",e.rx_launch,e.syndrome,"inferred"],["Key solver",e.key_launch,e.key_result,"inferred"],
+ ["Corrections",e.eval_launch,e.delta_first+(mode==="banked"?67:16),"inferred"],
+ ["Check masks",e.verify_launch,e.verified,"inferred"],
+ [modes[mode]+" RX",e.rx_first,e.rx_last,""],[modes[other]+" RX",ref.rx_first,ref.rx_last,"alt"]];
+ let axis="";
+ for(let i=0;i<=400;i+=50)axis+='<span style="left:'+i/4+'%">'+i+'</span>';
+ const plot=get("plot");
+ plot.innerHTML='<div class="track"><span>Ticks</span><div class="ticks">'+axis+'</div><span>First – last</span></div>';
+ for(const [name,lo,hi,style] of stages){
+  let bar="";
+  for(const [l,h] of style==="input"?a.input.map(x=>[x,x]):[[lo,hi]]){
+   bar+='<i class="'+style+'" style="left:'+(l-start)/4+'%;width:'+(h-l+1)/4+'%"></i>';
+  }
+  plot.insertAdjacentHTML("beforeend",'<div class="track"><span>'+name+'</span><div class="rail" title="Edges '+lo+'–'+hi+'">'+bar+'</div><span>'+(lo-start)+'–'+(hi-start)+'</span></div>');
+ }
+ get("difference").textContent="Striping saves "+(a.banked.rx_first-a.striped.rx_first)+" clocks by processing four eight-symbol chunks at once. Both receivers start a new group every 17 clocks on continuous input.";
+ get("resources").textContent=modes[mode]+" link · "+number(trace[mode].flops)+" flops · "+number(trace[mode].logic_cells)+" generic logic cells";
+ const parity=w.changes.filter(x=>x[0]>=514).length;
+ get("errors").textContent=w.changes.length+" changed · "+(w.changes.length-parity)+" message · "+parity+" parity";
+ get("outcome").textContent=w.failed?"Rejected":w.corrected?w.corrected+" corrected":"Clean";
+ get("outcome").className=w.failed?"fail":"";
+ const changed=new Set(w.changes.map(x=>x[0]));
+ tiles.forEach((el,i)=>{
+  el.className=changed.has(i)?"error":i>=514?"parity":"";
+  el.title="Symbol "+i+" · "+(i>=514?"parity":"message")+(changed.has(i)?" · changed":"");
+  el.setAttribute("aria-label",el.title);
+ });
+ drawSymbol();
+}
+function select(group,word,index){
+ g=group;c=word;pos=index??trace.groups[g].words[c].changes[0]?.[0]??0;draw();
+}
+get("group").onchange=e=>select(+e.target.value,c);
+get("word").onchange=e=>select(g,+e.target.value);
+get("index").onchange=e=>{if(e.target.value!==""&&e.target.validity.valid)pos=+e.target.value;drawSymbol()};
+get("rate").oninput=draw;
+get("target").onclick=()=>{get("rate").value=664.0625;draw()};
+get("mapped").onclick=()=>{get("rate").value=(1e6/trace.key_ps).toFixed(5);draw()};
+get("clean").onclick=()=>select(0,0,0);
+get("limit").onclick=()=>select(2,0,514);
+get("failed").onclick=()=>select(26,0,0);
+for(const k of Object.keys(modes))get(k).onclick=()=>{mode=k;draw()};
+draw();
+</script>
+</html>

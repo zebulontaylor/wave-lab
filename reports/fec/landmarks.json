@@ -1,0 +1,29 @@
+{
+  "banked": {
+    "first": 614,
+    "gaps": 24,
+    "last": 1283,
+    "link_hex_sha256": "8c9cdaabcdc7840749f9f838411100e85a3a6587b79ff079bbfd012bfd86aba1",
+    "link_log_sha256": "f92156b40f48b9efd30f416320c85f54fa4572e9de1e2d9d998584b160372b5e",
+    "marker": "PASS fec_link_tb frames=38"
+  },
+  "first_input": 249,
+  "groups": 38,
+  "last_input": 918,
+  "striped": {
+    "first": 445,
+    "gaps": 24,
+    "last": 1114,
+    "link_hex_sha256": "8c9cdaabcdc7840749f9f838411100e85a3a6587b79ff079bbfd012bfd86aba1",
+    "link_log_sha256": "d7d41a097edd8172819704791018eefc3cd59ea5af6ba451a72234e3bad0a5dc",
+    "marker": "PASS fec_striped_tb frames=38"
+  },
+  "words": {
+    "at_limit": 114,
+    "changed_parity": 769,
+    "changed_symbols": 1908,
+    "clean": 14,
+    "corrected": 132,
+    "failed": 6
+  }
+}

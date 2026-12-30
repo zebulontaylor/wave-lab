@@ -1,0 +1,44 @@
+{
+  "matched_ps": 7800,
+  "latency_cycles": 5,
+  "pipe": {
+    "cell_um2": 26734.3904,
+    "clock_load_ff": 2212.6269,
+    "min_ps": 7719,
+    "tested_ps": 7800,
+    "gmac_s": 0.5128205128205128,
+    "matrices_million_s": 8.012820512820513,
+    "last_to_output_ns": 39.0,
+    "peak_mw": 8.42454564,
+    "peak_pj_mac": 16.427863998,
+    "matched_mw": 8.42454564,
+    "matched_pj_mac": 16.427863998
+  },
+  "surf": {
+    "cell_um2": 28272.1152,
+    "clock_load_ff": 1948.4329,
+    "min_ps": 6946,
+    "tested_ps": 7000,
+    "gmac_s": 0.5714285714285714,
+    "matrices_million_s": 8.928571428571429,
+    "last_to_output_ns": 35.0,
+    "peak_mw": 13.945383084086737,
+    "peak_pj_mac": 24.40442039715179,
+    "matched_mw": 12.761249905941689,
+    "matched_pj_mac": 24.884437316586293
+  },
+  "change_pct": {
+    "cell_um2": 5.751860345392434,
+    "clock_load_ff": -11.940286905126218,
+    "min_ps": -10.014250550589454,
+    "tested_ps": -10.256410256410254,
+    "gmac_s": 11.428571428571432,
+    "matrices_million_s": 11.428571428571432,
+    "last_to_output_ns": -10.256410256410254,
+    "peak_mw": 65.53276200289821,
+    "peak_pj_mac": 48.55504282311376,
+    "matched_mw": 51.47701076424687,
+    "matched_pj_mac": 51.47701076424687
+  },
+  "evidence_sha256": "6481ca7e1be3e7886ff4f53ae9ae5a8eaa66287c3194c8fa772649fd1551e0b2"
+}
