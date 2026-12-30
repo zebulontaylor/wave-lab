@@ -1,0 +1,64 @@
+{
+  "layout": "csa2",
+  "compiler": "Y-2026.03_Full64",
+  "inputs": {
+    "cells.v": "05c675d53b7f282675cd933b11005295d33d0ffbea5c606d020102021682feae",
+    "routed.v": "030ebcc7ccbd783dc4c7dca20f0382496887b3579ff5f766c0439a3850c72ef4",
+    "gate_tb.sv": "de3e718ce32f2bf57319a1acaf7d105ee9c057023b3e7c35a237544fd76a6b5a",
+    "cases.json": "8e7c71aa0dd45721e5032a168ec103468f87d7e430d86d3dd7d36652618fd36a",
+    "tt.sdf": "6bc271ddbd05c95b36970eb7e22a680cec3b359e33c000bc1a9f6673f386800e",
+    "manifest.json": "d04e3ded423986cf9e05df2a9e8398d3adc56ad384db1bd43f0a5def41f9da8f",
+    "timing.json": "c567fb0ca292b955ffbd845d1f15b36cb223bfed36578b2dade671672d8144b4"
+  },
+  "evidence": {
+    "summary.log": "fa531812ce0ce4db4c84d62b802df363ae7fd0ae527bd71ef25bb12f686e0753",
+    "pin_checks.json": "e7d3226dc37a207872c81e67bb76c438f46a01e0efe0326117ade82f3213838e",
+    "version.log": "9e19318f8a3c7cd5f65e1bc9279837c13dd4c701069b96738d4fe41a527abcef",
+    "tt_9000.log": "d7e6e0cdf09e1bb5f3dc77feb23a5e2419cb0e96de5ae18e622dd6f151d54c99",
+    "tt_9000_bit0_events.log": "cd3ac4b473937c9edeee1316b4cc8d795c2b9b8c60aa0e3cd186fb6e0856f072",
+    "tt_9000_bit1_events.log": "f17665c002cbb9dbf67bf3fd8dc13115e8d0109e96352b09fcf2a58ae8d20877",
+    "tt_9000_bit2_events.log": "4a891e64dca4d277ce3aa5392db1b16c02f10ef7ee22feeac84f674f1c513fa2",
+    "tt_9000_bit3_events.log": "132c59958ce8c7e3aa3a098bd97441c301b547c83c1ce2ea7d07117364fc40c6",
+    "tt_9000_bit4_events.log": "cd7691bde5cd660c7d875389464ffb8c402de718f0f43c648cf0e57d3253a1f4",
+    "tt_9000_bit5_events.log": "277450a21ddaeb474a0aba6d8f982ab741c5058631934e86f61d78c1967842ae",
+    "tt_9000_bit6_events.log": "857f1340944b6c91d0cb0c81dda0384e87ea6d8efd18fbf11e2561c49923369c",
+    "tt_9000_bit7_events.log": "b7b4ae632da99e1f63e3d83ac4a5eb17131b7462e1a94723b533cefd92b86d5f",
+    "tt_9000_bit8_events.log": "0cb4f03cbd4b5c35ac4b915c48619a1b67a6c6a8a3eeabb37e116ed2fd82dd62",
+    "tt_9000_bit9_events.log": "bd352784ccc39859d5c9d7d403d282616f974066e2b2688aee73a9b26e31d19f",
+    "tt_9000_stimulus.log": "186831ff086f90de6ad39323945a435b8bc11cc5b517f14d0ffaa66dc71cf1df",
+    "compile_tt.log": "e7ff15129d2748ceabbc9332b2f1e88a62187912ba1a1adebb90e6d71f8d1ea1"
+  },
+  "cases": {
+    "tt_9000": {
+      "launch": null,
+      "top": "dot4csa_wave",
+      "expected_latency": 2,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "d04e3ded423986cf9e05df2a9e8398d3adc56ad384db1bd43f0a5def41f9da8f",
+        "cases.json": "8e7c71aa0dd45721e5032a168ec103468f87d7e430d86d3dd7d36652618fd36a",
+        "timing.json": "c567fb0ca292b955ffbd845d1f15b36cb223bfed36578b2dade671672d8144b4"
+      },
+      "passed": false,
+      "first_bad_launch": {
+        "index": 0,
+        "pin": "_511_",
+        "reason": "launch 0: Launch 0 output 9 Q=1 expected=0 on edge 2 at 68428325 fs"
+      },
+      "pins": {},
+      "annotation": {
+        "cell_arcs": 912,
+        "conditional_arcs": 384,
+        "wires": 762,
+        "flops": 42,
+        "sdf_sha256": "6bc271ddbd05c95b36970eb7e22a680cec3b359e33c000bc1a9f6673f386800e"
+      },
+      "errors": [
+        "_511_: launch 0: Launch 0 output 9 Q=1 expected=0 on edge 2 at 68428325 fs",
+        "expected 10000 launches, got 4"
+      ]
+    }
+  },
+  "skipped": []
+}

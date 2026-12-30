@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WavePipe · Local delay variation</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1050px;margin:auto;padding:3.5vw 24px 36px;color:#142b40;background:#f6f7f4;
+  font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0 0 .5rem}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.2;letter-spacing:-.04em}
+h2{font-size:1.35rem;letter-spacing:-.02em}
+small,.note{color:#485e6e;font-size:.86rem}
+header{font:bold .8rem monospace;letter-spacing:.12em;color:#126a60;margin-bottom:14px}
+section{border-top:2px solid #142b40;margin-top:24px;padding-top:18px}
+nav{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+label,button,select{font:600 .87rem system-ui;color:inherit}
+button,select{background:white;border:1px solid #9cabb5;border-radius:5px;padding:8px;cursor:pointer}
+select{display:block;margin-top:5px}
+button:hover{background:#e0eef8}
+output{font-weight:700;color:#184d99}
+input{accent-color:#184d99;width:100%;margin:0}
+.row{display:grid;grid-template-columns:196px 1fr 150px;align-items:center;gap:20px}
+.track{height:83px;position:relative;background:linear-gradient(#cad3d4,#cad3d4) center/100% 1px no-repeat}
+.track>*{position:absolute}
+.track .band{top:26px;height:32px;background:#c4e7dd;border-inline:2px solid #117164}
+.track .crossed{background:repeating-linear-gradient(125deg,#f7e3d9,#f7e3d9 4px,#efc1aa 4px,#efc1aa 6px);border-color:#994325}
+.dot{width:6px;height:6px;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#9ba5b0}
+.dot.ok{width:10px;height:10px;background:#126a60;border:1px solid white}
+.guard{top:8px;bottom:8px;background:#1857b52e;border-inline:1px solid #184d99}
+.cursor{height:100%;border-left:2px solid #184d99}
+.axis{display:flex;justify-content:space-between}
+.pass{color:#076353}
+.fail{color:#a03915}
+.case{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.case span{flex:1;border-top:1px solid #cad3d4;position:relative}
+.case i{position:absolute;top:-10px;height:20px;background:currentColor}
+.case span:after{content:"";position:absolute;left:50%;top:-19px;height:38px;border-left:2px solid #142b40}
+.case b{width:190px}
+.case strong{width:186px;text-align:right}
+#pairs{margin:16px 0;line-height:2.75}
+#connected{margin-top:12px}
+#surf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:12px 0}
+#surf p{display:flex;justify-content:space-between;border-bottom:5px solid #d7e4e5;position:relative}
+#surf i{position:absolute;bottom:-5px;height:5px;background:#126a60}
+@media(max-width:750px){
+ body{padding:20px 15px}
+ .row{grid-template-columns:1fr auto;gap:0;margin:12px 0}
+ .row>:nth-child(2){grid-column:1/-1;grid-row:2}
+ .row>:last-child{text-align:right}
+ .track{height:58px}
+ .track .band{top:13px}
+ #surf{grid-template-columns:1fr;gap:8px}
+ .case{display:grid;grid-template-columns:auto auto;gap:0}
+ .case span{grid-column:1/-1;grid-row:2;margin:17px 0}
+ .case b,.case strong{width:auto;font-size:.86rem}
+}
+</style>
+<header>WAVEPIPE / SKY130 HD / 2×2 TILE</header>
+<h1>How much room is there between waves?</h1>
+<p>A longer period gives the current result more time to settle. It also gives the next launch more time to overwrite it before the second capture edge.</p>
+<section>
+<nav>
+<label>Layout<select id="layout"></select></label>
+<label>Cell corner<select id="corner"></select></label>
+<label>Clock step<select id="step"><option value="100">100 ps controller</option><option value="50">50 ps trial</option></select></label>
+<button id="reset">Preset</button>
+<button id="fine">Try tile_joint2 at 17,650 ps SS</button>
+</nav>
+<div class="row">
+<label for="period">Period ± source error<br><output id="value"></output></label>
+<div><input type="range" id="period"><small class="axis" id="axis"></small></div>
+<b>Static screen</b>
+</div>
+<div id="tracks" aria-live="polite"></div>
+<p class="note">Each dot is a clock period T. Green dots pass. The blue band spans the selected period and its source error. It must fit inside the green window. Stripes mark crossed bounds. Periods are in ps.</p>
+<p id="summary"></p>
+<small>Two-cycle capture at zero phase. The lower limit is the largest of the setup, internal separation and directional pulse limits. Next-wave hold sets the upper limit. The model includes 20 ps uncertainty, 5 ps jitter and 1,000 ppm drift, rounded up. The percentages apply to cell delays above and below the die center. Wire delays stay fixed.</small>
+</section>
+<section>
+<h2>One falling edge at the receiver</h2>
+<p id="intro"></p>
+<div id="pairs"></div>
+<p class="note" id="words"></p>
+<p>With the upper half faster, VCS caught the wrong bit on launch 142 at 18,200 ps. At 17,650 ps, VCS and replay agreed on all 400,000 bit captures.</p>
+<small>The bars show the isolated operand pair at three fixed SDF replay points, independent of the controls above. Synthetic delay changes do not predict silicon yield.</small>
+</section>
+<section>
+<h2>Surfing with a traveling timing pulse</h2>
+<p>A separate model repeats the response of one pulse-assisted AND gate simulated in ngspice. The bars show the spread in data arrival relative to the pulse, in ps. Each gate delay and timing hop can vary independently by ±2%.</p>
+<div id="surf"></div>
+<small>The last two rows show the spread at stage 36. A hop is the time the pulse takes to reach the next gate. The fixed chain uses the TT hop everywhere. The tracked chain scales that hop with local gate delay. Both assume ideal pulses at 1.8 V and 25 °C across process corners. These phase spans exclude the pulse’s own drift relative to a receiver clock. The routed tiles use ordinary gates.</small>
+<p id="connected"></p>
+</section>
+<script>
+"use strict";
+const {layouts,pair,surf}=__DATA__;
+const byId=id=>document.getElementById(id);
+const layout=byId("layout"), corner=byId("corner"), step=byId("step"), period=byId("period");
+const fmt=n=>n.toLocaleString("en-US");
+const fields=["Nominal","Upper half −5%","Upper −5%, lower +5%"];
+for(const key of Object.keys(layouts)) layout.add(new Option(key,key));
+for(const key of Object.keys(layouts[layout.value])) corner.add(new Option(key,key));
+corner.value="ss_n40C_1v40";
+function scale(){
+  const {preset,rows}=layouts[layout.value][corner.value];
+  const ends=rows.flatMap(r=>[r.low,r.high]);
+  period.min=100*Math.floor(Math.min(preset,...ends)/100)-100;
+  period.max=100*Math.ceil(Math.max(preset,...ends)/100)+100;
+  period.step=step.value;
+  period.value=preset;
+  byId("reset").textContent="Preset "+fmt(preset)+" ps";
+  byId("axis").innerHTML="<span>"+fmt(+period.min)+"</span><span>"+fmt(+period.max)+" ps</span>";
+  draw();
+}
+function draw(){
+  const {rows}=layouts[layout.value][corner.value];
+  const t=+period.value, delta=5+Math.ceil(t/1000);
+  const start=+period.min, end=+period.max, grid=+step.value;
+  const onGrid=c=>c % grid === 0;
+  const at=x=>(x-start)*100/(end-start)+"%";
+  const span=(a,b)=>'left:'+at(a)+';right:'+(100*(end-b)/(end-start))+'%';
+  byId("value").textContent=fmt(t)+" ± "+delta+" ps";
+  byId("tracks").innerHTML=rows.map(({low,high,limit,codes},i)=>{
+    const valid=codes.filter(onGrid);
+    const early=t-delta<low, late=t+delta>high;
+    const lower={setup:"Setup",internal:"Internal",directional:"Pulse"}[limit];
+    const verdict=early&&late?"Both fail":early?lower+" fails":late?"Hold fails":"Pass";
+    let dots="";
+    for(let x=start;x<=end;x+=grid)
+      dots+='<i class="dot '+(valid.includes(x)?"ok":"")+'" style="left:'+at(x)+'"></i>';
+    return `<div class="row">
+      <div><b>${fields[i]}</b><br><small>${lower} · T ≥ ${fmt(low)}<br>Hold · T ≤ ${fmt(high)}</small></div>
+      <div class="track" aria-hidden="true">
+        <div class="band ${low>high?"crossed":""}" style="${span(Math.min(low,high),Math.max(low,high))}"></div>
+        ${dots}<div class="guard" style="${span(t-delta,t+delta)}"></div>
+        <div class="cursor" style="left:${at(t)}"></div>
+      </div>
+      <div><b class="${valid.includes(t)?"pass":"fail"}">${verdict}</b><br>
+      <small>${valid.length===1?fmt(valid[0])+" ps only":valid.length+" passing codes"}</small></div></div>`;
+  }).join("");
+  const common=rows[0].codes.filter(c=>onGrid(c) && rows.every(r=>r.codes.includes(c)));
+  let summary;
+  if(common.length){
+    const range=common.length===1?fmt(common[0]):fmt(common[0])+"–"+fmt(common.at(-1));
+    summary="All three cases pass at "+range+" ps on this grid.";
+  }else if(rows[1].codes.length && !rows[1].codes.some(onGrid)){
+    summary="The 100 ps grid skips the window for the faster upper half. Try the 50 ps grid.";
+  }else if(rows[2].low>rows[2].high){
+    summary="With opposing changes, the minimum period exceeds the hold limit by "+
+      fmt(rows[2].low-rows[2].high)+" ps. A finer grid cannot restore overlap.";
+  }else{
+    summary="No code on this grid passes all three cases.";
+  }
+  byId("summary").textContent=summary;
+}
+layout.onchange=scale;
+corner.onchange=scale;
+step.onchange=()=>{
+  const grid=+step.value;
+  const nearest=Math.round(+period.value/grid)*grid;
+  period.step=grid;
+  period.value=nearest;
+  draw();
+};
+byId("reset").onclick=scale;
+period.oninput=draw;
+byId("fine").onclick=()=>{
+  layout.value="tile_joint2";
+  corner.value="ss_n40C_1v40";
+  step.value=50;
+  scale();
+  period.value=17650;draw();
+};
+scale();
+byId("intro").textContent=`SS · tile_joint2 · ${pair.pin} · Bit ${pair.bit} must be high at capture. An early fall puts a zero on D before the clock edge.`;
+const scaleFs=2.2*Math.max(...pair.rows.map(r=>Math.abs(r.dt)));
+byId("pairs").innerHTML=pair.rows.map(({period,dt,actual},i)=>{
+  const w=100*Math.abs(dt)/scaleFs;
+  return `<div class="case"><b>${i?"Upper −5%":"Nominal"} · ${fmt(period)} ps</b>
+    <span class="${actual?"pass":"fail"}"><i style="left:${dt<0?50-w:50}%;width:${w}%"></i></span>
+    <strong class="${actual?"pass":"fail"}">${(Math.abs(dt)/1000).toFixed(3)} ps ${dt<0?"before":"after"} · D=${actual}</strong></div>`;
+}).join("");
+byId("words").textContent=`Launch ${pair.words[0]} then ${pair.words[1]}. Repeating the first word keeps D high in all three runs.`;
+const maxSpan=Math.max(...Object.values(surf.spans).flatMap(c=>Object.values(c)));
+const labels={launch:"At launch",fixed:"Fixed TT hop",tracked:"Tracked hop"};
+byId("surf").innerHTML=Object.entries(surf.spans).map(([tag,c])=>
+  `<div><b>${tag.toUpperCase()}</b>`+Object.entries(c).map(([key,v])=>
+  `<p>${labels[key]}<b>${v.toFixed(2)}</b><i style="width:${100*v/maxSpan}%"></i></p>`
+  ).join("")+"</div>").join("");
+byId("connected").textContent=`At SS without added variation, the isolated model predicts ${surf.predicted.toFixed(2)} ps of spread after six gates. Connecting the six gates in ngspice gives ${surf.connected.toFixed(2)} ps for the same two launch phases. Increasing the pulse delay per gate by 15% reduces it to ${surf.tuned.toFixed(2)} ps.`;
+</script>
+</html>

@@ -1,0 +1,40 @@
+`timescale 1fs/1fs
+
+module oscillator_tb;
+    bit clk, active;
+    logic [63:0] data;
+    wire [39:0] sums;
+    int fd;
+
+    tiledcompact_wave dut (.clk, .rows(data[31:0]), .cols(data[63:32]), .sums);
+    // Pins 0..63 launch data. Pins 64..103 capture the four sums.
+    wire [103:0] leaf = @CLK@;
+    wire [103:0] d = @D@;
+    wire [103:0] q = @Q@;
+
+    always @(clk) if (active) $fdisplay(fd, "K %0d 104 %b", $time, clk);
+    for (genvar j = 0; j < 104; j++) begin : trace
+        always @(leaf[j]) if (active) $fdisplay(fd, "K %0d %0d %b", $time, j, leaf[j]);
+        always @(d[j]) if (fd) $fdisplay(fd, "D %0d %0d %b", $time, j, d[j]);
+        always @(q[j]) if (fd) $fdisplay(fd, "Q %0d %0d %b", $time, j, q[j]);
+    end
+
+    task automatic pulse(input time rise_fs, fall_fs, input logic [63:0] next_word);
+        #(rise_fs - $time);
+        active = 1;
+        clk = 1;
+        #(fall_fs - $time);
+        clk = 0;
+        data = next_word;
+    endtask
+
+    initial begin
+@REPLAY@
+        // Observe the clock tree and data paths settling after the last fall.
+        #100000000;
+        $fdisplay(fd, "E %0d", $time);
+        $fclose(fd);
+        $display("PASS oscillator_tb");
+        $finish;
+    end
+endmodule

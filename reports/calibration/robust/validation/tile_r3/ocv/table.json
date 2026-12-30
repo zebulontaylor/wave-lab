@@ -1,0 +1,238 @@
+{
+  "feasible": true,
+  "errors": [],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [
+    {
+      "lo": 0,
+      "hi": 0,
+      "clk_code": 3,
+      "tag": "ss",
+      "corner": "ss_n40C_1v40",
+      "period_ps": 12400,
+      "reference_margin_ps": 998,
+      "sensor_margin_fs": 1779000
+    },
+    {
+      "lo": 1,
+      "hi": 1,
+      "clk_code": 2,
+      "tag": "tt",
+      "corner": "tt_025C_1v80",
+      "period_ps": 3000,
+      "reference_margin_ps": 1824,
+      "sensor_margin_fs": 1213350
+    },
+    {
+      "lo": 3,
+      "hi": 3,
+      "clk_code": 1,
+      "tag": "ff",
+      "corner": "ff_n40C_1v95",
+      "period_ps": 1900,
+      "reference_margin_ps": 1909,
+      "sensor_margin_fs": 1489500
+    }
+  ],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 2803,
+      "max_period_ps": 3739,
+      "pulse_min_period_ps": 1242,
+      "directional_min_period_ps": 2215,
+      "rejected_by": null,
+      "candidates": 6,
+      "point": {
+        "period_ps": 3000,
+        "short_ps": 2992,
+        "long_ps": 3008,
+        "short_half_ps": 1493,
+        "period_margin_ps": 189,
+        "checks": {
+          "setup": {
+            "corner": "tt_025C_1v80",
+            "node": "d10_180_/D:rise",
+            "slack_ps": 378
+          },
+          "hold": {
+            "corner": "tt_025C_1v80",
+            "node": "d01_176_/D:fall",
+            "slack_ps": 731
+          },
+          "internal": {
+            "corner": "tt_025C_1v80",
+            "node": "wp_delay_121_1/X",
+            "slack_ps": 1174
+          }
+        },
+        "ocv_checks": {
+          "setup": {
+            "node": "d10_176_/D:rise",
+            "slack_fs": 79850,
+            "passed": true
+          },
+          "hold": {
+            "node": "d01_176_/D:fall",
+            "slack_fs": 522800,
+            "passed": true
+          },
+          "pulse": {
+            "node": "d00_71_/CLK:high",
+            "slack_fs": 1744000,
+            "passed": true
+          },
+          "internal": {
+            "node": "wp_delay_121_1/X",
+            "slack_fs": 688400,
+            "passed": true
+          },
+          "directional": {
+            "node": "d00_213_/Y->wp_delay_112_0/A:rise",
+            "slack_fs": 331370,
+            "passed": true
+          }
+        }
+      }
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 1791,
+      "max_period_ps": 2308,
+      "pulse_min_period_ps": 810,
+      "directional_min_period_ps": 1474,
+      "rejected_by": null,
+      "candidates": 3,
+      "point": {
+        "period_ps": 1900,
+        "short_ps": 1893,
+        "long_ps": 1907,
+        "short_half_ps": 944,
+        "period_margin_ps": 102,
+        "checks": {
+          "setup": {
+            "corner": "ff_n40C_1v95",
+            "node": "d00_184_/D:rise",
+            "slack_ps": 205
+          },
+          "hold": {
+            "corner": "ff_n40C_1v95",
+            "node": "d01_180_/D:fall",
+            "slack_ps": 401
+          },
+          "internal": {
+            "corner": "ff_n40C_1v95",
+            "node": "wp_delay_112_0/X",
+            "slack_ps": 670
+          }
+        },
+        "ocv_checks": {
+          "setup": {
+            "node": "d00_184_/D:rise",
+            "slack_fs": 8100,
+            "passed": true
+          },
+          "hold": {
+            "node": "d01_180_/D:fall",
+            "slack_fs": 265150,
+            "passed": true
+          },
+          "pulse": {
+            "node": "d10_134_/CLK:high",
+            "slack_fs": 1078000,
+            "passed": true
+          },
+          "internal": {
+            "node": "wp_delay_113_1/X",
+            "slack_fs": 359650,
+            "passed": true
+          },
+          "directional": {
+            "node": "d00_213_/Y->wp_delay_112_0/A:rise",
+            "slack_fs": 129336,
+            "passed": true
+          }
+        }
+      }
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 11715,
+      "max_period_ps": 13734,
+      "pulse_min_period_ps": 7495,
+      "directional_min_period_ps": 10631,
+      "rejected_by": null,
+      "candidates": 7,
+      "point": {
+        "period_ps": 12400,
+        "short_ps": 12382,
+        "long_ps": 12418,
+        "short_half_ps": 6188,
+        "period_margin_ps": 667,
+        "checks": {
+          "setup": {
+            "corner": "ss_n40C_1v40",
+            "node": "d11_176_/D:fall",
+            "slack_ps": 1334
+          },
+          "hold": {
+            "corner": "ss_n40C_1v40",
+            "node": "d01_196_/D:fall",
+            "slack_ps": 1316
+          },
+          "internal": {
+            "corner": "ss_n40C_1v40",
+            "node": "wp_delay_119_1/X",
+            "slack_ps": 3159
+          }
+        },
+        "ocv_checks": {
+          "setup": {
+            "node": "d11_176_/D:fall",
+            "slack_fs": 170100,
+            "passed": true
+          },
+          "hold": {
+            "node": "d01_196_/D:fall",
+            "slack_fs": 605000,
+            "passed": true
+          },
+          "pulse": {
+            "node": "d00_71_/CLK:high",
+            "slack_fs": 4881000,
+            "passed": true
+          },
+          "internal": {
+            "node": "wp_delay_119_1/X",
+            "slack_fs": 1295950,
+            "passed": true
+          },
+          "directional": {
+            "node": "d11_213_/Y->wp_delay_118_0/A:rise",
+            "slack_fs": 22761,
+            "passed": true
+          }
+        }
+      }
+    }
+  },
+  "ocv_ppm": 50000,
+  "skew_ps": 20,
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "034f82590ea84deb4745f81275968d4131739b099f29d6194db71a7a28b9afe3",
+    "summary.json": "fda6ca43b266197df6cedfbcdf5e825357ed24b7a3a13c1b543eeaf2a29b49fe",
+    "routed.v": "c5b1c2ef164ac7c7a4c419d6fd7b0357a589fac2f8e291aff81c39ffdaf63a4a",
+    "directional.json": "4bd4725a7f3bce976ee846ff37e1498fa40037f92db4b9f6fe5a0d85f48bd5f4",
+    "tt.sdf": "5bd18486f72fb999cf52a2a21691e5bf69bbdf5c3cf3310cd88515b90a623e89",
+    "ff.sdf": "d89da452bb2532de05a74e0f29c1128d5828c4fccca6912362404b398934c1f5",
+    "ss.sdf": "d234e1c5ad80d534c710088f52d592e1c74e49c891ce7dfb1edc67f2bef965ca",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+    "bounds.json": "885bd1737512908b48274dc8ceec0b57b1309de966712d5914c7eb20db7170d0"
+  }
+}

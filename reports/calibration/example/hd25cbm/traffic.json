@@ -1,0 +1,35 @@
+{
+  "tt": {
+    "raw_rises": 10144,
+    "reload_fs": 9420000000,
+    "warmup_rises": 46,
+    "checked_words": 10000,
+    "held_reads": 11,
+    "restart_reads": 4,
+    "insertion_fs": 387640,
+    "min_stable_before_fs": 545776,
+    "min_stable_after_fs": 301612
+  },
+  "ff": {
+    "raw_rises": 10252,
+    "reload_fs": 5420000000,
+    "warmup_rises": 82,
+    "checked_words": 10000,
+    "held_reads": 20,
+    "restart_reads": 4,
+    "insertion_fs": 268618,
+    "min_stable_before_fs": 278372,
+    "min_stable_after_fs": 187342
+  },
+  "ss": {
+    "raw_rises": 10056,
+    "reload_fs": 33450000000,
+    "warmup_rises": 14,
+    "checked_words": 10000,
+    "held_reads": 9,
+    "restart_reads": 4,
+    "insertion_fs": 1171792,
+    "min_stable_before_fs": 1800946,
+    "min_stable_after_fs": 1063008
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "top": "small_hd_wave",
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "output": "result",
+  "words": 10000,
+  "middles": [],
+  "check_launch_clocks": true,
+  "seed": "0xd1b54a32d192ed03",
+  "launches": [
+    "_40_",
+    "_41_",
+    "_42_",
+    "_43_",
+    "_44_",
+    "_45_",
+    "_46_",
+    "_47_",
+    "_48_",
+    "_49_",
+    "_50_",
+    "_51_",
+    "_52_",
+    "_53_",
+    "_54_",
+    "_55_",
+    "_56_",
+    "_57_",
+    "_58_",
+    "_59_",
+    "_60_",
+    "_61_",
+    "_62_",
+    "_63_"
+  ],
+  "captures": [
+    "_32_",
+    "_33_",
+    "_34_",
+    "_35_",
+    "_36_",
+    "_37_",
+    "_38_",
+    "_39_"
+  ],
+  "route": "build/trials/hd/route/small_hd_wave",
+  "annotation": {
+    "tt": {
+      "cell_arcs": 124,
+      "conditional_arcs": 72,
+      "wires": 120,
+      "flops": 32,
+      "sdf_sha256": "70c96a3255294e6cab1878414afd042e46b8cd8793af13b5dc7bdc63ea9bb8e9",
+      "raw_sdf_sha256": "142143b0466e24134c76214dfbfc54c71972583a7f4d824a28da670ffaf035b9"
+    },
+    "ff": {
+      "cell_arcs": 124,
+      "conditional_arcs": 72,
+      "wires": 120,
+      "flops": 32,
+      "sdf_sha256": "85f6221352ca304c7ec1a3f67a869ff4867fa1307eb82044876c0ffb0d580785",
+      "raw_sdf_sha256": "ba6a3351e1bde7e6fc30ed8ef051a4bd90823be0360baedf37e7c01d40c3d1df"
+    },
+    "ss": {
+      "cell_arcs": 124,
+      "conditional_arcs": 72,
+      "wires": 120,
+      "flops": 32,
+      "sdf_sha256": "e481abd590f5bf58ac3d4aae190e6b563dd48875d6e78f930af709429c27b230",
+      "raw_sdf_sha256": "9b02f49dad21eec5607e9605b0c9290a8a0432e5e31ce90bbea9291dd21d0dd1"
+    }
+  },
+  "source_sha256": {
+    "routed.v": "000862eac96346b0d4f5a37fd9f168567da9cad91cff985dc3bd003f3f0b9e1f",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "c31ba1105d0b4dc8fbd3c0dee071291fcdddb1e752152bb6babd45642beacb09",
+    "routed.spef": "dd35cdf38d4e6321b4636fb4d517793bd4d7c1c20e01940b84760b0dd47e99d6",
+    "timing.json": "0ad8f1f3b145e3ed11efd6f6edc04fac47b4617677d2a161a0ee553dac98f91c"
+  },
+  "sha256": {
+    "routed.v": "000862eac96346b0d4f5a37fd9f168567da9cad91cff985dc3bd003f3f0b9e1f",
+    "cells.v": "b803f9509ff9924ba6bd3ff56af80f7242de26d6efc0baa01ec0554da22466c2",
+    "gate_tb.sv": "85fc95e8ad19e2ff196b8c63c638e75273c3f94e8059d1652c8eb11fb6a53a91",
+    "timing.json": "0ad8f1f3b145e3ed11efd6f6edc04fac47b4617677d2a161a0ee553dac98f91c",
+    "directional.json": "525e2096bf27c9719739b18b764004d2381bf90b586c8984f7506f34ac12e679"
+  }
+}

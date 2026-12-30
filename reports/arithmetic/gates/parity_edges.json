@@ -1,0 +1,787 @@
+{
+  "layout": "parity_wave",
+  "compiler": "Y-2026.03_Full64",
+  "inputs": {
+    "cells.v": "5a077ce9bc3611a8b0c2778458fbb51a344186eba57f166fd49c9000ebb1c475",
+    "routed.v": "eaed973fecf7a0591edb1cc77877badef9c48cd39760484400b64be6bc7c3ce4",
+    "gate_tb.sv": "9711c1179a9d60caf1de3f1de981a33ac64ec13a6b22b833c7a549cf7b05c996",
+    "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+    "ff.sdf": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b",
+    "ss.sdf": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc",
+    "tt.sdf": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236",
+    "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+    "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+  },
+  "evidence": {
+    "summary.log": "3a6e7ecfa3bbba9223a0f4e8ad5be757ba902e0808a54c65ff6a77352ba02388",
+    "pin_checks.json": "976b18edf2268faabe422c7d99d07c724dd805b5b295b0d327745ce4bc2abb5f",
+    "version.log": "60c01855802f2cf27fd171e9084c4e0d785856306150f95bd905c12c76745a87",
+    "tt_900.log": "b937d9f04895677311f130aaf7d6ac9fe816a9c7534bea15671ebba1b9497021",
+    "tt_900_bit0_events.log": "a7daf8d717e4db4615db86b59dd93c92c5a374b0e167a3f6228aa8d22c217dc6",
+    "tt_900_stimulus.log": "b9f59245ab9ed930cbf5053af702a3fb338b243cf5e1c4e87980337529a4dc20",
+    "compile_tt.log": "46a6b15cce4ecec1acee9d2f0a735470de62e361d431abe5909faaebcb746676",
+    "ff_600.log": "0d8018859dd7327886e821a73689e39eb205196151e349b27712c6d1749c732c",
+    "ff_600_bit0_events.log": "9f48026d2d80ad51e695572ab0a1b2a153f5eed8b64030a5113523a614785a3b",
+    "ff_600_stimulus.log": "f07194ce79b99f0c59734da30c536e1d3ec428154e7d307f91872d443f85b253",
+    "compile_ff.log": "38a15f487a075f54425e62625270af6f0963709c60e7ecb6458b7e73e39ea5de",
+    "ss_3600.log": "6ae20ec56ff04700d78977f86a11cd498987c25d7c3cc2168e23d1d45a81f1c9",
+    "ss_3600_bit0_events.log": "db54e969d06a0ab83c0827026e6f06d615a3b3f7e38e0d555d8131e33be9671b",
+    "ss_3600_stimulus.log": "912810a4c7290c982dfd46330c5e764bae0c77343e757454eafcd71f6e2bf957",
+    "compile_ss.log": "561f64b287b789fa27d3e058cab05c7625b3bdfb490e421db03b6380b6c7284c",
+    "tt_2000.log": "6d5aa812488933ed1fe0587e534854e318b7f22d29de983024c91be420162259",
+    "tt_2000_bit0_events.log": "08b85970eb5c8ace24e149a8ca8493b020c3ec16067f77456de36d4dc7eeb661",
+    "tt_2000_stimulus.log": "b719b50cae7cee8076544cd01e46a0d5f53cd977c019a238dce3b3b46c5c54fb",
+    "tt_774.log": "775c825083407d50c77539e15ed3c8afa791dc83540444c094125e2828e8cb1b",
+    "tt_774_bit0_events.log": "af44bde3792813cc11160edfb7a4f73c143a69fee69a50e57a5a2114ffb63e7f",
+    "tt_774_stimulus.log": "d0b633f313e88a82f7c9a42af4b69df82f8c286a00bee1ca5d6158280d0c63b1",
+    "tt_1029.log": "8fc45deef19afae0c5bf9a0a7eb23cf7bdf569d9e8eedc4d114e77498dee87b8",
+    "tt_1029_bit0_events.log": "7bad3eb2da083b1326843db67188e18f98c31795cc4bd23bfee53b15515ed03d",
+    "tt_1029_stimulus.log": "b86206e41234bff6257bee725c76ac98ae4ba7ce225ea82a6dfb35be2b954e9b",
+    "ff_491.log": "93147a00c3eb4f8ffdc018609584673bc689093dc8f9dbdb8dedde150d060ea8",
+    "ff_491_bit0_events.log": "21ff26e7bb94edf03d6bf1938bd1d07b71e415734542f58bf88a7052c6522017",
+    "ff_491_stimulus.log": "a08320ea40bfb5d5e6c5d137d0683f88c8ee8b9cdc0252646192a60edd471770",
+    "ff_656.log": "bd5aa9e30f52465554c4bf1461cc522557e57c2950f6e1235db2c9736883fb20",
+    "ff_656_bit0_events.log": "07785a121214cf682fffccc29fe26a4c72f688bbea786b6382fe9512bbdd5c0d",
+    "ff_656_stimulus.log": "cd84acda5f9c4b6611341e3f49392dd2360beb84a6d7e5544c33dbdd756c7904",
+    "ss_3515.log": "01eafa291b012e47785d9b9fb66222df2f8f13def80bdf53f84a8338c9aea2d9",
+    "ss_3515_bit0_events.log": "3dc0528ea6652a860187ed1855d639acb08ce9ea408ecccb134e4d8e1f200ee0",
+    "ss_3515_stimulus.log": "9912ed7627a06c2842cac4d711e9ffc6db059be41b9e89d5dcf69774882f9332",
+    "ss_3637.log": "4e3109924dc5d877bc24a9341b3c4dbc7279fde37ef325a39e1042209073e54c",
+    "ss_3637_bit0_events.log": "4d191486626ce58cb81ddd329cec4dde2c08bdf98eddee778a184c47edc91b10",
+    "ss_3637_stimulus.log": "03e3035f52d09fba5a16fd6ee643e6c33ee140d99136028150efa90a6e1ab485",
+    "tt_773.log": "ce0909a8c27b5484582da7bbdb56f8361e2ecc88193a39223ff85cee79c5c066",
+    "tt_773_bit0_events.log": "f350e14050f2380e5dc366f7f640bf25ead84630e8a2395700cf804aa83d0301",
+    "tt_773_stimulus.log": "05da9666b3a461739ce2323a9f253a4ffb7aa4291a019647e6cbb71371eb181b",
+    "tt_1030.log": "cf0c0e07dd390f0946668de5834dc14a168a717139b26e15889428de2317f59d",
+    "tt_1030_bit0_events.log": "ad6743605f9da75c2112fe30a82130b900c435d7825e4c67bb7d78973915f0b7",
+    "tt_1030_stimulus.log": "82087c05e68be033ffcd5651e24fe9ecbc05497a02cb6fe4860080cbaed0216c",
+    "ff_490.log": "f1aac65ac23bc49a648a4d68f35cda31d0d53650ca908956e031c3a97f10b45c",
+    "ff_490_bit0_events.log": "a43d96443d83a65790710922a7b450e5d0912eff2446aeaa13a2d93943a4876f",
+    "ff_490_stimulus.log": "af873a4f6ced61aefeb2b212e7fc4acb4527d972df925be790687d2e1b9ec732",
+    "ff_657.log": "82eaded6b4aa0f8d02dfd9c025cfdeed2a95ceaf82fbf94f0413ec17c23c0da8",
+    "ff_657_bit0_events.log": "38d2823891a83e9c12680ec47a99042bd4026d4606bb60579056cc4e1f72fa13",
+    "ff_657_stimulus.log": "18a7792df7b98b2000962612c265909df9c6c7b3224077972136a3b4a5da6a69",
+    "ss_3514.log": "388517cc832f9c469f4104a015940af5ffe01c36a552af68e548041b0fb2f038",
+    "ss_3514_bit0_events.log": "b97c38509f240b677d4331cad81e0505f42bfaf1cb2c84bbbdb1e70e2051910f",
+    "ss_3514_stimulus.log": "cf9ed25f4f5ddf9325dc3a91fd97bd86379a174290e5aeff9dc50789874a3b78",
+    "ss_3638.log": "dfb08b27afeea93cc02439e32897b001752c28d1a16feb8940e53f03963b76c4",
+    "ss_3638_bit0_events.log": "99c43591f3cc545b298dae72e98b2eebfa7adf91b7f33a1bafb31de470a7b073",
+    "ss_3638_stimulus.log": "4e78ebcda6523a7ed17bf8deee830794157e8a30e9a3d7ff3c033ee2deba8f17"
+  },
+  "cases": {
+    "tt_900": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6433,
+          "first_capture_fs": 52256136,
+          "last_capture_fs": 9051356136,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "insertion_fs": 455136,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      }
+    },
+    "ff_600": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6811,
+          "first_capture_fs": 51516933,
+          "last_capture_fs": 6050916933,
+          "margins_fs": {
+            "0": [
+              92000,
+              0
+            ],
+            "1": [
+              52000,
+              4000
+            ]
+          },
+          "insertion_fs": 315933,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b"
+      }
+    },
+    "ss_3600": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 8509,
+          "first_capture_fs": 58663437,
+          "last_capture_fs": 36055063437,
+          "margins_fs": {
+            "0": [
+              744000,
+              0
+            ],
+            "1": [
+              297000,
+              0
+            ]
+          },
+          "insertion_fs": 1462437,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc"
+      }
+    },
+    "tt_2000": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 1,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6433,
+          "first_capture_fs": 52456136,
+          "last_capture_fs": 20050456136,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "insertion_fs": 455136,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      }
+    },
+    "tt_774": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6433,
+          "first_capture_fs": 52004136,
+          "last_capture_fs": 7791230136,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "insertion_fs": 455136,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      }
+    },
+    "tt_1029": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6433,
+          "first_capture_fs": 52514136,
+          "last_capture_fs": 10341485136,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "insertion_fs": 455136,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      }
+    },
+    "ff_491": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6811,
+          "first_capture_fs": 51298933,
+          "last_capture_fs": 4960807933,
+          "margins_fs": {
+            "0": [
+              92000,
+              0
+            ],
+            "1": [
+              52000,
+              4000
+            ]
+          },
+          "insertion_fs": 315933,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b"
+      }
+    },
+    "ff_656": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6811,
+          "first_capture_fs": 51628933,
+          "last_capture_fs": 6610972933,
+          "margins_fs": {
+            "0": [
+              92000,
+              0
+            ],
+            "1": [
+              52000,
+              4000
+            ]
+          },
+          "insertion_fs": 315933,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b"
+      }
+    },
+    "ss_3515": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 8509,
+          "first_capture_fs": 58493437,
+          "last_capture_fs": 35204978437,
+          "margins_fs": {
+            "0": [
+              744000,
+              0
+            ],
+            "1": [
+              297000,
+              0
+            ]
+          },
+          "insertion_fs": 1462437,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc"
+      }
+    },
+    "ss_3637": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 8509,
+          "first_capture_fs": 58737437,
+          "last_capture_fs": 36425100437,
+          "margins_fs": {
+            "0": [
+              744000,
+              0
+            ],
+            "1": [
+              297000,
+              0
+            ]
+          },
+          "insertion_fs": 1462437,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc"
+      }
+    },
+    "tt_773": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": false,
+      "first_bad_launch": {
+        "index": 2967,
+        "pin": "_126_/D",
+        "reason": "launch 2967: D changed to 0 at capture -125707 fs"
+      },
+      "pins": {
+        "_126_/D": {
+          "error": "launch 2967: D changed to 0 at capture -125707 fs",
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      },
+      "errors": [
+        "_126_/D: launch 2967: D changed to 0 at capture -125707 fs"
+      ]
+    },
+    "tt_1030": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6433,
+          "first_capture_fs": 52516136,
+          "last_capture_fs": 10351486136,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              80000,
+              0
+            ]
+          },
+          "insertion_fs": 455136,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "fb0db54704ad0b7f25483c298f31e98f8fc507821179a68bd0506cbf31bc9236"
+      }
+    },
+    "ff_490": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": false,
+      "first_bad_launch": {
+        "index": 2967,
+        "pin": "_126_/D",
+        "reason": "launch 2967: D changed to 0 at capture -91482 fs"
+      },
+      "pins": {
+        "_126_/D": {
+          "error": "launch 2967: D changed to 0 at capture -91482 fs",
+          "margins_fs": {
+            "0": [
+              92000,
+              0
+            ],
+            "1": [
+              52000,
+              4000
+            ]
+          },
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b"
+      },
+      "errors": [
+        "_126_/D: launch 2967: D changed to 0 at capture -91482 fs"
+      ]
+    },
+    "ff_657": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 6811,
+          "first_capture_fs": 51630933,
+          "last_capture_fs": 6620973933,
+          "margins_fs": {
+            "0": [
+              92000,
+              0
+            ],
+            "1": [
+              52000,
+              4000
+            ]
+          },
+          "insertion_fs": 315933,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "ad1e3b0a6532ba0b40b62b12c79033007e56c6d3828bb383b8762890cfb78a5b"
+      }
+    },
+    "ss_3514": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": false,
+      "first_bad_launch": {
+        "index": 644,
+        "pin": "_126_/D",
+        "reason": "launch 644: D changed to 0 at capture -742365 fs"
+      },
+      "pins": {
+        "_126_/D": {
+          "error": "launch 644: D changed to 0 at capture -742365 fs",
+          "margins_fs": {
+            "0": [
+              744000,
+              0
+            ],
+            "1": [
+              297000,
+              0
+            ]
+          },
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc"
+      },
+      "errors": [
+        "_126_/D: launch 644: D changed to 0 at capture -742365 fs"
+      ]
+    },
+    "ss_3638": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 5035
+      },
+      "top": "parity_wave",
+      "expected_latency": 2,
+      "seed": "0xffffffffffffffff",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "5195472d3e3a143c396ba850f0d777be38695f89abfae24de4e1f2a185fde5a1",
+        "cases.json": "0cde8fe913902543fb08323ac67192622cd1d9c89c560784d43891b72d53de0f",
+        "timing.json": "57056b6260d424edf9284d6445dcef4e167694cb032008cfda035deb5e1d7cb5"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_126_/D": {
+          "captures": 10000,
+          "changes": 8509,
+          "first_capture_fs": 58739437,
+          "last_capture_fs": 36435101437,
+          "margins_fs": {
+            "0": [
+              744000,
+              0
+            ],
+            "1": [
+              297000,
+              0
+            ]
+          },
+          "insertion_fs": 1462437,
+          "bit": 0
+        }
+      },
+      "annotation": {
+        "cell_arcs": 332,
+        "conditional_arcs": 252,
+        "wires": 274,
+        "flops": 65,
+        "sdf_sha256": "2c60942ff57d96456044686a5bcd234516f2ffa7b88d1cec1a490a7d722951fc"
+      }
+    }
+  },
+  "skipped": []
+}

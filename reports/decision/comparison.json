@@ -1,0 +1,354 @@
+{
+  "cell_um2": {
+    "compact_cut15": 10453,
+    "tile_r3": 11184,
+    "tile_r3c": 11059,
+    "bridge": 164,
+    "tap4b": 410,
+    "tap4b_control": 2185,
+    "mixed4r": 703,
+    "mixed4r_control": 2166,
+    "fifo": 8712
+  },
+  "core_um2": {
+    "compact_cut15": 67039.296,
+    "tile_r3": 67039.296,
+    "tile_r3c": 67039.296,
+    "bridge": 9774.3744,
+    "tap4b": 1941.8624,
+    "tap4b_control": 9774.3744,
+    "mixed4r": 2828.9632,
+    "mixed4r_control": 9774.3744,
+    "fifo": 47845.888
+  },
+  "fastest": {
+    "tt": {
+      "pipe_ps": 3200,
+      "wave_ps": 3000,
+      "pipe_mtiles_s": 312.5,
+      "wave_mtiles_s": 333.333,
+      "rate_gain_pct": 6.667,
+      "density_gain_pct": -0.305,
+      "spare_um2": -34.133
+    },
+    "ff": {
+      "pipe_ps": 2000,
+      "wave_ps": 1900,
+      "pipe_mtiles_s": 500.0,
+      "wave_mtiles_s": 526.316,
+      "rate_gain_pct": 5.263,
+      "density_gain_pct": -1.617,
+      "spare_um2": -180.842
+    },
+    "ss": {
+      "pipe_ps": 13500,
+      "wave_ps": 12400,
+      "pipe_mtiles_s": 74.074,
+      "wave_mtiles_s": 80.645,
+      "rate_gain_pct": 8.871,
+      "density_gain_pct": 1.755,
+      "spare_um2": 196.282
+    }
+  },
+  "calibration": {
+    "tap4b": {
+      "period_ps": {
+        "tt": 3000,
+        "ff": 2100,
+        "ss": 12700
+      },
+      "codes": 9,
+      "data_passes": 12,
+      "sensor_limit_ppm": 2148,
+      "sensor_aperture_misses_at_5pct": 10,
+      "shared_um2": 2595
+    },
+    "mixed4r": {
+      "period_ps": {
+        "tt": 3200,
+        "ff": 2000,
+        "ss": 12700
+      },
+      "codes": 11,
+      "data_passes": 14,
+      "sensor_limit_ppm": 6265,
+      "sensor_aperture_misses_at_5pct": 13,
+      "shared_um2": 2869
+    }
+  },
+  "grouped": {
+    "fixed_cut_ps": 13500,
+    "fixed_wave_ps": null,
+    "groups": 11,
+    "fast": {
+      "rate": {
+        "wins": 9,
+        "ties": 2,
+        "losses": 0
+      },
+      "bare_density": {
+        "wins": 5,
+        "ties": 0,
+        "losses": 6
+      },
+      "equal_control_density": {
+        "wins": 5,
+        "ties": 0,
+        "losses": 6
+      },
+      "equal_fifo_control_density": {
+        "wins": 8,
+        "ties": 0,
+        "losses": 3
+      }
+    },
+    "margin": {
+      "rate": {
+        "wins": 6,
+        "ties": 2,
+        "losses": 3
+      },
+      "bare_density": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 10
+      },
+      "equal_control_density": {
+        "wins": 3,
+        "ties": 0,
+        "losses": 8
+      },
+      "equal_fifo_control_density": {
+        "wins": 5,
+        "ties": 0,
+        "losses": 6
+      }
+    },
+    "anchors": {
+      "tt": {
+        "fast": {
+          "pipe_ps": 3300,
+          "wave_ps": 3200,
+          "pipe_mtiles_s": 303.03,
+          "wave_mtiles_s": 312.5,
+          "rate_gain_pct": 3.125,
+          "density_gain_pct": -3.615,
+          "spare_um2": -404.344
+        },
+        "margin": {
+          "pipe_ps": 3300,
+          "wave_ps": 3200,
+          "pipe_mtiles_s": 303.03,
+          "wave_mtiles_s": 312.5,
+          "rate_gain_pct": 3.125,
+          "density_gain_pct": -3.615,
+          "spare_um2": -404.344
+        },
+        "extra_control": {
+          "break_even_n": null,
+          "density_gain_pct": {
+            "1": -24.178,
+            "4": -10.655,
+            "16": -6.486
+          }
+        },
+        "extra_control_with_fifo": {
+          "break_even_n": null,
+          "density_gain_pct": {
+            "1": -13.804,
+            "4": -4.877,
+            "16": -2.349
+          }
+        }
+      },
+      "ff": {
+        "fast": {
+          "pipe_ps": 2000,
+          "wave_ps": 2000,
+          "pipe_mtiles_s": 500.0,
+          "wave_mtiles_s": 500.0,
+          "rate_gain_pct": 0.0,
+          "density_gain_pct": -6.536,
+          "spare_um2": -731.0
+        },
+        "margin": {
+          "pipe_ps": 2000,
+          "wave_ps": 2000,
+          "pipe_mtiles_s": 500.0,
+          "wave_mtiles_s": 500.0,
+          "rate_gain_pct": 0.0,
+          "density_gain_pct": -6.536,
+          "spare_um2": -731.0
+        },
+        "extra_control": {
+          "break_even_n": null,
+          "density_gain_pct": {
+            "1": -26.475,
+            "4": -13.363,
+            "16": -9.32
+          }
+        },
+        "extra_control_with_fifo": {
+          "break_even_n": null,
+          "density_gain_pct": {
+            "1": -16.416,
+            "4": -7.76,
+            "16": -5.308
+          }
+        }
+      },
+      "ss": {
+        "fast": {
+          "pipe_ps": 13500,
+          "wave_ps": 12500,
+          "pipe_mtiles_s": 74.074,
+          "wave_mtiles_s": 80.0,
+          "rate_gain_pct": 8.0,
+          "density_gain_pct": 0.941,
+          "spare_um2": 105.24
+        },
+        "margin": {
+          "pipe_ps": 13500,
+          "wave_ps": 12700,
+          "pipe_mtiles_s": 74.074,
+          "wave_mtiles_s": 78.74,
+          "rate_gain_pct": 6.299,
+          "density_gain_pct": -0.649,
+          "spare_um2": -72.543
+        },
+        "extra_control": {
+          "break_even_n": null,
+          "density_gain_pct": {
+            "1": -21.844,
+            "4": -7.905,
+            "16": -3.608
+          }
+        },
+        "extra_control_with_fifo": {
+          "break_even_n": 10,
+          "density_gain_pct": {
+            "1": -11.151,
+            "4": -1.949,
+            "16": 0.657
+          }
+        }
+      }
+    }
+  },
+  "stream": {
+    "compact_cut15": {
+      "tt": {
+        "falling_mtiles_s": 243.36,
+        "matched_hold_fs": 424945,
+        "fifo_hold_fs": 353000
+      },
+      "ff": {
+        "falling_mtiles_s": 389.376,
+        "matched_hold_fs": 277007,
+        "fifo_hold_fs": 189000
+      },
+      "ss": {
+        "falling_mtiles_s": 57.685,
+        "matched_hold_fs": 1314147,
+        "fifo_hold_fs": 1511000
+      }
+    },
+    "tile_r3": {
+      "tt": {
+        "falling_mtiles_s": 259.584,
+        "matched_hold_fs": -662588,
+        "fifo_hold_fs": 141000
+      },
+      "ff": {
+        "falling_mtiles_s": 409.87,
+        "matched_hold_fs": -442082,
+        "fifo_hold_fs": 51000
+      },
+      "ss": {
+        "falling_mtiles_s": 62.803,
+        "matched_hold_fs": -3144880,
+        "fifo_hold_fs": 574000
+      }
+    }
+  },
+  "fastest_energy": {
+    "tt": {
+      "pipe_ps": 3200,
+      "wave_ps": 3000,
+      "compact_cut15": {
+        "pj": 27.484372,
+        "clock_pj": 4.300698
+      },
+      "tile_r3": {
+        "pj": 27.507811,
+        "clock_pj": 3.303079
+      }
+    },
+    "ff": {
+      "pipe_ps": 2000,
+      "wave_ps": 1900,
+      "compact_cut15": {
+        "pj": 31.826731,
+        "clock_pj": 5.07798
+      },
+      "tile_r3": {
+        "pj": 31.850892,
+        "clock_pj": 3.873268
+      }
+    },
+    "ss": {
+      "pipe_ps": 13500,
+      "wave_ps": 12400,
+      "compact_cut15": {
+        "pj": 15.131215,
+        "clock_pj": 2.412399
+      },
+      "tile_r3": {
+        "pj": 16.023217,
+        "clock_pj": 1.879539
+      }
+    }
+  },
+  "matched_energy": {
+    "tt": {
+      "pipe_ps": 3200,
+      "wave_ps": 3200,
+      "compact_cut15": {
+        "pj": 27.484372,
+        "clock_pj": 4.300698
+      },
+      "tile_r3": {
+        "pj": 27.507862,
+        "clock_pj": 3.303079
+      }
+    },
+    "ff": {
+      "pipe_ps": 2000,
+      "wave_ps": 2000,
+      "compact_cut15": {
+        "pj": 31.826731,
+        "clock_pj": 5.07798
+      },
+      "tile_r3": {
+        "pj": 31.850979,
+        "clock_pj": 3.873267
+      }
+    }
+  },
+  "surfing": {
+    "adder_ps": 915,
+    "adder_launches": 16,
+    "schematic_ps": 1000,
+    "schematic_um2": 192042.9344,
+    "routed_rc": {
+      "period_ps": 1200,
+      "bad_bits": [
+        0,
+        5,
+        8
+      ],
+      "bad_drivers": 161,
+      "bad_receivers": 15
+    }
+  }
+}

@@ -1,0 +1,1978 @@
+{
+  "selected": "tile_cm3100",
+  "layouts": {
+    "tile_joint1": {
+      "top": "tiledcsa_wave",
+      "source": "tiledcsa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 19934.0,
+      "mapped_area_um2": 19785.2256,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 850,
+      "sha256": {
+        "routed.v": "5c34c6c20d44881e9eaf0b0434a7852aa5131e48487ededf63471112c311b37c",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "def613c45a5afe1f27f64ae62e9c645a2fe4ab458f1ddd06caf65329a26c5ca3",
+        "routed.spef": "8ee5e0d941deeea6db4983444e2550e0dcd41d9388ef8a9a3c5c7a0db86bbdcc",
+        "timing.json": "995c904fee21e0efa8c9bff3d53f4d7765967a98e041df3da04bd54d580be6c1",
+        "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "c57bf493ddb470421cf4666acd1170bcbdd6a7b58208dad2262364be15c2a7bf",
+        "stats.json": "09ece7cdfa51ef449e6fb847620752928e29ffd98da1deefddecc6768b1262e7",
+        "openroad.log": "fd2c4e92aa6b0e8396469bea602ab94936304afadb09b799bee415b8100f17f8",
+        "summary.json": "8720e81d8655b5bdc1453a71e185458b823833d3269daf6fe93d6c14f7ea828f",
+        "route.tcl": "ebdf9b4e95e251bfde26c726b594c4eb0527febe03b0882881f3b719e94b9812",
+        "plan.json": "1cbac713743077d4b6a51d80568b67c730ffa06e9552e86968b2674e30771e56",
+        "base.v": "a8c9bb2d87d1120a6b05e7127aa24ca7df9fe249522a790fc43ec7bca1365f4e",
+        "base.json": "47c06bda4d88bbecabddb01a75a62fa2f4902265bf653c037e0d97e770f6314b",
+        "equivalence.json": "25a16deebe3b8d1354113801d5fd97a10bb71b09056c755c1a2cd4f7c7329eee"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 4284,
+          "max_period_ps": 4882,
+          "feasible": true,
+          "pulse_floor_ps": 1209,
+          "data_floor_ps": 4284
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2740,
+          "max_period_ps": 3123,
+          "feasible": true,
+          "pulse_floor_ps": 860,
+          "data_floor_ps": 2740
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 17244,
+          "max_period_ps": 17254,
+          "feasible": true,
+          "pulse_floor_ps": 5905,
+          "data_floor_ps": 17244
+        },
+        "all": {
+          "min_period_ps": 17244,
+          "max_period_ps": 3123,
+          "feasible": false,
+          "pulse_floor_ps": 5905,
+          "data_floor_ps": 17244
+        }
+      },
+      "tile_map": null,
+      "proofs": {
+        "edit": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "a8c9bb2d87d1120a6b05e7127aa24ca7df9fe249522a790fc43ec7bca1365f4e",
+          "edited_sha256": "def613c45a5afe1f27f64ae62e9c645a2fe4ab458f1ddd06caf65329a26c5ca3",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "1cbac713743077d4b6a51d80568b67c730ffa06e9552e86968b2674e30771e56",
+          "edits": 168,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "route": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "def613c45a5afe1f27f64ae62e9c645a2fe4ab458f1ddd06caf65329a26c5ca3",
+          "edited_sha256": "5c34c6c20d44881e9eaf0b0434a7852aa5131e48487ededf63471112c311b37c",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1870,
+      "routed_area_um2": 19934.0,
+      "delay_area_um2": 8508.16,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 850
+      }
+    },
+    "tile_joint2": {
+      "top": "tiledcsa_wave",
+      "source": "tiledcsa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 20425.0,
+      "mapped_area_um2": 20245.6672,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 896,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 896
+      },
+      "delay_area_um2": 8968.6016,
+      "sha256": {
+        "routed.v": "b3998eb91128bab81556903da12a264abb481501e7a6aac5b4e823a705e4e177",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "d2ce5a05c48b8005e1addc2093c77215204e6e88fc2bbd2d95cc7885d518478b",
+        "routed.spef": "3df39ea703c86b099907039914b6a78447adf55c76937923b466a429517ca11f",
+        "timing.json": "85c45360061875a1f5b5f2388a9ba9709935e7bb4c263eb4fc10ad4a8c4e5685",
+        "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "e1c9c7da35d46f71673698a643aad819c15c34f69193918787305826d849bd75",
+        "stats.json": "c4c91cd82f8349eb7cac1e058402a6ffacfde93b6462b9d91120f48688682a2e",
+        "openroad.log": "c35832881e5992c423354cf19bdccd1658e437e368909d0017ae317e7855d7ea",
+        "summary.json": "f2817626917525b4b9ea8ab0f6a6a5f59fa674f072298a747b2bae5c1dae2ba5",
+        "route.tcl": "ebdf9b4e95e251bfde26c726b594c4eb0527febe03b0882881f3b719e94b9812",
+        "plan.json": "682ffc82cfa8f1f86b8adea086cfc81a8a3544bb77a2ed6ba9409f524b113125",
+        "base.v": "a8c9bb2d87d1120a6b05e7127aa24ca7df9fe249522a790fc43ec7bca1365f4e",
+        "base.json": "47c06bda4d88bbecabddb01a75a62fa2f4902265bf653c037e0d97e770f6314b",
+        "equivalence.json": "d32511570cc80807969a77e290d05401ecfbc533f064f44e1574dd66f0a58213"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 4447,
+          "max_period_ps": 5237,
+          "feasible": true,
+          "pulse_floor_ps": 1080,
+          "data_floor_ps": 4447
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2816,
+          "max_period_ps": 3343,
+          "feasible": true,
+          "pulse_floor_ps": 749,
+          "data_floor_ps": 2816
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 17660,
+          "max_period_ps": 18650,
+          "feasible": true,
+          "pulse_floor_ps": 5254,
+          "data_floor_ps": 17660
+        },
+        "all": {
+          "min_period_ps": 17660,
+          "max_period_ps": 3343,
+          "feasible": false,
+          "pulse_floor_ps": 5254,
+          "data_floor_ps": 17660
+        }
+      },
+      "tile_map": null,
+      "proofs": {
+        "edit": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "a8c9bb2d87d1120a6b05e7127aa24ca7df9fe249522a790fc43ec7bca1365f4e",
+          "edited_sha256": "d2ce5a05c48b8005e1addc2093c77215204e6e88fc2bbd2d95cc7885d518478b",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "682ffc82cfa8f1f86b8adea086cfc81a8a3544bb77a2ed6ba9409f524b113125",
+          "edits": 155,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "route": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "d2ce5a05c48b8005e1addc2093c77215204e6e88fc2bbd2d95cc7885d518478b",
+          "edited_sha256": "b3998eb91128bab81556903da12a264abb481501e7a6aac5b4e823a705e4e177",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1916,
+      "routed_area_um2": 20425.0,
+      "fixed": "2bc726a47d74c44f618b6d4022ed6615af0e7eb833bcb96ed3106317758b4b3e",
+      "table": "568a6597fb3cbd6056e50a55b33778a0f5828b3b2c232d0e1ab26fbd7f934c65",
+      "measured": "9d08adf125b41c914ccd86547fbacd156aa8ac69ae9f904273931a4405a95796"
+    },
+    "tile_mix2x2": {
+      "top": "tiledcsa_wave",
+      "source": "tiledcsa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 14600.0,
+      "mapped_area_um2": 14383.7952,
+      "mapped_sequential_um2": 2162.0736,
+      "clock_sinks": 104,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 352,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 44,
+        "sky130_fd_sc_hd__buf_1": 100,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 208
+      },
+      "delay_area_um2": 2897.7792,
+      "sha256": {
+        "routed.v": "0f038b94e81f721cbcc910fb7cc0fa65a14967bbf5c8b489ced6b5b6a9b4468a",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "3a0b2cd998bd2a0842ff64d3e61500457f759caf850f5a2a458f719c41da1d33",
+        "routed.spef": "738129b422fc51606a81a3b42c4432976939b7a9d7a20aec14fa35e5bf0f93e6",
+        "timing.json": "8420b97e8024c3cb13365685e9556e1a76fe55dfed15b1427ce488302d3f8c75",
+        "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "142976143f8278e77853677cda73d4c5f00ab301040c46214bfa2f74b1bd8c02",
+        "stats.json": "0fb9233accb0fd4da1e54beebc7e857da5097a6e10c6d91a9b89e47fff99a4dd",
+        "openroad.log": "4edb5cc89bee9b365a750b649de7da09be37e8f9ac797720120ae39c126c9be0",
+        "summary.json": "c091742863c4584e5fb0a8b39c014f9121a6210bfaf535ed3e5cbdbc8e0e99e4",
+        "route.tcl": "ebdf9b4e95e251bfde26c726b594c4eb0527febe03b0882881f3b719e94b9812",
+        "tile_map.json": "8098c6b4780cf00c7dce5ddf41a4d2ccbe7f3de65618720362f1fc4baa48d035",
+        "plan.json": "e62b8ee12bc8ae84de283861c587832f3f8c77d7f975fec91fd4b7192a310b45",
+        "base.v": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+        "base.json": "e7cb2b8545dd6d6810e9c24437ec235b84022464053c3d5d998dd9fc680bfc31",
+        "equivalence.json": "bb1aff13e5643a611c4d9039606a80fed03ff9932056b00d53b4dfed10d479b0"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3092,
+          "max_period_ps": 3666,
+          "feasible": true,
+          "pulse_floor_ps": 1186,
+          "data_floor_ps": 3092
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1980,
+          "max_period_ps": 2358,
+          "feasible": true,
+          "pulse_floor_ps": 835,
+          "data_floor_ps": 1980
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 13291,
+          "max_period_ps": 13302,
+          "feasible": true,
+          "pulse_floor_ps": 5792,
+          "data_floor_ps": 13291
+        },
+        "all": {
+          "min_period_ps": 13291,
+          "max_period_ps": 2358,
+          "feasible": false,
+          "pulse_floor_ps": 5792,
+          "data_floor_ps": 13291
+        }
+      },
+      "tile_map": {
+        "top": "tiledcsa_wave",
+        "kernel": "dot4csa_wave",
+        "kernel_sha256": {
+          "mapped.json": "65a8a3af0b25fa7ae3397c099075389254fd29720c013e04aaaa4527f758fd8d",
+          "mapped.v": "47639e9146c31daeda8803f1a6946ab791eb3f4ba501081cc293fe88269ec396",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcsa_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+            "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "edit": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "edited_sha256": "3a0b2cd998bd2a0842ff64d3e61500457f759caf850f5a2a458f719c41da1d33",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "e62b8ee12bc8ae84de283861c587832f3f8c77d7f975fec91fd4b7192a310b45",
+          "edits": 264,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "route": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "3a0b2cd998bd2a0842ff64d3e61500457f759caf850f5a2a458f719c41da1d33",
+          "edited_sha256": "0f038b94e81f721cbcc910fb7cc0fa65a14967bbf5c8b489ced6b5b6a9b4468a",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1360,
+      "routed_area_um2": 14600.0,
+      "rejection": "dcebd27418f0e61e83666363df8e7f4cc19993be16bcc322804a0e011a708dd4"
+    },
+    "tile_clone1": {
+      "top": "tiledcsa_wave",
+      "source": "tiledcsa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 20232.0,
+      "mapped_area_um2": 20044.224,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 863,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 863
+      },
+      "delay_area_um2": 8638.2848,
+      "sha256": {
+        "routed.v": "61049f2cd8f9047c5790eedd4310f74d3bdf25f68e38975791ab657c2ae2dc65",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "8f00e054ebea60b39b5cba8e62e568704866cd950349ac7660f7909db9bf61be",
+        "routed.spef": "612e7f826d0032932115423faa7b47b9760ce6f3a0eaebe1ae07361d8584a332",
+        "timing.json": "2604dbd5d38356be1458afd2f9d8f7cdf0d725ac9451f0b64de7a770aaeb01e2",
+        "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "9f53f9687e0240d9671c948ea4781b3e26509b11db609aaef2fc52f1628a2467",
+        "stats.json": "99cc98c7d9b59ffaa9f62ac40f2beb790803e80d703ee29ad57eae47a71f2dd1",
+        "openroad.log": "1618b501e6c22677f1c81ebd83d8cde6fcc4bd7ff678910755097fc1520c9c80",
+        "summary.json": "4baa487a0760f083c31b16c59f01d0c2529bdc95ca20e8e9a4ced3c349c22cc4",
+        "route.tcl": "0a2e24f05792cf2b515a8f774cee625673563d8fe6c05cd89d34931591b91252",
+        "tile_map.json": "8098c6b4780cf00c7dce5ddf41a4d2ccbe7f3de65618720362f1fc4baa48d035",
+        "plan.json": "e8b9f42ece8ab3d5c848e76464f1467b3cf220e2dd902125291df87783a8c66f",
+        "base.v": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+        "base.json": "e7cb2b8545dd6d6810e9c24437ec235b84022464053c3d5d998dd9fc680bfc31",
+        "equivalence.json": "7f293f56a4fdc960871fec3fd5821b915f1710321a0947795a8f789eeba75b31"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3489,
+          "max_period_ps": 3945,
+          "feasible": true,
+          "pulse_floor_ps": 1249,
+          "data_floor_ps": 3489
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2208,
+          "max_period_ps": 2540,
+          "feasible": true,
+          "pulse_floor_ps": 893,
+          "data_floor_ps": 2208
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 13862,
+          "max_period_ps": 14235,
+          "feasible": true,
+          "pulse_floor_ps": 6029,
+          "data_floor_ps": 13862
+        },
+        "all": {
+          "min_period_ps": 13862,
+          "max_period_ps": 2540,
+          "feasible": false,
+          "pulse_floor_ps": 6029,
+          "data_floor_ps": 13862
+        }
+      },
+      "tile_map": {
+        "top": "tiledcsa_wave",
+        "kernel": "dot4csa_wave",
+        "kernel_sha256": {
+          "mapped.json": "65a8a3af0b25fa7ae3397c099075389254fd29720c013e04aaaa4527f758fd8d",
+          "mapped.v": "47639e9146c31daeda8803f1a6946ab791eb3f4ba501081cc293fe88269ec396",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcsa_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+            "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "edit": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "edited_sha256": "8f00e054ebea60b39b5cba8e62e568704866cd950349ac7660f7909db9bf61be",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "e8b9f42ece8ab3d5c848e76464f1467b3cf220e2dd902125291df87783a8c66f",
+          "edits": 347,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "route": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "8f00e054ebea60b39b5cba8e62e568704866cd950349ac7660f7909db9bf61be",
+          "edited_sha256": "61049f2cd8f9047c5790eedd4310f74d3bdf25f68e38975791ab657c2ae2dc65",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1871,
+      "routed_area_um2": 20232.0,
+      "fixed": "6a77e2e1a8b28734b4ddd9910664fc0611844e78466644bf28e53dcb0f9554db",
+      "table": "fb99b06fb05cc8dbda0780fe0bb01f17b0eea0978e488a235198bda023669137"
+    },
+    "tile_clone_robust": {
+      "top": "tiledcsa_wave",
+      "source": "tiledcsa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 18799.0,
+      "mapped_area_um2": 18621.6096,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "launch_clock_stages": 0,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 6,
+      "delay_cells": 719,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 551,
+        "sky130_fd_sc_hd__clkdlybuf4s50_2": 15,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 135,
+        "sky130_fd_sc_hd__clkdlybuf4s50_1": 18
+      },
+      "delay_area_um2": 7215.6704,
+      "sha256": {
+        "routed.v": "c89d0a488000184c36e284c8ac55221cea7710904c2f94af3a63abfce6ed5338",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "6cc318ee0d05ce6a9f662d92afc8e4612cc69b27bd45eb07e0200fb50a1ecbb5",
+        "routed.spef": "f26dacffee13584cbeccd1f4ebda4f7208ee2654013eaa0544dbb0f78bbdc6cb",
+        "timing.json": "381940603a1579be2268f76e4dbf5edf84310a8fc29b2baf2154f90a235bb2f4",
+        "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "c9a76dcf4af0367eaa622618d95bafb2219637c62d40bb25cda8aa94aa8e29cf",
+        "stats.json": "93734077653473d3d5d985751d3db59a0192be8abb450d40fae0af8d5b3c359b",
+        "openroad.log": "a9b2e9486c80ff366b1ed1711d90200a981ee518e5bb534fcf155830e6783f19",
+        "summary.json": "0a3c40e3bd59ffc78a7c45264997d56b6aa220b4b33cd7491da89ed19ee257ca",
+        "route.tcl": "0246dfe4c30b6234f2f71492b4a1628919f1fa186a19b1733ff42a504dd87f27",
+        "tile_map.json": "8098c6b4780cf00c7dce5ddf41a4d2ccbe7f3de65618720362f1fc4baa48d035",
+        "plan.json": "0d1489fad3e058a3527bc751ff00293dccc2689503cba7392abce58c2077c55d",
+        "base.v": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+        "base.json": "e7cb2b8545dd6d6810e9c24437ec235b84022464053c3d5d998dd9fc680bfc31",
+        "equivalence.json": "71137c6f1191af5962139f73a695d99ef1e7e93a9c9eac14985a1c68a3194842"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 4146,
+          "max_period_ps": 4954,
+          "feasible": true,
+          "pulse_floor_ps": 1128,
+          "data_floor_ps": 4146
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2630,
+          "max_period_ps": 3224,
+          "feasible": true,
+          "pulse_floor_ps": 793,
+          "data_floor_ps": 2630
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 16609,
+          "max_period_ps": 17939,
+          "feasible": true,
+          "pulse_floor_ps": 5482,
+          "data_floor_ps": 16609
+        },
+        "all": {
+          "min_period_ps": 16609,
+          "max_period_ps": 3224,
+          "feasible": false,
+          "pulse_floor_ps": 5482,
+          "data_floor_ps": 16609
+        }
+      },
+      "tile_map": {
+        "top": "tiledcsa_wave",
+        "kernel": "dot4csa_wave",
+        "kernel_sha256": {
+          "mapped.json": "65a8a3af0b25fa7ae3397c099075389254fd29720c013e04aaaa4527f758fd8d",
+          "mapped.v": "47639e9146c31daeda8803f1a6946ab791eb3f4ba501081cc293fe88269ec396",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcsa_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+            "tiledcsa.sv": "327cac36d7abf1db55e57ffa1b7411fb7d560958fe1630f94006e0378d59263e"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "edit": {
+          "top": "tiledcsa_wave",
+          "base_sha256": "3da87db3482d7aa414cc9b2165e64e6d8d118203f56a6632846fe24475236f24",
+          "edited_sha256": "6cc318ee0d05ce6a9f662d92afc8e4612cc69b27bd45eb07e0200fb50a1ecbb5",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "0d1489fad3e058a3527bc751ff00293dccc2689503cba7392abce58c2077c55d",
+          "edits": 240,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "route": {
+          "top": "tiledcsa_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "6cc318ee0d05ce6a9f662d92afc8e4612cc69b27bd45eb07e0200fb50a1ecbb5",
+          "edited_sha256": "c89d0a488000184c36e284c8ac55221cea7710904c2f94af3a63abfce6ed5338",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1727,
+      "routed_area_um2": 18799.0,
+      "fixed": "3f1adb2d0e913a213a977a5e590d5400f12ac42042029855bd5503199bea6454",
+      "table": "7ebec19cf676ed249f19fdf2afd7cf1906bcaaa30d90dff286a3e83d588a4d15",
+      "measured": "6a1b803ab8249d8cd31979bf358f8a1ed51e085586d5ea2583c38b35d372faf0"
+    },
+    "tile_cm2700": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 12271.0,
+      "mapped_area_um2": 12016.5248,
+      "mapped_sequential_um2": 2162.0736,
+      "clock_sinks": 104,
+      "launch_clock_stages": 0,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 5,
+      "delay_cells": 300,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 176,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 124
+      },
+      "delay_area_um2": 3002.88,
+      "sha256": {
+        "routed.v": "d5c1ee7e644cf29e69cfb4d99ce728c1af277f036239ca460ef3e44ded939adb",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "d12504a9abadff2ca0c98a69dee6ba2c211a5c5fcfb767a11e802c024e076e3a",
+        "routed.spef": "d15dcd2218aae641ae48bfc136fde256f811c970ebeb08aab3a3ca4f04ea65d0",
+        "timing.json": "19ca1cc6129511cc6852dba12c3a953c896c7bc32e2d8e758acf738be7cc9bc2",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "9460899ee1dff21ecb466df7533ea2e1024402d492890828e9a196580aaf4c6c",
+        "stats.json": "6c9791aa4b28c4248af05945ed98385f631dae57481802b2f1756269c52758c7",
+        "openroad.log": "ab6a65efee1bb5da016148adfd535b06c764580cc129b82de486fa4496f011dd",
+        "summary.json": "c22be2b7992748f4ce59245ff13ceacb0c4a07101303f1c7e4b1b2c68fb24224",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "23718f5d885d759821ff14eb82f3696d07dd4830bc377566026c203675efa017",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "79ae5a6f970c857f28c0e13f3e8ba4520d9b2d27448ce229ca7460db6023a55d"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 2607,
+          "max_period_ps": 3013,
+          "feasible": true,
+          "pulse_floor_ps": 1069,
+          "data_floor_ps": 2607
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1642,
+          "max_period_ps": 1877,
+          "feasible": true,
+          "pulse_floor_ps": 733,
+          "data_floor_ps": 1642
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 10474,
+          "max_period_ps": 11018,
+          "feasible": true,
+          "pulse_floor_ps": 5252,
+          "data_floor_ps": 10474
+        },
+        "all": {
+          "min_period_ps": 10474,
+          "max_period_ps": 1877,
+          "feasible": false,
+          "pulse_floor_ps": 5252,
+          "data_floor_ps": 10474
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "d12504a9abadff2ca0c98a69dee6ba2c211a5c5fcfb767a11e802c024e076e3a",
+          "edited_sha256": "d5c1ee7e644cf29e69cfb4d99ce728c1af277f036239ca460ef3e44ded939adb",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "d12504a9abadff2ca0c98a69dee6ba2c211a5c5fcfb767a11e802c024e076e3a",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "23718f5d885d759821ff14eb82f3696d07dd4830bc377566026c203675efa017",
+          "edits": 184,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1252,
+      "routed_area_um2": 12271.0,
+      "table": "5b7ed673b5f19f384cbdf2bf65df6786c05442aa5345f49479f5f13ed20812e3",
+      "measured": "36c88ff300e705d5e92520524dd43d0a1c9696cfc5fbe73d99433d886fceb303",
+      "fixed": "26b7e2fe5687d143067d80e02c60014ccfccd9b7f48db732e04736a5c224f5b2"
+    },
+    "tile_cm3100": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 12075.0,
+      "mapped_area_um2": 11896.4096,
+      "mapped_sequential_um2": 2162.0736,
+      "clock_sinks": 104,
+      "launch_clock_stages": 0,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 6,
+      "delay_cells": 288,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 64,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 224
+      },
+      "delay_area_um2": 2882.7648,
+      "sha256": {
+        "routed.v": "c0b3eead93f3c6e8a5826f19153b78cf48aefa7aac23dff7c9fb45678e5ae5ea",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "75efecfa3e224256900dd212f09872ab28cb3f120fbe9d96f3759a43b61e43d1",
+        "routed.spef": "6b83bca278abca2b698e699d55e7e7cc0404a532c2142d52a2af98e35776dd2e",
+        "timing.json": "de189445a5617c483f59993f323fd69f3d6a4d1caeed8f77f2f0e690d8cd335d",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "86acb850e4104b2f2498e2363fb4bf2ae3d45684ab05d7562b721e7263df0c48",
+        "stats.json": "b1264d16c375dc700a51da10ebf57a01884ed409ee122b94987625d2a5f6b884",
+        "openroad.log": "7533486b5ef9b7b28cebf569bb298fca36be18a40dbf2a9db3aca1060f4e63d6",
+        "summary.json": "3142763f5f8088786a78c433c7be91ef7878e2142855b2db7d062cadf8c51297",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "d4e63f1c6d8a53b0b03896cc856a2617209102cc45e024cbebee738b9879b5ef",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "fd05f8994df5cef9b14c083893223f1cd86ba237ecfc16fff6f6fd64abb2b062"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 2848,
+          "max_period_ps": 3648,
+          "feasible": true,
+          "pulse_floor_ps": 1064,
+          "data_floor_ps": 2848
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1859,
+          "max_period_ps": 2268,
+          "feasible": true,
+          "pulse_floor_ps": 726,
+          "data_floor_ps": 1859
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 11544,
+          "max_period_ps": 13257,
+          "feasible": true,
+          "pulse_floor_ps": 5211,
+          "data_floor_ps": 11544
+        },
+        "all": {
+          "min_period_ps": 11544,
+          "max_period_ps": 2268,
+          "feasible": false,
+          "pulse_floor_ps": 5211,
+          "data_floor_ps": 11544
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "75efecfa3e224256900dd212f09872ab28cb3f120fbe9d96f3759a43b61e43d1",
+          "edited_sha256": "c0b3eead93f3c6e8a5826f19153b78cf48aefa7aac23dff7c9fb45678e5ae5ea",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "75efecfa3e224256900dd212f09872ab28cb3f120fbe9d96f3759a43b61e43d1",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "d4e63f1c6d8a53b0b03896cc856a2617209102cc45e024cbebee738b9879b5ef",
+          "edits": 200,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1240,
+      "routed_area_um2": 12075.0,
+      "table": "0cb2dac7901835ecadb2b57927510fd6a5cda03ec4d47903273ca67605d5b8d1",
+      "measured": "ee57c7270e720774e554c1008f660233418d60fa4a17c3946377eea200d8a03e",
+      "fallback": "fdbe2d063d2fedf10e727f5e636598fa5c929e5226e044647ddba46b2913c8e0",
+      "ocv": {
+        "ocv_ppm": 50000,
+        "table": "3027d974dfab8e3e61a196fecd7f00e31b77e1ae0a6b4ffbb83fc62c160e49ea",
+        "measured": "8dba0f1177f969848eb6402c74fd36846d821938cbf8c4001670d9749849cf93"
+      },
+      "launch": "c3d5a623c9a5276e1955c0a3afdd928b024c0ed4d7e7b9a25996758315a6a7a4"
+    },
+    "tile_compact_robust": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 13612.0,
+      "mapped_area_um2": 13405.3568,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "launch_clock_stages": 0,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 446,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 346,
+        "sky130_fd_sc_hd__clkdlybuf4s50_2": 6,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 94
+      },
+      "delay_area_um2": 4471.7888,
+      "sha256": {
+        "routed.v": "71f6b17fa59c95980c53acec401eb839f5b90cc4dbbababdb6f753cb1717cf96",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "ad17eb88b14d4c7c71479da2e16ec1b5ef49fc5a64365b963640f27e2f79310b",
+        "routed.spef": "3cbdbc970bc4e0e8ae99bb437659b698d103d3c95639e326aa15d6d31ca6ca3d",
+        "timing.json": "4377e5b14a899f650a7c314450f161b6fd120f64211fde899512c6e3125d90e1",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "2b9f18adfd42289a1ac7679b73059cbee482d3fd9045fc1a003020be9d730821",
+        "stats.json": "e8b9b14c91e05a822887d7a246fa1f6ea5540d72140245a9a4cbf6fefcffe74b",
+        "openroad.log": "b849e8a65e1bffe5ffb75fa1cac5c3e463e4e5309f11a5b7b9d6b5d3e8dde6b7",
+        "summary.json": "d6729114f9cc9e27dbe76dddcca574fbd6b75f33bad1879fe43b1b8ab0ce4610",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "03c304df8ab6885d1d6e9664fb63180083a1635848bf8471f72fc4bd6775d067",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "384d00672d2f087c98f4e086b9f5f463728ad8124c90c28faf838b1f35d19271"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3331,
+          "max_period_ps": 4202,
+          "feasible": true,
+          "pulse_floor_ps": 1188,
+          "data_floor_ps": 3331
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2106,
+          "max_period_ps": 2571,
+          "feasible": true,
+          "pulse_floor_ps": 853,
+          "data_floor_ps": 2106
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 13282,
+          "max_period_ps": 14946,
+          "feasible": true,
+          "pulse_floor_ps": 5659,
+          "data_floor_ps": 13282
+        },
+        "all": {
+          "min_period_ps": 13282,
+          "max_period_ps": 2571,
+          "feasible": false,
+          "pulse_floor_ps": 5659,
+          "data_floor_ps": 13282
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "ad17eb88b14d4c7c71479da2e16ec1b5ef49fc5a64365b963640f27e2f79310b",
+          "edited_sha256": "71f6b17fa59c95980c53acec401eb839f5b90cc4dbbababdb6f753cb1717cf96",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "ad17eb88b14d4c7c71479da2e16ec1b5ef49fc5a64365b963640f27e2f79310b",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "03c304df8ab6885d1d6e9664fb63180083a1635848bf8471f72fc4bd6775d067",
+          "edits": 84,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1398,
+      "routed_area_um2": 13612.0,
+      "table": "da0c4016b7439e53acfc645506084943bc8a175764d8a8984df6b8a585ff6ad8"
+    },
+    "tile_area52": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 11292.0,
+      "mapped_area_um2": 11095.6416,
+      "mapped_sequential_um2": 2162.0736,
+      "clock_sinks": 104,
+      "launch_clock_stages": 0,
+      "clock_buffers": 9,
+      "clock_dummy_loads": 7,
+      "delay_cells": 208,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 40,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 168
+      },
+      "delay_area_um2": 2081.9968,
+      "sha256": {
+        "routed.v": "7f82ec549c0494f074eb8e6f65c8616d5a4f921ea8461ab490186eb10a9941a4",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "8f160cb6877f1ed6f9f82c31780f0c21d49f0a9cfa8704a5a3c3e4ad3272813d",
+        "routed.spef": "942d30295456f0aae5ffeaf88c914976f15423bbc917adfb185eeebfaf28b5d8",
+        "timing.json": "daeab892c20292363aee1b18e296fe2d39610cc4c4250a84f126b916437a0cb7",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "8df21863c94c81da7469162309cc1a1c677b8f1525dd510e2ec502f466eb2e47",
+        "stats.json": "7fa88ca2d4c37b9997446340f57b7dc5e5bc42f82a34a5a922143762d12ef8ac",
+        "openroad.log": "be0427e267159638037de8e2f26656879380440eb335b91c5bc40594c8e45b4f",
+        "summary.json": "8af3b3b97e60f5bb419a3e87e89c8b8f088ff71f852879ac1bc2208557e44d9c",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "1a13bd32b20c85b7294b9078d6121f371098b90fcef6298a0aa9ec8ded8cdad9",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "a94b1dc4d0bf3f702a8176739e3775f1f19df373286eadf00514eb0068c1a735"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 2698,
+          "max_period_ps": 3116,
+          "feasible": true,
+          "pulse_floor_ps": 1114,
+          "data_floor_ps": 2698
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1749,
+          "max_period_ps": 1957,
+          "feasible": true,
+          "pulse_floor_ps": 773,
+          "data_floor_ps": 1749
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 10851,
+          "max_period_ps": 11153,
+          "feasible": true,
+          "pulse_floor_ps": 5384,
+          "data_floor_ps": 10851
+        },
+        "all": {
+          "min_period_ps": 10851,
+          "max_period_ps": 1957,
+          "feasible": false,
+          "pulse_floor_ps": 5384,
+          "data_floor_ps": 10851
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "8f160cb6877f1ed6f9f82c31780f0c21d49f0a9cfa8704a5a3c3e4ad3272813d",
+          "edited_sha256": "7f82ec549c0494f074eb8e6f65c8616d5a4f921ea8461ab490186eb10a9941a4",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "8f160cb6877f1ed6f9f82c31780f0c21d49f0a9cfa8704a5a3c3e4ad3272813d",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "1a13bd32b20c85b7294b9078d6121f371098b90fcef6298a0aa9ec8ded8cdad9",
+          "edits": 172,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1160,
+      "routed_area_um2": 11292.0,
+      "table": "924dff7a4d39c79b02ce62ac6a16a3a067b92b0b2ffec07a3fccc3c779193bca",
+      "fixed": "2f1c5e73df4c61ab6adf6910632dd8e52058adee37bb74471df3015e82e0ed52",
+      "launch": "146beeb901cbe10c42a1996c802c52de413c041c868606ed9f594cf9214d6c43"
+    },
+    "tile_cskew1": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 10671.0,
+      "mapped_area_um2": 10366.192,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "launch_clock_stages": 11,
+      "clock_buffers": 14,
+      "clock_dummy_loads": 9,
+      "delay_cells": 170,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s50_2": 5,
+        "sky130_fd_sc_hd__clkdlybuf4s50_1": 32,
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 8,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 81,
+        "sky130_fd_sc_hd__buf_1": 44
+      },
+      "delay_area_um2": 1432.624,
+      "sha256": {
+        "routed.v": "1b3b7c7307d7d9f629d7d1d7ee5870a907e1395cac7864bc912ae0b59fa39d6f",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "23e02809844b3e7a2910977d5bbd1fc8ed2feeead4beb87ca152066fe21713ab",
+        "routed.spef": "61e264d54e8f465f8d45f1a21e07b86882b2a1ee74d653c8f7adcd318796c600",
+        "timing.json": "e244215aa6aaf555510a51c63b915753e3cc58c090ff803b6dbd41757169ec37",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "0efbf2d06f672b99d9b5958852a7a51f5377d74bdebd3559d21bbdb713777fd6",
+        "stats.json": "0c680b4bee9127a3aaf926523504f1897ec793f7d6703d5656c060b590a35dc7",
+        "openroad.log": "9d11e0aa9d9a40e0a3dfc835fd3863dd2bab903a90caa8c0bc748d580a67d9d4",
+        "summary.json": "9c65d4045d80a37a97ab11f1f52762ce04f5e5ee92bdb2f2421312c0479d31c6",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "cd04fcc954267eaa7518a59517894d3cc7b115632e33d76f3b7165db09fb2c18",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "8933f54ee868daad630422bac19a32be952428e6d4f16349a11dba50c194180a",
+        "tt_025C_1v80/clock.tsv": "e6fca1e9a45a7526b728167e2b95b2fce4c1a21521ed3f01ebdc3d0fb109e6aa",
+        "ff_n40C_1v95/clock.tsv": "25acbcd5e31a9d943e75b84c788e89ecc78ae0ab3e1682687f1be19e86114ab5",
+        "ss_n40C_1v40/clock.tsv": "1fdf9b87a12563a5a98311289bc0e8c4b66ab5ed790da7cc1eb5bc0248d0c41a"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3547,
+          "max_period_ps": 4412,
+          "feasible": true,
+          "pulse_floor_ps": 1346,
+          "data_floor_ps": 3547
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 2241,
+          "max_period_ps": 2807,
+          "feasible": true,
+          "pulse_floor_ps": 886,
+          "data_floor_ps": 2241
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 14339,
+          "max_period_ps": 16257,
+          "feasible": true,
+          "pulse_floor_ps": 8357,
+          "data_floor_ps": 14339
+        },
+        "all": {
+          "min_period_ps": 14339,
+          "max_period_ps": 2807,
+          "feasible": false,
+          "pulse_floor_ps": 8357,
+          "data_floor_ps": 14339
+        }
+      },
+      "clock": {
+        "tt_025C_1v80": {
+          "launch_min_ps": 2306,
+          "launch_max_ps": 2360,
+          "capture_min_ps": 506,
+          "capture_max_ps": 525,
+          "launch_minus_capture_min_ps": 1781,
+          "launch_minus_capture_max_ps": 1854
+        },
+        "ff_n40C_1v95": {
+          "launch_min_ps": 1535,
+          "launch_max_ps": 1575,
+          "capture_min_ps": 353,
+          "capture_max_ps": 368,
+          "launch_minus_capture_min_ps": 1167,
+          "launch_minus_capture_max_ps": 1222
+        },
+        "ss_n40C_1v40": {
+          "launch_min_ps": 8850,
+          "launch_max_ps": 9044,
+          "capture_min_ps": 1674,
+          "capture_max_ps": 1738,
+          "launch_minus_capture_min_ps": 7112,
+          "launch_minus_capture_max_ps": 7370
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 11,
+          "base_sha256": "23e02809844b3e7a2910977d5bbd1fc8ed2feeead4beb87ca152066fe21713ab",
+          "edited_sha256": "1b3b7c7307d7d9f629d7d1d7ee5870a907e1395cac7864bc912ae0b59fa39d6f",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "23e02809844b3e7a2910977d5bbd1fc8ed2feeead4beb87ca152066fe21713ab",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "cd04fcc954267eaa7518a59517894d3cc7b115632e33d76f3b7165db09fb2c18",
+          "edits": 112,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1122,
+      "routed_area_um2": 10671.0,
+      "table": "b689233de2d6400a92c9e2e91d7cd5c279d8e76c145ec274757ae368081fa260",
+      "measured": "da134ed257f2c542ec093384d405342bae21893d78cc2f4cef621ea400b51a3e",
+      "launch": "1400577078b347468699ff746fc2c9245156d49463ad5883caebff0a38b73da6"
+    },
+    "tile_cskew2": {
+      "top": "tiledcompact_wave",
+      "source": "tiledcompact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 260,
+      "die_um": 280,
+      "bits": [
+        64,
+        40,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 10274.0,
+      "mapped_area_um2": 9899.4944,
+      "mapped_sequential_um2": 2081.9968,
+      "clock_sinks": 104,
+      "launch_clock_stages": 9,
+      "clock_buffers": 14,
+      "clock_dummy_loads": 10,
+      "delay_cells": 137,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__buf_1": 65,
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 6,
+        "sky130_fd_sc_hd__clkdlybuf4s50_1": 15,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 50,
+        "sky130_fd_sc_hd__clkdlybuf4s50_2": 1
+      },
+      "delay_area_um2": 965.9264,
+      "sha256": {
+        "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "6adb5b833784b638aa1ac41c24c1719a14c92d5f78ebf126283ba40674a740cd",
+        "routed.spef": "9acf50c3329f84f7faa7454462f5be431e51323ac132a483ef6cc5e6b7d0c815",
+        "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931",
+        "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "0fd084b1517a4feeeaa9e7fe2ed52ba5f0d5a8cc80a26b885eaac57dd94fcdc4",
+        "stats.json": "16055c823010397bf063ab041136f6ce3356cc2b50672d5e51da0e4cefe78f68",
+        "openroad.log": "73d56fdb01affca0afce976301a6696dd1a66c33048c9ba66c1d0e403bae12c9",
+        "summary.json": "f7edb40e340daade71a7fb170a34f60363a1c6122c762a5c809484997a765d84",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "tile_map.json": "e9d85d4480e3433931ffe701f67a1cbae3c822b2065ff223f307477a5c732f1e",
+        "plan.json": "75bd95e04a08141bedb8bbe997274579af762ab79d53616596f204bc4a158677",
+        "base.v": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+        "base.json": "a546bae59ac625aedc1a081c2ffdb62f025a352f4c2369a7fe43e3c9227ee424",
+        "equivalence.json": "afc4e0dca8682630ac1ac0d5c8fdfd02e32d9a38c9f8a970ea959a02b4fe57af",
+        "tt_025C_1v80/clock.tsv": "b0cee6083c5302aeea1a0a3f5bddca8b98378c55b330cac8c7fd0fc992f280ff",
+        "ff_n40C_1v95/clock.tsv": "dc07e4203ec5d5c6e9801b4a4fc4d4353319d518ed67f2d45e9e825dfaf2bf0b",
+        "ss_n40C_1v40/clock.tsv": "847c9b23efa47f6b170324815897fb7f3c81dfd097394bf542c571058c59929e"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3058,
+          "max_period_ps": 3592,
+          "feasible": true,
+          "pulse_floor_ps": 1285,
+          "data_floor_ps": 3058
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1913,
+          "max_period_ps": 2251,
+          "feasible": true,
+          "pulse_floor_ps": 834,
+          "data_floor_ps": 1913
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 12517,
+          "max_period_ps": 13353,
+          "feasible": true,
+          "pulse_floor_ps": 7922,
+          "data_floor_ps": 12517
+        },
+        "all": {
+          "min_period_ps": 12517,
+          "max_period_ps": 2251,
+          "feasible": false,
+          "pulse_floor_ps": 7922,
+          "data_floor_ps": 12517
+        }
+      },
+      "clock": {
+        "tt_025C_1v80": {
+          "launch_min_ps": 2138,
+          "launch_max_ps": 2168,
+          "capture_min_ps": 518,
+          "capture_max_ps": 527,
+          "launch_minus_capture_min_ps": 1611,
+          "launch_minus_capture_max_ps": 1650
+        },
+        "ff_n40C_1v95": {
+          "launch_min_ps": 1427,
+          "launch_max_ps": 1449,
+          "capture_min_ps": 361,
+          "capture_max_ps": 369,
+          "launch_minus_capture_min_ps": 1058,
+          "launch_minus_capture_max_ps": 1088
+        },
+        "ss_n40C_1v40": {
+          "launch_min_ps": 8190,
+          "launch_max_ps": 8301,
+          "capture_min_ps": 1727,
+          "capture_max_ps": 1754,
+          "launch_minus_capture_min_ps": 6436,
+          "launch_minus_capture_max_ps": 6574
+        }
+      },
+      "tile_map": {
+        "top": "tiledcompact_wave",
+        "kernel": "dot4compact_wave",
+        "kernel_sha256": {
+          "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+          "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+        },
+        "rtl_equivalence": {
+          "top": "tiledcompact_wave",
+          "equivalent": true,
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "mapped_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "proof_sha256": "8ac13f1a185386b7028395d581c3c685e110d820c7a2a5f232b086d1eb46a78d",
+          "capture_edge": 2,
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "rtl_sha256": {
+            "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+            "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+          },
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "proofs": {
+        "route": {
+          "top": "tiledcompact_wave",
+          "launch_clock_stages": 9,
+          "base_sha256": "6adb5b833784b638aa1ac41c24c1719a14c92d5f78ebf126283ba40674a740cd",
+          "edited_sha256": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        },
+        "edit": {
+          "top": "tiledcompact_wave",
+          "base_sha256": "ac04a4f514d6baf924b49315ee60fb0e369a7a7aa959e4e5a98be33843575e17",
+          "edited_sha256": "6adb5b833784b638aa1ac41c24c1719a14c92d5f78ebf126283ba40674a740cd",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "75bd95e04a08141bedb8bbe997274579af762ab79d53616596f204bc4a158677",
+          "edits": 93,
+          "routed": false,
+          "equivalent": true,
+          "registers": 104,
+          "output_bits": 40
+        }
+      },
+      "flops": 104,
+      "endpoints": 40,
+      "internal_pins": 1089,
+      "routed_area_um2": 10274.0,
+      "launch": "21495f6a44bcd2499f481848abb45b9e6787586314c0e3dc0e4bf4fe26bf8548",
+      "launch_rejection": "50db0363011f0e493062226518cb685833301d5f46960624013396cbfe5ed75d",
+      "fixed": "4e20c9e3f986b317132b029fb9f59c8ce309ead020906d14aeba65f9793a6b36"
+    }
+  },
+  "registered": {
+    "tt": {
+      "raw_ps": 3968,
+      "grid_ps": 4000
+    },
+    "ff": {
+      "raw_ps": 2370,
+      "grid_ps": 2400
+    },
+    "ss": {
+      "raw_ps": 18187,
+      "grid_ps": 18300
+    }
+  },
+  "controller": {
+    "sources": {
+      "check.ys": "9d207d0aac92fc3a8774b8a49a1e0ab5b0699a08551a7b791e6ef7e0025b473f",
+      "clock_check.sv": "e14faed83e12384cbcc08c08eeea6a46d6270fe61ec0434df5ee8ee4544f6f89",
+      "interleaved.sv": "749784096093f66b7b41e49f029f7bc08a9b1ddbbd51daeece691ac0aa9d04eb",
+      "interleaved.ys": "07fa9b1702fb64e432860455521d0677fdaf15174d616ef51da1ac3dd148cb1d",
+      "wave_clock.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+      "wave_clock_tb.sv": "85c5f05cecba7d826a808dcacf8d64a6fc56cd94ea28da9801b0cb9857956244"
+    },
+    "logs": {
+      "summary.log": "c09d3989af766e9c680dadf8c13f8952e05ae6c9fb9bc9ec3a290e1f0a898925",
+      "proof.log": "be4c66b81b9f1d1b2d096fd7223f959bb4dfc6e774fd4948cae3bd63f74ccbc5",
+      "interleaved.log": "bb99a9c54bf6189da00749f0a7385dce07c22c257d46487c1e41c1e5b3b6b631"
+    },
+    "compiler": "Y-2026.03_Full64",
+    "launches": 83,
+    "codes": 3,
+    "rejected": 20,
+    "proofs": 6,
+    "witnesses": 1,
+    "physical": "dae29dc11936940d0e5a52312bcf906434fe7486128162e53b8ff6ce37a3f93a",
+    "joint": "c40164e752df6b1deb69ed5012248309edf8d2a5c74ead4a0bcaec986855a11a"
+  },
+  "dots": {
+    "compact_mix1": {
+      "top": "dot4compact_wave",
+      "source": "dot4compact.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 130,
+      "die_um": 150,
+      "bits": [
+        32,
+        10,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 3373.0,
+      "mapped_area_um2": 3304.4192,
+      "mapped_sequential_um2": 840.8064,
+      "clock_sinks": 42,
+      "launch_clock_stages": 0,
+      "clock_buffers": 5,
+      "clock_dummy_loads": 3,
+      "delay_cells": 75,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 44,
+        "sky130_fd_sc_hd__dlygate4sd3_1": 31
+      },
+      "delay_area_um2": 750.72,
+      "sha256": {
+        "routed.v": "b46e3e00cd3715e31f9c0780cd9339504a454330c62789d8021c75e030e9061a",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "8bc2cce576eb466c0e2ba2b55a74a80197c58649fe34a439f4d630946c898168",
+        "routed.spef": "fdc4cf325fb80f4442a55183b6380ef519ec74b4bbf9e495ade3ea346b6b32df",
+        "timing.json": "25266c60241d77ca709032fa48305cdf92a4af83e14ca80edcddc952ff417183",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+        "mapped.json": "848b7cc68d525de3f2bd3c052864d10b1fdba9041e1a3cf19aa46218802e2be0",
+        "stats.json": "0006cee5974c5922825455743d369d314ec1691aff26207cd2b0363de105d96a",
+        "openroad.log": "118a2878ea22b09668a28057c7dc3eb403da3b518286fc8b0e9e4a703c2f2e0f",
+        "summary.json": "5e77361757ad04a8f9a06ebbe1108f06c79a003ddb3182d06240410fb7fe76ac",
+        "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+        "plan.json": "9a076ff256ac59b74b4021b386d757ed448747816a03af6b96e1ec3875f8d1f6",
+        "base.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+        "base.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+        "equivalence.json": "d694b7159a5e1eb333b04daad164f80e9ab782c57107c078567bbd2c8871580a"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 2475,
+          "max_period_ps": 2945,
+          "feasible": true,
+          "pulse_floor_ps": 901,
+          "data_floor_ps": 2475
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1566,
+          "max_period_ps": 1802,
+          "feasible": true,
+          "pulse_floor_ps": 622,
+          "data_floor_ps": 1566
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 10008,
+          "max_period_ps": 10787,
+          "feasible": true,
+          "pulse_floor_ps": 3853,
+          "data_floor_ps": 10008
+        },
+        "all": {
+          "min_period_ps": 10008,
+          "max_period_ps": 1802,
+          "feasible": false,
+          "pulse_floor_ps": 3853,
+          "data_floor_ps": 10008
+        }
+      },
+      "tile_map": null,
+      "proofs": {
+        "route": {
+          "top": "dot4compact_wave",
+          "launch_clock_stages": 0,
+          "base_sha256": "8bc2cce576eb466c0e2ba2b55a74a80197c58649fe34a439f4d630946c898168",
+          "edited_sha256": "b46e3e00cd3715e31f9c0780cd9339504a454330c62789d8021c75e030e9061a",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 42,
+          "output_bits": 10
+        },
+        "edit": {
+          "top": "dot4compact_wave",
+          "base_sha256": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+          "edited_sha256": "8bc2cce576eb466c0e2ba2b55a74a80197c58649fe34a439f4d630946c898168",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "9a076ff256ac59b74b4021b386d757ed448747816a03af6b96e1ec3875f8d1f6",
+          "edits": 30,
+          "routed": false,
+          "equivalent": true,
+          "registers": 42,
+          "output_bits": 10
+        }
+      },
+      "flops": 42,
+      "endpoints": 10,
+      "internal_pins": 313,
+      "routed_area_um2": 3373.0,
+      "fixed": "5fdc15366af777ccedd483a0c7c5b4bab3799a0f3b43a64519608ae1535a42c7",
+      "table": "e5ae5b035c073a47d0d479c0196882cfc4079413ad9776fe7548770f2c016935"
+    },
+    "mix4": {
+      "top": "dot4csa_wave",
+      "source": "dot4csa.sv",
+      "tools": {
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+        "sta": "OpenSTA 2.7.0 9c9b5659d6"
+      },
+      "core_um": 130,
+      "die_um": 150,
+      "bits": [
+        32,
+        10,
+        0
+      ],
+      "or_seed": -1,
+      "threads": 4,
+      "area_um2": 4099.0,
+      "mapped_area_um2": 4031.3664,
+      "mapped_sequential_um2": 840.8064,
+      "clock_sinks": 42,
+      "launch_clock_stages": 0,
+      "clock_buffers": 5,
+      "clock_dummy_loads": 3,
+      "delay_cells": 104,
+      "delay_cell_counts": {
+        "sky130_fd_sc_hd__dlygate4sd3_1": 43,
+        "sky130_fd_sc_hd__buf_1": 29,
+        "sky130_fd_sc_hd__clkdlybuf4s25_1": 32
+      },
+      "delay_area_um2": 859.5744,
+      "sha256": {
+        "routed.v": "d54d85c32bf9e49fcab9095a6418d57e0fb130ff22fdef5dad539794b3655ebe",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+        "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+        "mapped.v": "2aeb4814a0f19ab2e160c6cd7b0ad5b7591c885d3f451b4f508b35f0289453c7",
+        "routed.spef": "4333df1930774e0e3001fa38a1674fc86d161ad4943fa17dc6885124cea1cc4c",
+        "timing.json": "82a612bb0e51a9f7d4d6ee778f8a93455b07fd5f822cebe6bca69987595ad348",
+        "dot4csa.sv": "c1faccce1ded90cd85c6e41c11e3a034bca0931c33c7a822cb230cc34f955800",
+        "mapped.json": "56c8c8512f45d9cb89cf0e905ce2fd05904d8539c912d11894e8ebe774305606",
+        "stats.json": "b3947e4851e318722e3f7c359bb8944ded6462e30f0608e0468936e2ec8cf4fe",
+        "openroad.log": "f2b5bbf0f7be184d3e34b7220e1c251431726a8c68f59f0ef27c32c2b4f3d3cf",
+        "summary.json": "78aa59827231d2d3106d49a81df558574d03721ccda212a593b4abe205ec400c",
+        "route.tcl": "0246dfe4c30b6234f2f71492b4a1628919f1fa186a19b1733ff42a504dd87f27",
+        "plan.json": "3f188f107a3cd73de4ce78864ac5b06b2ca0f457d6aa4b2a3119dccbb0f844be",
+        "base.v": "47639e9146c31daeda8803f1a6946ab791eb3f4ba501081cc293fe88269ec396",
+        "base.json": "65a8a3af0b25fa7ae3397c099075389254fd29720c013e04aaaa4527f758fd8d",
+        "equivalence.json": "77e1cbc44312b4b72edd4f8523518fb86a01f9504eb3d6133c4d560a5131220c"
+      },
+      "windows": {
+        "tt_025C_1v80": {
+          "min_period_ps": 3097,
+          "max_period_ps": 3633,
+          "feasible": true,
+          "pulse_floor_ps": 852,
+          "data_floor_ps": 3097
+        },
+        "ff_n40C_1v95": {
+          "min_period_ps": 1940,
+          "max_period_ps": 2306,
+          "feasible": true,
+          "pulse_floor_ps": 580,
+          "data_floor_ps": 1940
+        },
+        "ss_n40C_1v40": {
+          "min_period_ps": 12602,
+          "max_period_ps": 13176,
+          "feasible": true,
+          "pulse_floor_ps": 3611,
+          "data_floor_ps": 12602
+        },
+        "all": {
+          "min_period_ps": 12602,
+          "max_period_ps": 2306,
+          "feasible": false,
+          "pulse_floor_ps": 3611,
+          "data_floor_ps": 12602
+        }
+      },
+      "tile_map": null,
+      "proofs": {
+        "route": {
+          "top": "dot4csa_wave",
+          "base_sha256": "2aeb4814a0f19ab2e160c6cd7b0ad5b7591c885d3f451b4f508b35f0289453c7",
+          "edited_sha256": "d54d85c32bf9e49fcab9095a6418d57e0fb130ff22fdef5dad539794b3655ebe",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "routed": true,
+          "equivalent": true,
+          "registers": 42,
+          "output_bits": 10
+        },
+        "edit": {
+          "top": "dot4csa_wave",
+          "base_sha256": "47639e9146c31daeda8803f1a6946ab791eb3f4ba501081cc293fe88269ec396",
+          "edited_sha256": "2aeb4814a0f19ab2e160c6cd7b0ad5b7591c885d3f451b4f508b35f0289453c7",
+          "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+          "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+          "plan_sha256": "3f188f107a3cd73de4ce78864ac5b06b2ca0f457d6aa4b2a3119dccbb0f844be",
+          "edits": 52,
+          "routed": false,
+          "equivalent": true,
+          "registers": 42,
+          "output_bits": 10
+        }
+      },
+      "flops": 42,
+      "endpoints": 10,
+      "internal_pins": 356,
+      "routed_area_um2": 4099.0,
+      "fixed": "ff4358ca00240ba63679e5235d402739b02c7fa0523f4ba938d5c7a90f7d2966",
+      "table": "2ff23e478f2dda50f8fe8c275dd685983c6eca774f90a10b457f998dd5b5346c"
+    }
+  },
+  "dot_reference": {
+    "tt": {
+      "raw_ps": 3444,
+      "grid_ps": 3500
+    },
+    "ff": {
+      "raw_ps": 2069,
+      "grid_ps": 2100
+    },
+    "ss": {
+      "raw_ps": 15682,
+      "grid_ps": 15800
+    }
+  },
+  "compact_cut15": {
+    "top": "tiledcompact_pipe",
+    "source": "tiledcompact.sv",
+    "tools": {
+      "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+      "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+      "sta": "OpenSTA 2.7.0 9c9b5659d6"
+    },
+    "core_um": 260,
+    "die_um": 280,
+    "bits": [
+      64,
+      40,
+      60
+    ],
+    "or_seed": -1,
+    "threads": 4,
+    "area_um2": 10453.0,
+    "mapped_area_um2": 10134.72,
+    "mapped_sequential_um2": 3283.1488,
+    "clock_sinks": 164,
+    "launch_clock_stages": 0,
+    "clock_buffers": 17,
+    "clock_dummy_loads": 15,
+    "delay_cells": 0,
+    "delay_cell_counts": {},
+    "delay_area_um2": 0,
+    "sha256": {
+      "routed.v": "ed704d0ee3b4f5a43957e1222e84df7a14d9264d0047cc07fca2ee078df871ec",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+      "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+      "mapped.v": "c87bd8493d7670b387432b005b71f4e4130b72d22a65727b31222e53e08f5e18",
+      "routed.spef": "1ab40cb4919c02cd8421489550fe6757a8767549167d90d59d501614675cb460",
+      "timing.json": "a95c171ef75884cd506ab45e5327d9d2da7f3fcfdc4d333ed004d7e7009af439",
+      "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71",
+      "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+      "mapped.json": "708feae25e736ac0dc513da43e8eeb1a2ddf54acf6b566bcb4b2a0d645740445",
+      "stats.json": "bdb8ee745536d611143fa4fa1945a4a9e243cb86608f7d7021e7a628b10f5a3d",
+      "openroad.log": "d1ab836cb481f99b6899ae4367046226b9a62c78532fb5d3732ae9c50bdbefe1",
+      "summary.json": "59d476c95539cd9fef208e9a61154fbcaa8ed4746372a4105d6720097e2d426a",
+      "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+      "tile_map.json": "6e63d065be34973c312fcba3e7f4d93b1b609863fdd9e37cc4a748ddbdf353be",
+      "equivalence.json": "98ce2a2ca0d51cbaa34dd655b5f3ca49c4727fce5f54c9f74f93fe475f15d6b1"
+    },
+    "windows": {
+      "tt_025C_1v80": {
+        "min_period_ps": 2974,
+        "max_period_ps": null,
+        "feasible": true,
+        "pulse_floor_ps": 1011,
+        "data_floor_ps": 2974
+      },
+      "ff_n40C_1v95": {
+        "min_period_ps": 1872,
+        "max_period_ps": null,
+        "feasible": true,
+        "pulse_floor_ps": 690,
+        "data_floor_ps": 1872
+      },
+      "ss_n40C_1v40": {
+        "min_period_ps": 12772,
+        "max_period_ps": null,
+        "feasible": true,
+        "pulse_floor_ps": 5445,
+        "data_floor_ps": 12772
+      },
+      "all": {
+        "min_period_ps": 12772,
+        "max_period_ps": null,
+        "feasible": true,
+        "pulse_floor_ps": 5445,
+        "data_floor_ps": 12772
+      }
+    },
+    "tile_map": {
+      "top": "tiledcompact_pipe",
+      "kernel": "dot4compact_wave",
+      "kernel_sha256": {
+        "mapped.json": "4615aa4be900e501e3495a85d98544c4ae1b648501fdeea381ba08077b11e0aa",
+        "mapped.v": "d7d90dab98fc6e5188f5193115b0131b33501a8c489a4de1370467b7d50f40d7",
+        "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd"
+      },
+      "rtl_equivalence": {
+        "top": "tiledcompact_pipe",
+        "equivalent": true,
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "mapped_sha256": "c87bd8493d7670b387432b005b71f4e4130b72d22a65727b31222e53e08f5e18",
+        "proof_sha256": "942e834c8f3c873597c19acd8fcfa514baba345fdcde31db6429f11a61030728",
+        "capture_edge": 3,
+        "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "rtl_sha256": {
+          "dot4compact.sv": "dbda688662d183cf865cb40482f2950c3d36f4b4498e11c869e5c9df29414fdd",
+          "tiledcompact.sv": "4ae84b8aa5d3e0713f76aefd1456973efa25d31b92d699bc2c8bf46af8a1ff71"
+        },
+        "registers": 164,
+        "output_bits": 40
+      },
+      "width_per_dot": 15,
+      "second_stage_adders": [
+        "add8_0",
+        "add7_2",
+        "add6_6",
+        "add5_9",
+        "add4_11"
+      ]
+    },
+    "proofs": {
+      "route": {
+        "top": "tiledcompact_pipe",
+        "launch_clock_stages": 0,
+        "base_sha256": "c87bd8493d7670b387432b005b71f4e4130b72d22a65727b31222e53e08f5e18",
+        "edited_sha256": "ed704d0ee3b4f5a43957e1222e84df7a14d9264d0047cc07fca2ee078df871ec",
+        "cells_sha256": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+        "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+        "routed": true,
+        "equivalent": true,
+        "registers": 164,
+        "output_bits": 40
+      }
+    },
+    "flops": 164,
+    "endpoints": 100,
+    "internal_pins": 0,
+    "routed_area_um2": 10453.0,
+    "periods": {
+      "tt": {
+        "raw_ps": 2974,
+        "grid_ps": 3000
+      },
+      "ff": {
+        "raw_ps": 1872,
+        "grid_ps": 1900
+      },
+      "ss": {
+        "raw_ps": 12772,
+        "grid_ps": 12800
+      }
+    },
+    "fixed": "2403d7e281ed924c1c17b8ecd2074596f25147f081656059b6233b746a4ea787"
+  }
+}

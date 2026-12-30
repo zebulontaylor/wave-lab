@@ -1,0 +1,227 @@
+{
+  "input_transition_ps": 100,
+  "slack_units": "fs",
+  "bounds_sha256": "400321864b29d282bba5264a0c60378e6225546f273c6ff572ac12da43a7c7f2",
+  "sensor_run_sha256": "8dba0f1177f969848eb6402c74fd36846d821938cbf8c4001670d9749849cf93",
+  "source_sha256": {
+    "diagnostics.json": "d546d7b9a1b5e3325014a14ac551f9a78f8896d7d513174e70c65512a1e31f6a",
+    "adjusted/tt.json": "f20e41b002069a01af8bdd97a1ba80fc7a9159a5ef940fa5604775c1706d8d32",
+    "adjusted/ff.json": "9412c83a6c828a31cc111721b941ba12d75dd13613d1f9ba25d4b83dd15c44ef",
+    "adjusted/ss.json": "d248c5b05f81b66921ef9d96523b44ab922f9f39a7b95c44ff2385259331d878"
+  },
+  "corners": {
+    "tt": {
+      "code": 2,
+      "cases": {
+        "gds": {
+          "pulses": 4,
+          "period_fs": [
+            3945072,
+            3945146
+          ],
+          "shortest_pair_fs": 7890191,
+          "high_slack_fs": 1556545,
+          "low_slack_fs": 1324527,
+          "nominal": {
+            "setup": 2194191,
+            "hold": -297146,
+            "internal": 2031072,
+            "directional": 1587705
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 1894641,
+            "hold": -500996,
+            "internal": 1547072,
+            "directional": 1141213
+          }
+        },
+        "short": {
+          "pulses": 5,
+          "period_fs": [
+            3271128,
+            3271471
+          ],
+          "shortest_pair_fs": 6542390,
+          "high_slack_fs": 1219543,
+          "low_slack_fs": 987585,
+          "nominal": {
+            "setup": 846390,
+            "hold": 376529,
+            "internal": 1357128,
+            "directional": 913761
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 546840,
+            "hold": 172679,
+            "internal": 873128,
+            "directional": 467269
+          }
+        },
+        "adjusted": {
+          "pulses": 74,
+          "period_fs": [
+            3124821,
+            3150213
+          ],
+          "shortest_pair_fs": 6274994,
+          "high_slack_fs": 1132360,
+          "low_slack_fs": 928318,
+          "nominal": {
+            "setup": 578994,
+            "hold": 497787,
+            "internal": 1210821,
+            "directional": 767454
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 279444,
+            "hold": 293937,
+            "internal": 726821,
+            "directional": 320962
+          }
+        }
+      }
+    },
+    "ff": {
+      "code": 1,
+      "cases": {
+        "gds": {
+          "pulses": 4,
+          "period_fs": [
+            2501323,
+            2501354
+          ],
+          "shortest_pair_fs": 5002670,
+          "high_slack_fs": 965768,
+          "low_slack_fs": 809060,
+          "nominal": {
+            "setup": 1285670,
+            "hold": -233354,
+            "internal": 1273323,
+            "directional": 932944
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 1081770,
+            "hold": -367254,
+            "internal": 953723,
+            "directional": 647214
+          }
+        },
+        "short": {
+          "pulses": 5,
+          "period_fs": [
+            2068648,
+            2069138
+          ],
+          "shortest_pair_fs": 4137556,
+          "high_slack_fs": 749339,
+          "low_slack_fs": 593150,
+          "nominal": {
+            "setup": 420556,
+            "hold": 198862,
+            "internal": 840648,
+            "directional": 500269
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 216656,
+            "hold": 64962,
+            "internal": 521048,
+            "directional": 214539
+          }
+        },
+        "adjusted": {
+          "pulses": 74,
+          "period_fs": [
+            1889134,
+            1960687
+          ],
+          "shortest_pair_fs": 3849535,
+          "high_slack_fs": 634245,
+          "low_slack_fs": 528551,
+          "nominal": {
+            "setup": 132535,
+            "hold": 307313,
+            "internal": 661134,
+            "directional": 320755
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": -71365,
+            "hold": 173413,
+            "internal": 341534,
+            "directional": 35025
+          }
+        }
+      }
+    },
+    "ss": {
+      "code": 3,
+      "cases": {
+        "gds": {
+          "pulses": 4,
+          "period_fs": [
+            16610411,
+            16613692
+          ],
+          "shortest_pair_fs": 33222218,
+          "high_slack_fs": 6256019,
+          "low_slack_fs": 5143070,
+          "nominal": {
+            "setup": 10134218,
+            "hold": -3356692,
+            "internal": 7678411,
+            "directional": 5887383
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 8983218,
+            "hold": -4046542,
+            "internal": 5841111,
+            "directional": 4140730
+          }
+        },
+        "short": {
+          "pulses": 4,
+          "period_fs": [
+            14824250,
+            14847278
+          ],
+          "shortest_pair_fs": 29657140,
+          "high_slack_fs": 5362561,
+          "low_slack_fs": 4245762,
+          "nominal": {
+            "setup": 6569140,
+            "hold": -1590278,
+            "internal": 5892250,
+            "directional": 4101222
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 5418140,
+            "hold": -2280128,
+            "internal": 4054950,
+            "directional": 2354569
+          }
+        },
+        "adjusted": {
+          "pulses": 73,
+          "period_fs": [
+            12374295,
+            12388127
+          ],
+          "shortest_pair_fs": 24757345,
+          "high_slack_fs": 4058873,
+          "low_slack_fs": 3104381,
+          "nominal": {
+            "setup": 1669345,
+            "hold": 868873,
+            "internal": 3442295,
+            "directional": 1651267
+          },
+          "data_50000ppm_skew_20ps": {
+            "setup": 518345,
+            "hold": 179023,
+            "internal": 1604995,
+            "directional": -95386
+          }
+        }
+      }
+    }
+  }
+}

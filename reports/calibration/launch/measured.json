@@ -1,0 +1,2976 @@
+{
+  "compiler": "Y-2026.03_Full64",
+  "trial": "auto_tile_cskew2_fine",
+  "manifest": {
+    "top": "tiledcompact_wave",
+    "inputs": [
+      "rows",
+      "cols"
+    ],
+    "output": "sums",
+    "words": 10000,
+    "middles": [],
+    "check_launch_clocks": true,
+    "seed": "0xd1b54a32d192ed03",
+    "launches": [
+      "d00_173_",
+      "d00_169_",
+      "d00_165_",
+      "d00_161_",
+      "d00_157_",
+      "d00_153_",
+      "d00_149_",
+      "d00_145_",
+      "d00_141_",
+      "d00_137_",
+      "d00_134_",
+      "d00_130_",
+      "d00_126_",
+      "d00_122_",
+      "d00_118_",
+      "d00_114_",
+      "d10_173_",
+      "d10_169_",
+      "d10_165_",
+      "d10_161_",
+      "d10_157_",
+      "d10_153_",
+      "d10_149_",
+      "d10_145_",
+      "d10_141_",
+      "d10_137_",
+      "d10_134_",
+      "d10_130_",
+      "d10_126_",
+      "d10_122_",
+      "d10_118_",
+      "d10_114_",
+      "d00_110_",
+      "d00_106_",
+      "d00_102_",
+      "d00_98_",
+      "d00_94_",
+      "d00_90_",
+      "d00_87_",
+      "d00_83_",
+      "d00_79_",
+      "d00_75_",
+      "d00_71_",
+      "d00_67_",
+      "d00_63_",
+      "d00_59_",
+      "d00_55_",
+      "d00_51_",
+      "d01_110_",
+      "d01_106_",
+      "d01_102_",
+      "d01_98_",
+      "d01_94_",
+      "d01_90_",
+      "d01_87_",
+      "d01_83_",
+      "d01_79_",
+      "d01_75_",
+      "d01_71_",
+      "d01_67_",
+      "d01_63_",
+      "d01_59_",
+      "d01_55_",
+      "d01_51_"
+    ],
+    "captures": [
+      "d00_212_",
+      "d00_208_",
+      "d00_204_",
+      "d00_200_",
+      "d00_196_",
+      "d00_192_",
+      "d00_188_",
+      "d00_184_",
+      "d00_180_",
+      "d00_176_",
+      "d01_212_",
+      "d01_208_",
+      "d01_204_",
+      "d01_200_",
+      "d01_196_",
+      "d01_192_",
+      "d01_188_",
+      "d01_184_",
+      "d01_180_",
+      "d01_176_",
+      "d10_212_",
+      "d10_208_",
+      "d10_204_",
+      "d10_200_",
+      "d10_196_",
+      "d10_192_",
+      "d10_188_",
+      "d10_184_",
+      "d10_180_",
+      "d10_176_",
+      "d11_212_",
+      "d11_208_",
+      "d11_204_",
+      "d11_200_",
+      "d11_196_",
+      "d11_192_",
+      "d11_188_",
+      "d11_184_",
+      "d11_180_",
+      "d11_176_"
+    ],
+    "route": "build/trials/tile_cskew2/route/tiledcompact_wave",
+    "annotation": {
+      "tt": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613",
+        "raw_sdf_sha256": "a36413931f7c5612d0bdef17973a40b8a69419a5a757bd6880fac95c75c4ad00"
+      },
+      "ff": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+        "raw_sdf_sha256": "b3f8ee61d692722193fbae5f60a7a06985de4af5c6fd5d9bde24b3916ae82f00"
+      },
+      "ss": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+        "raw_sdf_sha256": "504e2b8f1400a32482881b3fe3006a702180e870bb54ef4f89936f87542b57ef"
+      }
+    },
+    "source_sha256": {
+      "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+      "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+      "mapped.v": "6adb5b833784b638aa1ac41c24c1719a14c92d5f78ebf126283ba40674a740cd",
+      "routed.spef": "9acf50c3329f84f7faa7454462f5be431e51323ac132a483ef6cc5e6b7d0c815",
+      "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931"
+    },
+    "sha256": {
+      "cells.v": "f3c24cd8972184abe6b5dd473841db6cf60c623e046943281c04c590ddf51979",
+      "controller.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+      "directional.json": "a0217493541e81533871f3541abe45881c701bdcd326416d9397bb0f51fd0c8b",
+      "ff.sdf": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+      "gate_tb.sv": "df70ab0ad7b5d1531838397cab58d68f012a6c0532f58522a89200c643509e93",
+      "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+      "sensor.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+      "sensor_ff.sdf": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+      "sensor_manifest.json": "1a2528a23165b7eb68f7a92442801d87d72871431651f279197daef629d25986",
+      "sensor_ss.sdf": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+      "sensor_timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054",
+      "sensor_tt.sdf": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+      "ss.sdf": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+      "table.json": "0e75f126109b462f0fd4be49a339ff0aef392e8f82b8684f1aeebda281234905",
+      "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931",
+      "tt.sdf": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613"
+    }
+  },
+  "sensor_manifest": {
+    "top": "delay_sensor_wave",
+    "inputs": [
+      "probe"
+    ],
+    "output": "taps",
+    "launches": [
+      "launch"
+    ],
+    "captures": [
+      "sample0",
+      "sample1"
+    ],
+    "middles": [],
+    "annotation": {
+      "tt": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "raw_sdf_sha256": "72a347d520bff84210afb16c484209c5a40094a9dec9e56430346698fa3dd874"
+      },
+      "ff": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "raw_sdf_sha256": "a838d27c8da5623868ec756b69cbcdf89467bdb6e256d6e5f54c5046994bcd29"
+      },
+      "ss": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "raw_sdf_sha256": "1b9c1668056f307970577e65e7b0c539ca2bd345283ecffb88159837e61a2ff0"
+      }
+    },
+    "source_sha256": {
+      "routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+      "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+      "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+      "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+      "mapped.v": "3b0fb0aa12ad1be5006ebd9d51c7c6ae26655851474d8875d0d61eec434f0ccb",
+      "routed.spef": "0a43f7632123a0e4ab8050d1bde549c17932496480177019512da696f1c5755b",
+      "timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054"
+    },
+    "route": "build/sensor/monitor1/route/delay_sensor_wave",
+    "sha256": {
+      "routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+      "cells.v": "e5a0814d98c3940202a3e6e274f307f8fdfd9f83e74b5269b9da7513c2b97af6",
+      "timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054"
+    }
+  },
+  "evidence": {
+    "compile_ff.log": "30d39ff2d86f02b8df03e7100c0fe9bb7b8b631069297cceca617c35f8c8a92c",
+    "compile_ss.log": "b3550558630c7b4d9e0b44e06bcedadc4d0a9a2cc393f3d756d2609a4beffc12",
+    "compile_tt.log": "f705124d6603708b4765283ca688f4513f49ea85044741aa54929104b2249517",
+    "ff.log": "293b254597b3658728e2cd9ae7c0c78858e20be6e65789ec997cc86c4a4f8791",
+    "ff_bit0_events.log": "7dbf4a1331e2453d2e9cb3a049877ff6af950a504965c063fa90008f97bbc1d7",
+    "ff_bit10_events.log": "03643bd8fa680287c50ccf47685c8eb369fc88709abb6879b8ff6f39cff9474c",
+    "ff_bit11_events.log": "a81e8ae919ea86179bc81d676ee20601a46e7d1c67201efaf6361dcfdaaab38e",
+    "ff_bit12_events.log": "82eb465f0edf5594cd0ac18780e8fd49c70fb458c3141635203ed1ba6e2c47f2",
+    "ff_bit13_events.log": "95eea38fd6b73d1d15a241c931aef5987b6ac9a478478e5899b04413abc7ee21",
+    "ff_bit14_events.log": "fb509e8f708520d31defff6aeff76f7183cd8f92f5603f0a887350941e41f3a1",
+    "ff_bit15_events.log": "6fdeeb068f41b82f438b4073a2440d8ef4ccdc8553fedb8c20abe5e70b206392",
+    "ff_bit16_events.log": "9585563b98f4b31c932bbd6391ac7d4a242e99a0c3679c17c383e9c12ffa1eef",
+    "ff_bit17_events.log": "60b6f9625c25ea07d47c598305739b31fedb0f25008cd8ad05e8ea55b41083f2",
+    "ff_bit18_events.log": "7abda0096add97b0b539139a73eeb161c0bf10addee38dcac6d82cabf424a106",
+    "ff_bit19_events.log": "eee4a4ff206975cfbb5f83da0ba4215ef2296ca1873e07ec929780f82c225a67",
+    "ff_bit1_events.log": "82db62ba4098bab83c65be07c6e3e612c95d5104d36b234e45d6fc7c8b279abf",
+    "ff_bit20_events.log": "ea2bcd5d147e0385b4ad7725d35e22617cb96fa8b95b6f3772a263aab47d0005",
+    "ff_bit21_events.log": "0264af8c5c66e7bc6be2bf662827cba108b59e8ededbb2421d7b4e842578cd0d",
+    "ff_bit22_events.log": "6ea2ec208bb5dfa66dcd3e7e6cb48ad6e3d99393ce1153c8b372cee7ca7967ac",
+    "ff_bit23_events.log": "9c1458dc0b40b0406224008ede12a0c5abd8168b162258e1bda506bbdd07e95c",
+    "ff_bit24_events.log": "72de0fbd87d7d8e85e56600117c7882ee55e9b95780e2c9fe654ebdab0fdf910",
+    "ff_bit25_events.log": "a3f269845cedf220dc412e2699b7e92850205e5f1b90291c7caaa3a3f309d0a5",
+    "ff_bit26_events.log": "c4de6e21f0dd3b067dc954489646352dcc92092eb9075ba233550228879ba449",
+    "ff_bit27_events.log": "99eaccb4fbddb6bf85aa5be87ad712df1e4eaf086aeca951f502f7584d1b3229",
+    "ff_bit28_events.log": "dceb1e35594631a41a591947c3fabadac68f3c69448861d712a6dec123bc6f88",
+    "ff_bit29_events.log": "49c35fc36818555420e4e32f96fd0da6effbd39e716a37dadde5130fec6cd5a9",
+    "ff_bit2_events.log": "db8d84acd9778cf9662074509af3f8e81684aafe61b419f33c94c35b958bafa8",
+    "ff_bit30_events.log": "da1f9deb8b83c2a1c86687c08d3b43997e9529dee6d2371798b94c1cd4d3d310",
+    "ff_bit31_events.log": "812820d952cda790d1b273f25858c2ab2318a3dc10b3d3ea50565ade8a7d0982",
+    "ff_bit32_events.log": "12d1d933e2710f2afa9b79e96ed29a6e904811fe5dfd88ec925b8a9ed36f0bfb",
+    "ff_bit33_events.log": "d3375accbf30248cfd61793735df9be6fd8a023d67c568e607748ad86394841d",
+    "ff_bit34_events.log": "8bd4c4ed34ef1c1971d0bf3ab6cb07fd2172d82ac01d76bc1fc6eddd84c294ca",
+    "ff_bit35_events.log": "e50dab9eb63e734cc15d05177ecc7b3ccd54593f0808c9bcb15e51992946f455",
+    "ff_bit36_events.log": "9599162f8a8df493591008b411de14b5fc3873c437d70205bf743ebae779fd55",
+    "ff_bit37_events.log": "56090e796d9f7a925e7df33c586dfaa65ba547367954141f9bd2360f7d436d8d",
+    "ff_bit38_events.log": "b7b0172de2f4183ecae1bb7a62e1bb1fbfbb5afedc650e747f9de09a206c0467",
+    "ff_bit39_events.log": "4e1a1113493fda7cd93f4c148a8c1cee109d7caba2f0683abca9dabe261a8a3a",
+    "ff_bit3_events.log": "f13373a8738f640fd3cd1ac3782760cc8b4879167b8cd22f724b898143d2b058",
+    "ff_bit4_events.log": "d62db255f8926b1805618dd146ec141dec2663e8852c7fe27eb0eafbd71ef986",
+    "ff_bit5_events.log": "27ad57720f18606110f11070ff47c29df4c7209e8bd2642f04bb33189e905007",
+    "ff_bit6_events.log": "ed3e715f1e9c9a0897dd9d8bc55ab2321b3c531f099d239c8311d32a2b2075a3",
+    "ff_bit7_events.log": "415ef6a43de2db1f6604a283dd5169710919969e803a2f03c038f1fe7e32d3bf",
+    "ff_bit8_events.log": "8b39a1ccc534d07aa010889222b1476ffefa04f70ecfa41b1ed93662456d299f",
+    "ff_bit9_events.log": "ee1b7d0b215b1d321cf432cfd933943356f84c533560c145d63cc65303be8133",
+    "ff_calibration.log": "278e9f0a98fabb3277308fc0d0588054855a46ebfb924c34c42c4d1c105de300",
+    "ff_q.log": "683e5451d3aa988633fa409687c37fe691b43102d919ad929ae5923c7f1cc233",
+    "ff_stimulus.log": "ba51ddae0901ecbb2d9b7379724358e96bcf015aa035a3b3dfc9d372d9ba40dc",
+    "ss.log": "211032895601da4b80fcbd2ea961d4bf45573014ab710dcd0f4e9e4cf5bd19c4",
+    "ss_bit0_events.log": "086f8bb26d9e034a3af349b86c0c95b8c146a2fac996344084b833788519db6e",
+    "ss_bit10_events.log": "b4170d49c4558e96cf425209182b22157ab8a5e9a659840f695286eea604974a",
+    "ss_bit11_events.log": "08c82e652dd38f6678cde908f9e7f8ce659af923c498770c0361ffdeea1bccb5",
+    "ss_bit12_events.log": "29ee887d0218c43ac55f327912499b8bcb4b3441ce8263c57e8a897aa0f424f9",
+    "ss_bit13_events.log": "ff5705a9c9af79b63cb50f9f15fe5e59c1acce67f51e6f0931c5c93b3e0eb497",
+    "ss_bit14_events.log": "bdd97a5735e1ae997de13e4be664426e66812a084faadf0b73475c5624aaf0f4",
+    "ss_bit15_events.log": "db0fae8f9580317765470a77374868a45a5c96e8e3141f4bfc51c798b46670eb",
+    "ss_bit16_events.log": "03b25aac466ec5134001a871ce5609117c1ec9762609bb6229189af595034f8b",
+    "ss_bit17_events.log": "ed8edf78c5d8b7fc7ba606f9885bf575e971270af9cacadb24a99758f10c08cd",
+    "ss_bit18_events.log": "8a8337069147cb6734bdba6f2cac65620dafb4e47de4235e3be01a96b6e494f8",
+    "ss_bit19_events.log": "da743c66f38db95fe3db61238a45a2cf9d11c68f27855660100b1c8f6a21cd2b",
+    "ss_bit1_events.log": "2adea2219a69d504454d3aa27c29d1ef0b100960b21faee90a805901df5c8c7d",
+    "ss_bit20_events.log": "7d0a14c022f22b2164dda485c3b451915cfd3579e5a6c50bcc38efb14e216e15",
+    "ss_bit21_events.log": "f243ac8841af02140b0412e2155596e3454cdf6ca79a5bead19f7886c51ae0c8",
+    "ss_bit22_events.log": "3d4354170f401caae965d25d89688e1ac664d4b9107acc8d279a6bff0b3b5785",
+    "ss_bit23_events.log": "574f6f283b9c69e7295f2bf7e32ef23519f268a7a080ebecc25db3c5fa33125d",
+    "ss_bit24_events.log": "b9869c55e1e69a87153b2f3d3677763ea717f380a9942ed74a9592249e79216b",
+    "ss_bit25_events.log": "eced63acf41db86f3b0d916d23b1780412b5a5006da7844e5b7471a6f01ca2c5",
+    "ss_bit26_events.log": "b949d35c545e4f982e7e0717383715640f20ecddd275c7c5b7c1e42a8b3d81ee",
+    "ss_bit27_events.log": "02c200ee3220d8aefb16aa527fefe89a3060dba0b241b0530cf9424c2c5a3ebc",
+    "ss_bit28_events.log": "186c64e8cbf4b3de314e83892fd2a54f65266cbc8fccd98ec20d14ef65ba5dd7",
+    "ss_bit29_events.log": "c15af1679938cf523684fa40b712cba65662fba00e959ec77669dde1e13f75f2",
+    "ss_bit2_events.log": "33e04e8f7a64f3a8f82afb89712d0d4f3a78149cca6794343b6529b0f1a71342",
+    "ss_bit30_events.log": "7baca15706e2f560cc4a960d178a18fc369aecec51797fab380f877abc0884c2",
+    "ss_bit31_events.log": "34566be44536c1a828baff51f25ac4a2cfc2bb2635b0211eb86f59d590de9e72",
+    "ss_bit32_events.log": "4fa189447e7501ce9f9d161decd4b90b4b2680a1281736fe70302d4ff41c4bbe",
+    "ss_bit33_events.log": "e1cf8c1609afc51987abdedb5862fbb550bd3346ec09d4d806deb854d65daf28",
+    "ss_bit34_events.log": "3484ae3034233ee538849464899150cfa8435e0bd6e7ce522c99bd8728e7f1a0",
+    "ss_bit35_events.log": "0f19d956a9d579a885dc4a2b48126a6b656a9670857234be104ef38bbb346eae",
+    "ss_bit36_events.log": "6a0c621b73db8a3e9113a7f49fc8efa97fda8d0d5b2d2da3ecab8c5ce30511cb",
+    "ss_bit37_events.log": "f7d031bcac73551b9956ce61dba11e287aadd9414df35a58cdf94f6d294f85d0",
+    "ss_bit38_events.log": "716c6d4e12c3af1896b647c5eae78c9f83478ee69ff1a21f9fa4d6085268cbb8",
+    "ss_bit39_events.log": "5faefcedeff350d82e7af43713e91d1b94b07cca32dc4dfd71d0d7dd5401d76b",
+    "ss_bit3_events.log": "892e08d7848c6264a0ebff5246f3a7ca3bc154272015d9082bb22f9317014234",
+    "ss_bit4_events.log": "cfd16f8cf9820406a02949ce8bf87f91aa82dc273e0868f6031a32b447bb17d3",
+    "ss_bit5_events.log": "cebd3876d55eded75b19d6036d9574c15e3d4793631e1798a24fa724e9ecaa29",
+    "ss_bit6_events.log": "856e1b7d6b5a416152878ab7142bd6bfda631ec5bf5e7f64da5d20a907c610e7",
+    "ss_bit7_events.log": "6b9e595bb2b6576bbde49740b24cd96e785f847bdbba3b85e06e784ed4af15a6",
+    "ss_bit8_events.log": "c7125fb1b47c8c96b322f0dec6c6b83b115c986cd387373c4d88967854908381",
+    "ss_bit9_events.log": "8937064546f6693e5cc954eeac1cf9c75c6319995e7d785c8086fa9f0a2896f3",
+    "ss_calibration.log": "89776d1b5ce2ce94dd6f3f9c0f334ffbd166b899ab84d5eae6942888f0bbb940",
+    "ss_q.log": "776674616258a6ef7c64308b899010a9a9d5cf58aa732188c960aed55a4c8b57",
+    "ss_stimulus.log": "5dae9f070e726c3d889905f6757b8c5ff750323b0daa2e28b1ec15dc380ced39",
+    "summary.log": "72a93fa18fc14acca02fab8f4276a055bdcf01d340ab489bfecd70644317410c",
+    "tt.log": "66562be1915e5be007a5d3fea970bb14b6adec7189eb1e77dfbc6a1e974942fb",
+    "tt_bit0_events.log": "bcdf99a53d4eff2ea3ed6b32f56d1bbe28affc6f0b40244618b70f235424906e",
+    "tt_bit10_events.log": "7f84abf49cf2861f2c3cd2e8f3fb0421f00f122fe91c3bba23367d437d55b89e",
+    "tt_bit11_events.log": "5845ace387b25185e73c2bf562c4d8af635109c26d1c1a859b385744a94df988",
+    "tt_bit12_events.log": "88680c7f1c0fef396b2b8132934252ea1f64d985123907f7cffc7896c543ec9c",
+    "tt_bit13_events.log": "c9b96f807710fa2bb8dca567c1e1691cefbabaeb58d847812de7b866699df7ae",
+    "tt_bit14_events.log": "a5673e97bd07a266bafd5a6a0314c6bbfa822bd22c94152ff9f1bc24ccbc1461",
+    "tt_bit15_events.log": "7bc2b0b9fd8bc3923e973983bcb2a5a4d3ae4a8c672dfb92d3db1980eaeb442c",
+    "tt_bit16_events.log": "0b15cb36c9dbf27fd31dc43fbcf8d8980cc250884495afa18eecdb1c1c925acd",
+    "tt_bit17_events.log": "aa544957561159b25b8fbe111af99aa40155122c60bbe15f62fea5f7e7ae161c",
+    "tt_bit18_events.log": "9e8235a2314fac871bb07f937d03a652bddd54e1e576c4664949e3569a6614c0",
+    "tt_bit19_events.log": "05666ed3dc212f42c5af6437d4050eb6e2f8a6d5a14444388e6382b4c909b82e",
+    "tt_bit1_events.log": "bc0d59acc1a2a0f54881c0e422a337e5ec4a889e2019de174e88a409fd1405af",
+    "tt_bit20_events.log": "35704d835096b9daf120cacbd53d3a525ed91d4e79c2423d1f57f2fa9a36d392",
+    "tt_bit21_events.log": "0f35606bf81372461cff7e1a56c5873a03b9668569804ce9c876b96dc331d496",
+    "tt_bit22_events.log": "539a5b47222761fd295af5aadc695c1eb7a7ad34684154575d8d8a0e90309a62",
+    "tt_bit23_events.log": "2694052d041652adcf1dba6922d4b71a98485fd610b86bd67287c910e35d99e0",
+    "tt_bit24_events.log": "c52f22d8aa8154f1a9e0417f7d2fb202e44caf4b4aa04528e591d0fed502132d",
+    "tt_bit25_events.log": "0f9ecc0619120e615e016d89fc58b202126fe60cce875d32e9d0663e6464282f",
+    "tt_bit26_events.log": "8758e0410f8d5feb284da1138f46b9d2c5525bdce0bfb712666854b8e75ba624",
+    "tt_bit27_events.log": "5165a2c7517729290e9c5f8053c6194ac24c596a9fd53354660c1b23a8f91ab0",
+    "tt_bit28_events.log": "c972430676a941846323f5606c7fba057b816669f3d901444a56355695c7dfed",
+    "tt_bit29_events.log": "5a25a88bdfbc6451b466f49d8376f3bcd5573e8c19fdb06219156f2b6e7a9261",
+    "tt_bit2_events.log": "7276d299c88ecaa87083d8c09a738c1ea59e3539d6ba06fb993e488c9665c8f2",
+    "tt_bit30_events.log": "c249a6b9118f2e52f588828079be0c320fafe424ce5c447c75fe527f49213ded",
+    "tt_bit31_events.log": "412e6073cf59192831e62c43bab3035723858f9c415339489b9241fde15961af",
+    "tt_bit32_events.log": "8c92f7e7e8e88abeddfef9987311959bfc27364f40d8d37a9c65474d0133f678",
+    "tt_bit33_events.log": "7cde60bfaa55ca16ca36e74c588434125e37fc4349e5d3c7a34beb307a0692cc",
+    "tt_bit34_events.log": "7ba9f3a5dc230dea364563cf5a774fd99c5f9c83579fd7694952d0b45c8927e6",
+    "tt_bit35_events.log": "2b6aedb72edb53d079601ed938131b30b7327e7776bc7d148199b0dc367deb1a",
+    "tt_bit36_events.log": "c0e3551a38ed3f4a16cb8015f2b432ef755bf3efcc860e0b6b0893bea476e5f3",
+    "tt_bit37_events.log": "400c129ec5c32dcc2bd73a624a7fbc7c634a318b7169e5c698a1f3657a25f19e",
+    "tt_bit38_events.log": "73bbbc12c5f09867e6ba7e0453a4f42ebe7cb1fcb057d1b76fb765607fa8091c",
+    "tt_bit39_events.log": "65c967d14da70ed4584635f2d11c57d6f9ca6446cf81203b36a3d0ddceb73d69",
+    "tt_bit3_events.log": "2a52152830a9ff21f946e376f8fca909cc58742f6aa850322afefb00c4a2e6c3",
+    "tt_bit4_events.log": "ce9ca5de21cabc7828fb7ee1b3f12c2b11703e0f2b21afb8a26b8f2ebcffe3a4",
+    "tt_bit5_events.log": "f03de5747f6d8eb310b9c7439f31f877a6514c86f2921ca753e4b914d8c19b62",
+    "tt_bit6_events.log": "af8945975cc2eed0e4c514eabce9ba383e85fd4697ed71cc136f76e581f27f25",
+    "tt_bit7_events.log": "e50b45757c59a7c8d7832b6cfa05f6b13b142983276e316cbdd12e38def0af02",
+    "tt_bit8_events.log": "9eac7b117ad0c50f13341f26fdffcbb2ac176d64319ea4f6c0a80fca65f28c21",
+    "tt_bit9_events.log": "87e4bafd741fb62dea309977714ebac07711c9ba6629b1bad7073d8f18a18137",
+    "tt_calibration.log": "98aeea6a9bce43c57cd0a74a5ff659f1848dee0022be981552bfb6492b46d329",
+    "tt_q.log": "64e1a473f076872eca8f51cd066fd8efbd1d6b8572bdb66dc4d2d2530feaa349",
+    "tt_stimulus.log": "b1fe38d8d75cc68103168e328950e191fb6e10599d5caeb53f4035ef2c222ecf",
+    "version.log": "97e9579f37ecd477f38840e475d7f9152d23dcf8c3298627a548f53d636a41dc",
+    "pin_checks.json": "f6fe222f8d3a4b470604b27ca59e8fd476b58d47d82dd42bef98164a85fc71b0",
+    "inputs.sha256": "e261c5c1816134cee84ac6f0f7b27e2c752c10bf32d019dbe5060a330b5065a2",
+    "checks.sha256": "79af5a6297b46d3ec601c247281fa7b948dfdeafd8d602ada54d1e44c42ecb09"
+  },
+  "cases": {
+    "tt": {
+      "top": "tiledcompact_wave",
+      "expected_latency": 2,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "cells.v": "f3c24cd8972184abe6b5dd473841db6cf60c623e046943281c04c590ddf51979",
+        "controller.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+        "directional.json": "a0217493541e81533871f3541abe45881c701bdcd326416d9397bb0f51fd0c8b",
+        "ff.sdf": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+        "gate_tb.sv": "df70ab0ad7b5d1531838397cab58d68f012a6c0532f58522a89200c643509e93",
+        "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+        "sensor.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+        "sensor_ff.sdf": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "sensor_manifest.json": "1a2528a23165b7eb68f7a92442801d87d72871431651f279197daef629d25986",
+        "sensor_ss.sdf": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "sensor_timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054",
+        "sensor_tt.sdf": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "ss.sdf": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+        "table.json": "0e75f126109b462f0fd4be49a339ff0aef392e8f82b8684f1aeebda281234905",
+        "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931",
+        "tt.sdf": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613",
+        "manifest.json": "6f632dd98ccaaad65f710a9d473a3e9967023088662115910861975d704e8cdc"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "d00_212_/D": {
+          "captures": 10000,
+          "changes": 4935,
+          "first_capture_fs": 379757456,
+          "last_capture_fs": 35276267456,
+          "margins_fs": {
+            "0": [
+              93000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 525456,
+          "bit": 0
+        },
+        "d00_208_/D": {
+          "captures": 10000,
+          "changes": 5320,
+          "first_capture_fs": 379750803,
+          "last_capture_fs": 35276260803,
+          "margins_fs": {
+            "0": [
+              106000,
+              0
+            ],
+            "1": [
+              59000,
+              4000
+            ]
+          },
+          "insertion_fs": 518803,
+          "bit": 1
+        },
+        "d00_204_/D": {
+          "captures": 10000,
+          "changes": 6038,
+          "first_capture_fs": 379750516,
+          "last_capture_fs": 35276260516,
+          "margins_fs": {
+            "0": [
+              104000,
+              0
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 518516,
+          "bit": 2
+        },
+        "d00_200_/D": {
+          "captures": 10000,
+          "changes": 6683,
+          "first_capture_fs": 379750294,
+          "last_capture_fs": 35276260294,
+          "margins_fs": {
+            "0": [
+              105000,
+              0
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 518294,
+          "bit": 3
+        },
+        "d00_196_/D": {
+          "captures": 10000,
+          "changes": 7370,
+          "first_capture_fs": 379750858,
+          "last_capture_fs": 35276260858,
+          "margins_fs": {
+            "0": [
+              95000,
+              2000
+            ],
+            "1": [
+              57000,
+              5000
+            ]
+          },
+          "insertion_fs": 518858,
+          "bit": 4
+        },
+        "d00_192_/D": {
+          "captures": 10000,
+          "changes": 7462,
+          "first_capture_fs": 379750783,
+          "last_capture_fs": 35276260783,
+          "margins_fs": {
+            "0": [
+              94000,
+              2000
+            ],
+            "1": [
+              56000,
+              6000
+            ]
+          },
+          "insertion_fs": 518783,
+          "bit": 5
+        },
+        "d00_188_/D": {
+          "captures": 10000,
+          "changes": 7439,
+          "first_capture_fs": 379750649,
+          "last_capture_fs": 35276260649,
+          "margins_fs": {
+            "0": [
+              106000,
+              0
+            ],
+            "1": [
+              59000,
+              4000
+            ]
+          },
+          "insertion_fs": 518649,
+          "bit": 6
+        },
+        "d00_184_/D": {
+          "captures": 10000,
+          "changes": 8312,
+          "first_capture_fs": 379750867,
+          "last_capture_fs": 35276260867,
+          "margins_fs": {
+            "0": [
+              106000,
+              0
+            ],
+            "1": [
+              59000,
+              4000
+            ]
+          },
+          "insertion_fs": 518867,
+          "bit": 7
+        },
+        "d00_180_/D": {
+          "captures": 10000,
+          "changes": 8483,
+          "first_capture_fs": 379751260,
+          "last_capture_fs": 35276261260,
+          "margins_fs": {
+            "0": [
+              94000,
+              3000
+            ],
+            "1": [
+              56000,
+              7000
+            ]
+          },
+          "insertion_fs": 519260,
+          "bit": 8
+        },
+        "d00_176_/D": {
+          "captures": 10000,
+          "changes": 249,
+          "first_capture_fs": 379751235,
+          "last_capture_fs": 35276261235,
+          "margins_fs": {
+            "0": [
+              103000,
+              0
+            ],
+            "1": [
+              57000,
+              6000
+            ]
+          },
+          "insertion_fs": 519235,
+          "bit": 9
+        },
+        "d01_212_/D": {
+          "captures": 10000,
+          "changes": 4948,
+          "first_capture_fs": 379753694,
+          "last_capture_fs": 35276263694,
+          "margins_fs": {
+            "0": [
+              96000,
+              1000
+            ],
+            "1": [
+              58000,
+              4000
+            ]
+          },
+          "insertion_fs": 521694,
+          "bit": 10
+        },
+        "d01_208_/D": {
+          "captures": 10000,
+          "changes": 5209,
+          "first_capture_fs": 379758528,
+          "last_capture_fs": 35276268528,
+          "margins_fs": {
+            "0": [
+              103000,
+              0
+            ],
+            "1": [
+              57000,
+              6000
+            ]
+          },
+          "insertion_fs": 526528,
+          "bit": 11
+        },
+        "d01_204_/D": {
+          "captures": 10000,
+          "changes": 5841,
+          "first_capture_fs": 379758384,
+          "last_capture_fs": 35276268384,
+          "margins_fs": {
+            "0": [
+              102000,
+              0
+            ],
+            "1": [
+              56000,
+              6000
+            ]
+          },
+          "insertion_fs": 526384,
+          "bit": 12
+        },
+        "d01_200_/D": {
+          "captures": 10000,
+          "changes": 6701,
+          "first_capture_fs": 379758086,
+          "last_capture_fs": 35276268086,
+          "margins_fs": {
+            "0": [
+              99000,
+              0
+            ],
+            "1": [
+              56000,
+              6000
+            ]
+          },
+          "insertion_fs": 526086,
+          "bit": 13
+        },
+        "d01_196_/D": {
+          "captures": 10000,
+          "changes": 7472,
+          "first_capture_fs": 379757559,
+          "last_capture_fs": 35276267559,
+          "margins_fs": {
+            "0": [
+              92000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 525559,
+          "bit": 14
+        },
+        "d01_192_/D": {
+          "captures": 10000,
+          "changes": 7285,
+          "first_capture_fs": 379757677,
+          "last_capture_fs": 35276267677,
+          "margins_fs": {
+            "0": [
+              92000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 525677,
+          "bit": 15
+        },
+        "d01_188_/D": {
+          "captures": 10000,
+          "changes": 7333,
+          "first_capture_fs": 379756589,
+          "last_capture_fs": 35276266589,
+          "margins_fs": {
+            "0": [
+              105000,
+              0
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 524589,
+          "bit": 16
+        },
+        "d01_184_/D": {
+          "captures": 10000,
+          "changes": 8748,
+          "first_capture_fs": 379757145,
+          "last_capture_fs": 35276267145,
+          "margins_fs": {
+            "0": [
+              102000,
+              0
+            ],
+            "1": [
+              56000,
+              6000
+            ]
+          },
+          "insertion_fs": 525145,
+          "bit": 17
+        },
+        "d01_180_/D": {
+          "captures": 10000,
+          "changes": 8330,
+          "first_capture_fs": 379757332,
+          "last_capture_fs": 35276267332,
+          "margins_fs": {
+            "0": [
+              93000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 525332,
+          "bit": 18
+        },
+        "d01_176_/D": {
+          "captures": 10000,
+          "changes": 575,
+          "first_capture_fs": 379757390,
+          "last_capture_fs": 35276267390,
+          "margins_fs": {
+            "0": [
+              93000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 525390,
+          "bit": 19
+        },
+        "d10_212_/D": {
+          "captures": 10000,
+          "changes": 4934,
+          "first_capture_fs": 379758163,
+          "last_capture_fs": 35276268163,
+          "margins_fs": {
+            "0": [
+              103000,
+              0
+            ],
+            "1": [
+              57000,
+              6000
+            ]
+          },
+          "insertion_fs": 526163,
+          "bit": 20
+        },
+        "d10_208_/D": {
+          "captures": 10000,
+          "changes": 5219,
+          "first_capture_fs": 379758032,
+          "last_capture_fs": 35276268032,
+          "margins_fs": {
+            "0": [
+              104000,
+              0
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 526032,
+          "bit": 21
+        },
+        "d10_204_/D": {
+          "captures": 10000,
+          "changes": 5878,
+          "first_capture_fs": 379758184,
+          "last_capture_fs": 35276268184,
+          "margins_fs": {
+            "0": [
+              101000,
+              0
+            ],
+            "1": [
+              56000,
+              7000
+            ]
+          },
+          "insertion_fs": 526184,
+          "bit": 22
+        },
+        "d10_200_/D": {
+          "captures": 10000,
+          "changes": 6559,
+          "first_capture_fs": 379758445,
+          "last_capture_fs": 35276268445,
+          "margins_fs": {
+            "0": [
+              101000,
+              0
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 526445,
+          "bit": 23
+        },
+        "d10_196_/D": {
+          "captures": 10000,
+          "changes": 7294,
+          "first_capture_fs": 379758587,
+          "last_capture_fs": 35276268587,
+          "margins_fs": {
+            "0": [
+              93000,
+              4000
+            ],
+            "1": [
+              56000,
+              7000
+            ]
+          },
+          "insertion_fs": 526587,
+          "bit": 24
+        },
+        "d10_192_/D": {
+          "captures": 10000,
+          "changes": 7397,
+          "first_capture_fs": 379757545,
+          "last_capture_fs": 35276267545,
+          "margins_fs": {
+            "0": [
+              92000,
+              5000
+            ],
+            "1": [
+              55000,
+              8000
+            ]
+          },
+          "insertion_fs": 525545,
+          "bit": 25
+        },
+        "d10_188_/D": {
+          "captures": 10000,
+          "changes": 7826,
+          "first_capture_fs": 379757714,
+          "last_capture_fs": 35276267714,
+          "margins_fs": {
+            "0": [
+              101000,
+              0
+            ],
+            "1": [
+              54000,
+              8000
+            ]
+          },
+          "insertion_fs": 525714,
+          "bit": 26
+        },
+        "d10_184_/D": {
+          "captures": 10000,
+          "changes": 12285,
+          "first_capture_fs": 379757965,
+          "last_capture_fs": 35276267965,
+          "margins_fs": {
+            "0": [
+              97000,
+              0
+            ],
+            "1": [
+              54000,
+              8000
+            ]
+          },
+          "insertion_fs": 525965,
+          "bit": 27
+        },
+        "d10_180_/D": {
+          "captures": 10000,
+          "changes": 8209,
+          "first_capture_fs": 379758146,
+          "last_capture_fs": 35276268146,
+          "margins_fs": {
+            "0": [
+              92000,
+              4000
+            ],
+            "1": [
+              55000,
+              7000
+            ]
+          },
+          "insertion_fs": 526146,
+          "bit": 28
+        },
+        "d10_176_/D": {
+          "captures": 10000,
+          "changes": 475,
+          "first_capture_fs": 379758177,
+          "last_capture_fs": 35276268177,
+          "margins_fs": {
+            "0": [
+              99000,
+              0
+            ],
+            "1": [
+              56000,
+              6000
+            ]
+          },
+          "insertion_fs": 526177,
+          "bit": 29
+        },
+        "d11_212_/D": {
+          "captures": 10000,
+          "changes": 4903,
+          "first_capture_fs": 379753472,
+          "last_capture_fs": 35276263472,
+          "margins_fs": {
+            "0": [
+              103000,
+              0
+            ],
+            "1": [
+              57000,
+              6000
+            ]
+          },
+          "insertion_fs": 521472,
+          "bit": 30
+        },
+        "d11_208_/D": {
+          "captures": 10000,
+          "changes": 5247,
+          "first_capture_fs": 379753487,
+          "last_capture_fs": 35276263487,
+          "margins_fs": {
+            "0": [
+              107000,
+              0
+            ],
+            "1": [
+              60000,
+              3000
+            ]
+          },
+          "insertion_fs": 521487,
+          "bit": 31
+        },
+        "d11_204_/D": {
+          "captures": 10000,
+          "changes": 5789,
+          "first_capture_fs": 379753209,
+          "last_capture_fs": 35276263209,
+          "margins_fs": {
+            "0": [
+              104000,
+              0
+            ],
+            "1": [
+              57000,
+              5000
+            ]
+          },
+          "insertion_fs": 521209,
+          "bit": 32
+        },
+        "d11_200_/D": {
+          "captures": 10000,
+          "changes": 6829,
+          "first_capture_fs": 379753405,
+          "last_capture_fs": 35276263405,
+          "margins_fs": {
+            "0": [
+              107000,
+              0
+            ],
+            "1": [
+              59000,
+              4000
+            ]
+          },
+          "insertion_fs": 521405,
+          "bit": 33
+        },
+        "d11_196_/D": {
+          "captures": 10000,
+          "changes": 7303,
+          "first_capture_fs": 379753576,
+          "last_capture_fs": 35276263576,
+          "margins_fs": {
+            "0": [
+              95000,
+              1000
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 521576,
+          "bit": 34
+        },
+        "d11_192_/D": {
+          "captures": 10000,
+          "changes": 7362,
+          "first_capture_fs": 379753487,
+          "last_capture_fs": 35276263487,
+          "margins_fs": {
+            "0": [
+              105000,
+              0
+            ],
+            "1": [
+              58000,
+              4000
+            ]
+          },
+          "insertion_fs": 521487,
+          "bit": 35
+        },
+        "d11_188_/D": {
+          "captures": 10000,
+          "changes": 17891,
+          "first_capture_fs": 379751681,
+          "last_capture_fs": 35276261681,
+          "margins_fs": {
+            "0": [
+              94000,
+              2000
+            ],
+            "1": [
+              57000,
+              6000
+            ]
+          },
+          "insertion_fs": 519681,
+          "bit": 36
+        },
+        "d11_184_/D": {
+          "captures": 10000,
+          "changes": 15606,
+          "first_capture_fs": 379758398,
+          "last_capture_fs": 35276268398,
+          "margins_fs": {
+            "0": [
+              93000,
+              4000
+            ],
+            "1": [
+              56000,
+              7000
+            ]
+          },
+          "insertion_fs": 526398,
+          "bit": 37
+        },
+        "d11_180_/D": {
+          "captures": 10000,
+          "changes": 8203,
+          "first_capture_fs": 379758347,
+          "last_capture_fs": 35276268347,
+          "margins_fs": {
+            "0": [
+              94000,
+              2000
+            ],
+            "1": [
+              58000,
+              5000
+            ]
+          },
+          "insertion_fs": 526347,
+          "bit": 38
+        },
+        "d11_176_/D": {
+          "captures": 10000,
+          "changes": 609,
+          "first_capture_fs": 379758255,
+          "last_capture_fs": 35276268255,
+          "margins_fs": {
+            "0": [
+              94000,
+              2000
+            ],
+            "1": [
+              57000,
+              5000
+            ]
+          },
+          "insertion_fs": 526255,
+          "bit": 39
+        }
+      },
+      "annotation": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613",
+        "raw_sdf_sha256": "a36413931f7c5612d0bdef17973a40b8a69419a5a757bd6880fac95c75c4ad00"
+      },
+      "sensor_annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "raw_sdf_sha256": "72a347d520bff84210afb16c484209c5a40094a9dec9e56430346698fa3dd874"
+      },
+      "calibration": {
+        "clk_code": 2,
+        "period_ps": 3490,
+        "reference_ps": 10000,
+        "reset_release_fs": 30000000,
+        "request_fs": 285000000,
+        "lock_fs": 325137000,
+        "run_fs": 365000000,
+        "first_source_fs": 372252000,
+        "recalibrate_fs": 35280000000,
+        "drained_fs": 35300172000,
+        "stop_fs": 35325000000,
+        "unlock_fs": 35326347000,
+        "next_request_fs": 35585000000,
+        "next_lock_fs": 35625137000,
+        "next_run_fs": 35665000000,
+        "restart_fs": 35672252000,
+        "drain_cycles": 3,
+        "restart_words": 4,
+        "samples": [
+          {
+            "level": 1,
+            "launch_fs": 135266789,
+            "observation_fs": 155000000,
+            "edge_fs": [
+              145266787,
+              145267679
+            ],
+            "taps": 1,
+            "normalized": 1
+          },
+          {
+            "level": 0,
+            "launch_fs": 215266789,
+            "observation_fs": 235000000,
+            "edge_fs": [
+              225266787,
+              225267679
+            ],
+            "taps": 2,
+            "normalized": 1
+          },
+          {
+            "level": 1,
+            "launch_fs": 35435266789,
+            "observation_fs": 35455000000,
+            "edge_fs": [
+              35445266787,
+              35445267679
+            ],
+            "taps": 1,
+            "normalized": 1
+          },
+          {
+            "level": 0,
+            "launch_fs": 35515266789,
+            "observation_fs": 35535000000,
+            "edge_fs": [
+              35525266787,
+              35525267679
+            ],
+            "taps": 2,
+            "normalized": 1
+          }
+        ]
+      },
+      "sensor_pins": {
+        "sample0": {
+          "captures": 3556,
+          "changes": 5,
+          "first_capture_fs": 125266787,
+          "last_capture_fs": 35675266787,
+          "margins_fs": {
+            "0": [
+              127000,
+              0
+            ],
+            "1": [
+              78000,
+              0
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 3556,
+          "changes": 5,
+          "first_capture_fs": 125267679,
+          "last_capture_fs": 35675267679,
+          "margins_fs": {
+            "0": [
+              124000,
+              0
+            ],
+            "1": [
+              73000,
+              0
+            ]
+          }
+        }
+      },
+      "other_epoch_mismatches": 9920
+    },
+    "ff": {
+      "top": "tiledcompact_wave",
+      "expected_latency": 2,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "cells.v": "f3c24cd8972184abe6b5dd473841db6cf60c623e046943281c04c590ddf51979",
+        "controller.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+        "directional.json": "a0217493541e81533871f3541abe45881c701bdcd326416d9397bb0f51fd0c8b",
+        "ff.sdf": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+        "gate_tb.sv": "df70ab0ad7b5d1531838397cab58d68f012a6c0532f58522a89200c643509e93",
+        "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+        "sensor.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+        "sensor_ff.sdf": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "sensor_manifest.json": "1a2528a23165b7eb68f7a92442801d87d72871431651f279197daef629d25986",
+        "sensor_ss.sdf": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "sensor_timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054",
+        "sensor_tt.sdf": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "ss.sdf": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+        "table.json": "0e75f126109b462f0fd4be49a339ff0aef392e8f82b8684f1aeebda281234905",
+        "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931",
+        "tt.sdf": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613",
+        "manifest.json": "6f632dd98ccaaad65f710a9d473a3e9967023088662115910861975d704e8cdc"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "d00_212_/D": {
+          "captures": 10000,
+          "changes": 4935,
+          "first_capture_fs": 375454087,
+          "last_capture_fs": 22573234087,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367087,
+          "bit": 0
+        },
+        "d00_208_/D": {
+          "captures": 10000,
+          "changes": 5190,
+          "first_capture_fs": 375449109,
+          "last_capture_fs": 22573229109,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 362109,
+          "bit": 1
+        },
+        "d00_204_/D": {
+          "captures": 10000,
+          "changes": 5722,
+          "first_capture_fs": 375448819,
+          "last_capture_fs": 22573228819,
+          "margins_fs": {
+            "0": [
+              82000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 361819,
+          "bit": 2
+        },
+        "d00_200_/D": {
+          "captures": 10000,
+          "changes": 6437,
+          "first_capture_fs": 375448594,
+          "last_capture_fs": 22573228594,
+          "margins_fs": {
+            "0": [
+              82000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 361594,
+          "bit": 3
+        },
+        "d00_196_/D": {
+          "captures": 10000,
+          "changes": 7126,
+          "first_capture_fs": 375449169,
+          "last_capture_fs": 22573229169,
+          "margins_fs": {
+            "0": [
+              77000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 362169,
+          "bit": 4
+        },
+        "d00_192_/D": {
+          "captures": 10000,
+          "changes": 7540,
+          "first_capture_fs": 375449093,
+          "last_capture_fs": 22573229093,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              47000,
+              6000
+            ]
+          },
+          "insertion_fs": 362093,
+          "bit": 5
+        },
+        "d00_188_/D": {
+          "captures": 10000,
+          "changes": 7601,
+          "first_capture_fs": 375448957,
+          "last_capture_fs": 22573228957,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 361957,
+          "bit": 6
+        },
+        "d00_184_/D": {
+          "captures": 10000,
+          "changes": 8764,
+          "first_capture_fs": 375449177,
+          "last_capture_fs": 22573229177,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 362177,
+          "bit": 7
+        },
+        "d00_180_/D": {
+          "captures": 10000,
+          "changes": 7747,
+          "first_capture_fs": 375449577,
+          "last_capture_fs": 22573229577,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 362577,
+          "bit": 8
+        },
+        "d00_176_/D": {
+          "captures": 10000,
+          "changes": 223,
+          "first_capture_fs": 375449552,
+          "last_capture_fs": 22573229552,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              47000,
+              6000
+            ]
+          },
+          "insertion_fs": 362552,
+          "bit": 9
+        },
+        "d01_212_/D": {
+          "captures": 10000,
+          "changes": 4948,
+          "first_capture_fs": 375451496,
+          "last_capture_fs": 22573231496,
+          "margins_fs": {
+            "0": [
+              77000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364496,
+          "bit": 10
+        },
+        "d01_208_/D": {
+          "captures": 10000,
+          "changes": 5121,
+          "first_capture_fs": 375455166,
+          "last_capture_fs": 22573235166,
+          "margins_fs": {
+            "0": [
+              82000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 368166,
+          "bit": 11
+        },
+        "d01_204_/D": {
+          "captures": 10000,
+          "changes": 5653,
+          "first_capture_fs": 375455019,
+          "last_capture_fs": 22573235019,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 368019,
+          "bit": 12
+        },
+        "d01_200_/D": {
+          "captures": 10000,
+          "changes": 6383,
+          "first_capture_fs": 375454717,
+          "last_capture_fs": 22573234717,
+          "margins_fs": {
+            "0": [
+              79000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367717,
+          "bit": 13
+        },
+        "d01_196_/D": {
+          "captures": 10000,
+          "changes": 7120,
+          "first_capture_fs": 375454184,
+          "last_capture_fs": 22573234184,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367184,
+          "bit": 14
+        },
+        "d01_192_/D": {
+          "captures": 10000,
+          "changes": 7421,
+          "first_capture_fs": 375454304,
+          "last_capture_fs": 22573234304,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367304,
+          "bit": 15
+        },
+        "d01_188_/D": {
+          "captures": 10000,
+          "changes": 7451,
+          "first_capture_fs": 375453205,
+          "last_capture_fs": 22573233205,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 366205,
+          "bit": 16
+        },
+        "d01_184_/D": {
+          "captures": 10000,
+          "changes": 9048,
+          "first_capture_fs": 375453770,
+          "last_capture_fs": 22573233770,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              47000,
+              6000
+            ]
+          },
+          "insertion_fs": 366770,
+          "bit": 17
+        },
+        "d01_180_/D": {
+          "captures": 10000,
+          "changes": 7688,
+          "first_capture_fs": 375453961,
+          "last_capture_fs": 22573233961,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 366961,
+          "bit": 18
+        },
+        "d01_176_/D": {
+          "captures": 10000,
+          "changes": 339,
+          "first_capture_fs": 375454021,
+          "last_capture_fs": 22573234021,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367021,
+          "bit": 19
+        },
+        "d10_212_/D": {
+          "captures": 10000,
+          "changes": 4934,
+          "first_capture_fs": 375454959,
+          "last_capture_fs": 22573234959,
+          "margins_fs": {
+            "0": [
+              82000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 367959,
+          "bit": 20
+        },
+        "d10_208_/D": {
+          "captures": 10000,
+          "changes": 5115,
+          "first_capture_fs": 375454826,
+          "last_capture_fs": 22573234826,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 367826,
+          "bit": 21
+        },
+        "d10_204_/D": {
+          "captures": 10000,
+          "changes": 5658,
+          "first_capture_fs": 375454980,
+          "last_capture_fs": 22573234980,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367980,
+          "bit": 22
+        },
+        "d10_200_/D": {
+          "captures": 10000,
+          "changes": 6271,
+          "first_capture_fs": 375455244,
+          "last_capture_fs": 22573235244,
+          "margins_fs": {
+            "0": [
+              80000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 368244,
+          "bit": 23
+        },
+        "d10_196_/D": {
+          "captures": 10000,
+          "changes": 6964,
+          "first_capture_fs": 375455388,
+          "last_capture_fs": 22573235388,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              47000,
+              6000
+            ]
+          },
+          "insertion_fs": 368388,
+          "bit": 24
+        },
+        "d10_192_/D": {
+          "captures": 10000,
+          "changes": 7253,
+          "first_capture_fs": 375454331,
+          "last_capture_fs": 22573234331,
+          "margins_fs": {
+            "0": [
+              75000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367331,
+          "bit": 25
+        },
+        "d10_188_/D": {
+          "captures": 10000,
+          "changes": 8104,
+          "first_capture_fs": 375454503,
+          "last_capture_fs": 22573234503,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367503,
+          "bit": 26
+        },
+        "d10_184_/D": {
+          "captures": 10000,
+          "changes": 12139,
+          "first_capture_fs": 375454758,
+          "last_capture_fs": 22573234758,
+          "margins_fs": {
+            "0": [
+              78000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367758,
+          "bit": 27
+        },
+        "d10_180_/D": {
+          "captures": 10000,
+          "changes": 7711,
+          "first_capture_fs": 375454943,
+          "last_capture_fs": 22573234943,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 367943,
+          "bit": 28
+        },
+        "d10_176_/D": {
+          "captures": 10000,
+          "changes": 235,
+          "first_capture_fs": 375454973,
+          "last_capture_fs": 22573234973,
+          "margins_fs": {
+            "0": [
+              80000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 367973,
+          "bit": 29
+        },
+        "d11_212_/D": {
+          "captures": 10000,
+          "changes": 4903,
+          "first_capture_fs": 375451272,
+          "last_capture_fs": 22573231272,
+          "margins_fs": {
+            "0": [
+              81000,
+              0
+            ],
+            "1": [
+              47000,
+              6000
+            ]
+          },
+          "insertion_fs": 364272,
+          "bit": 30
+        },
+        "d11_208_/D": {
+          "captures": 10000,
+          "changes": 5127,
+          "first_capture_fs": 375451287,
+          "last_capture_fs": 22573231287,
+          "margins_fs": {
+            "0": [
+              84000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364287,
+          "bit": 31
+        },
+        "d11_204_/D": {
+          "captures": 10000,
+          "changes": 5623,
+          "first_capture_fs": 375451006,
+          "last_capture_fs": 22573231006,
+          "margins_fs": {
+            "0": [
+              82000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364006,
+          "bit": 32
+        },
+        "d11_200_/D": {
+          "captures": 10000,
+          "changes": 6519,
+          "first_capture_fs": 375451205,
+          "last_capture_fs": 22573231205,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364205,
+          "bit": 33
+        },
+        "d11_196_/D": {
+          "captures": 10000,
+          "changes": 6971,
+          "first_capture_fs": 375451380,
+          "last_capture_fs": 22573231380,
+          "margins_fs": {
+            "0": [
+              77000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364380,
+          "bit": 34
+        },
+        "d11_192_/D": {
+          "captures": 10000,
+          "changes": 7414,
+          "first_capture_fs": 375451290,
+          "last_capture_fs": 22573231290,
+          "margins_fs": {
+            "0": [
+              83000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 364290,
+          "bit": 35
+        },
+        "d11_188_/D": {
+          "captures": 10000,
+          "changes": 18403,
+          "first_capture_fs": 375449451,
+          "last_capture_fs": 22573229451,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 362451,
+          "bit": 36
+        },
+        "d11_184_/D": {
+          "captures": 10000,
+          "changes": 15354,
+          "first_capture_fs": 375455199,
+          "last_capture_fs": 22573235199,
+          "margins_fs": {
+            "0": [
+              76000,
+              0
+            ],
+            "1": [
+              46000,
+              6000
+            ]
+          },
+          "insertion_fs": 368199,
+          "bit": 37
+        },
+        "d11_180_/D": {
+          "captures": 10000,
+          "changes": 7675,
+          "first_capture_fs": 375455147,
+          "last_capture_fs": 22573235147,
+          "margins_fs": {
+            "0": [
+              77000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 368147,
+          "bit": 38
+        },
+        "d11_176_/D": {
+          "captures": 10000,
+          "changes": 387,
+          "first_capture_fs": 375455053,
+          "last_capture_fs": 22573235053,
+          "margins_fs": {
+            "0": [
+              77000,
+              0
+            ],
+            "1": [
+              47000,
+              5000
+            ]
+          },
+          "insertion_fs": 368053,
+          "bit": 39
+        }
+      },
+      "annotation": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+        "raw_sdf_sha256": "b3f8ee61d692722193fbae5f60a7a06985de4af5c6fd5d9bde24b3916ae82f00"
+      },
+      "sensor_annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "raw_sdf_sha256": "a838d27c8da5623868ec756b69cbcdf89467bdb6e256d6e5f54c5046994bcd29"
+      },
+      "calibration": {
+        "clk_code": 1,
+        "period_ps": 2220,
+        "reference_ps": 10000,
+        "reset_release_fs": 30000000,
+        "request_fs": 285000000,
+        "lock_fs": 325137000,
+        "run_fs": 365000000,
+        "first_source_fs": 370647000,
+        "recalibrate_fs": 22580000000,
+        "drained_fs": 22595067000,
+        "stop_fs": 22625000000,
+        "unlock_fs": 22625037000,
+        "next_request_fs": 22885000000,
+        "next_lock_fs": 22925137000,
+        "next_run_fs": 22965000000,
+        "restart_fs": 22970647000,
+        "drain_cycles": 3,
+        "restart_words": 4,
+        "samples": [
+          {
+            "level": 1,
+            "launch_fs": 135182572,
+            "observation_fs": 155000000,
+            "edge_fs": [
+              145182571,
+              145183188
+            ],
+            "taps": 3,
+            "normalized": 3
+          },
+          {
+            "level": 0,
+            "launch_fs": 215182572,
+            "observation_fs": 235000000,
+            "edge_fs": [
+              225182571,
+              225183188
+            ],
+            "taps": 0,
+            "normalized": 3
+          },
+          {
+            "level": 1,
+            "launch_fs": 22735182572,
+            "observation_fs": 22755000000,
+            "edge_fs": [
+              22745182571,
+              22745183188
+            ],
+            "taps": 3,
+            "normalized": 3
+          },
+          {
+            "level": 0,
+            "launch_fs": 22815182572,
+            "observation_fs": 22835000000,
+            "edge_fs": [
+              22825182571,
+              22825183188
+            ],
+            "taps": 0,
+            "normalized": 3
+          }
+        ]
+      },
+      "sensor_pins": {
+        "sample0": {
+          "captures": 2286,
+          "changes": 5,
+          "first_capture_fs": 125182571,
+          "last_capture_fs": 22975182571,
+          "margins_fs": {
+            "0": [
+              88000,
+              0
+            ],
+            "1": [
+              50000,
+              2000
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 2286,
+          "changes": 5,
+          "first_capture_fs": 125183188,
+          "last_capture_fs": 22975183188,
+          "margins_fs": {
+            "0": [
+              86000,
+              0
+            ],
+            "1": [
+              49000,
+              3000
+            ]
+          }
+        }
+      },
+      "other_epoch_mismatches": 9920
+    },
+    "ss": {
+      "top": "tiledcompact_wave",
+      "expected_latency": 2,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "cells.v": "f3c24cd8972184abe6b5dd473841db6cf60c623e046943281c04c590ddf51979",
+        "controller.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+        "directional.json": "a0217493541e81533871f3541abe45881c701bdcd326416d9397bb0f51fd0c8b",
+        "ff.sdf": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650",
+        "gate_tb.sv": "df70ab0ad7b5d1531838397cab58d68f012a6c0532f58522a89200c643509e93",
+        "routed.v": "fcd0410d39689f85a44048fef6fdad06cd8bc873d76d84c21017519718a48b4d",
+        "sensor.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+        "sensor_ff.sdf": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "sensor_manifest.json": "1a2528a23165b7eb68f7a92442801d87d72871431651f279197daef629d25986",
+        "sensor_ss.sdf": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "sensor_timing.json": "1048a78295170bc57ed9088e19bc66bee7fe422c6727762976bf2ba8e7a6f054",
+        "sensor_tt.sdf": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "ss.sdf": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+        "table.json": "0e75f126109b462f0fd4be49a339ff0aef392e8f82b8684f1aeebda281234905",
+        "timing.json": "1c187a7fa40212dd604e18c15ca0377aada21f56639305e24850e5942ad11931",
+        "tt.sdf": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613",
+        "manifest.json": "6f632dd98ccaaad65f710a9d473a3e9967023088662115910861975d704e8cdc"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "d00_212_/D": {
+          "captures": 10000,
+          "changes": 5543,
+          "first_capture_fs": 426863435,
+          "last_capture_fs": 133713533435,
+          "margins_fs": {
+            "0": [
+              572000,
+              14000
+            ],
+            "1": [
+              101000,
+              73000
+            ]
+          },
+          "insertion_fs": 1751435,
+          "bit": 0
+        },
+        "d00_208_/D": {
+          "captures": 10000,
+          "changes": 8106,
+          "first_capture_fs": 426839793,
+          "last_capture_fs": 133713509793,
+          "margins_fs": {
+            "0": [
+              648000,
+              0
+            ],
+            "1": [
+              107000,
+              67000
+            ]
+          },
+          "insertion_fs": 1727793,
+          "bit": 1
+        },
+        "d00_204_/D": {
+          "captures": 10000,
+          "changes": 8044,
+          "first_capture_fs": 426839529,
+          "last_capture_fs": 133713509529,
+          "margins_fs": {
+            "0": [
+              627000,
+              0
+            ],
+            "1": [
+              105000,
+              68000
+            ]
+          },
+          "insertion_fs": 1727529,
+          "bit": 2
+        },
+        "d00_200_/D": {
+          "captures": 10000,
+          "changes": 8935,
+          "first_capture_fs": 426839324,
+          "last_capture_fs": 133713509324,
+          "margins_fs": {
+            "0": [
+              628000,
+              0
+            ],
+            "1": [
+              107000,
+              67000
+            ]
+          },
+          "insertion_fs": 1727324,
+          "bit": 3
+        },
+        "d00_196_/D": {
+          "captures": 10000,
+          "changes": 9392,
+          "first_capture_fs": 426839816,
+          "last_capture_fs": 133713509816,
+          "margins_fs": {
+            "0": [
+              587000,
+              1000
+            ],
+            "1": [
+              114000,
+              60000
+            ]
+          },
+          "insertion_fs": 1727816,
+          "bit": 4
+        },
+        "d00_192_/D": {
+          "captures": 10000,
+          "changes": 9730,
+          "first_capture_fs": 426839751,
+          "last_capture_fs": 133713509751,
+          "margins_fs": {
+            "0": [
+              586000,
+              3000
+            ],
+            "1": [
+              109000,
+              65000
+            ]
+          },
+          "insertion_fs": 1727751,
+          "bit": 5
+        },
+        "d00_188_/D": {
+          "captures": 10000,
+          "changes": 10113,
+          "first_capture_fs": 426839631,
+          "last_capture_fs": 133713509631,
+          "margins_fs": {
+            "0": [
+              648000,
+              0
+            ],
+            "1": [
+              107000,
+              67000
+            ]
+          },
+          "insertion_fs": 1727631,
+          "bit": 6
+        },
+        "d00_184_/D": {
+          "captures": 10000,
+          "changes": 10766,
+          "first_capture_fs": 426839829,
+          "last_capture_fs": 133713509829,
+          "margins_fs": {
+            "0": [
+              630000,
+              0
+            ],
+            "1": [
+              112000,
+              63000
+            ]
+          },
+          "insertion_fs": 1727829,
+          "bit": 7
+        },
+        "d00_180_/D": {
+          "captures": 10000,
+          "changes": 9355,
+          "first_capture_fs": 426840181,
+          "last_capture_fs": 133713510181,
+          "margins_fs": {
+            "0": [
+              583000,
+              5000
+            ],
+            "1": [
+              104000,
+              70000
+            ]
+          },
+          "insertion_fs": 1728181,
+          "bit": 8
+        },
+        "d00_176_/D": {
+          "captures": 10000,
+          "changes": 293,
+          "first_capture_fs": 426840160,
+          "last_capture_fs": 133713510160,
+          "margins_fs": {
+            "0": [
+              624000,
+              0
+            ],
+            "1": [
+              100000,
+              73000
+            ]
+          },
+          "insertion_fs": 1728160,
+          "bit": 9
+        },
+        "d01_212_/D": {
+          "captures": 10000,
+          "changes": 5076,
+          "first_capture_fs": 426848381,
+          "last_capture_fs": 133713518381,
+          "margins_fs": {
+            "0": [
+              586000,
+              2000
+            ],
+            "1": [
+              121000,
+              55000
+            ]
+          },
+          "insertion_fs": 1736381,
+          "bit": 10
+        },
+        "d01_208_/D": {
+          "captures": 10000,
+          "changes": 7327,
+          "first_capture_fs": 426864464,
+          "last_capture_fs": 133713534464,
+          "margins_fs": {
+            "0": [
+              631000,
+              0
+            ],
+            "1": [
+              93000,
+              81000
+            ]
+          },
+          "insertion_fs": 1752464,
+          "bit": 11
+        },
+        "d01_204_/D": {
+          "captures": 10000,
+          "changes": 7665,
+          "first_capture_fs": 426864332,
+          "last_capture_fs": 133713534332,
+          "margins_fs": {
+            "0": [
+              612000,
+              0
+            ],
+            "1": [
+              93000,
+              81000
+            ]
+          },
+          "insertion_fs": 1752332,
+          "bit": 12
+        },
+        "d01_200_/D": {
+          "captures": 10000,
+          "changes": 8763,
+          "first_capture_fs": 426864060,
+          "last_capture_fs": 133713534060,
+          "margins_fs": {
+            "0": [
+              594000,
+              0
+            ],
+            "1": [
+              103000,
+              71000
+            ]
+          },
+          "insertion_fs": 1752060,
+          "bit": 13
+        },
+        "d01_196_/D": {
+          "captures": 10000,
+          "changes": 9446,
+          "first_capture_fs": 426863577,
+          "last_capture_fs": 133713533577,
+          "margins_fs": {
+            "0": [
+              571000,
+              15000
+            ],
+            "1": [
+              98000,
+              76000
+            ]
+          },
+          "insertion_fs": 1751577,
+          "bit": 14
+        },
+        "d01_192_/D": {
+          "captures": 10000,
+          "changes": 9361,
+          "first_capture_fs": 426863686,
+          "last_capture_fs": 133713533686,
+          "margins_fs": {
+            "0": [
+              572000,
+              14000
+            ],
+            "1": [
+              100000,
+              74000
+            ]
+          },
+          "insertion_fs": 1751686,
+          "bit": 15
+        },
+        "d01_188_/D": {
+          "captures": 10000,
+          "changes": 9901,
+          "first_capture_fs": 426862667,
+          "last_capture_fs": 133713532667,
+          "margins_fs": {
+            "0": [
+              635000,
+              0
+            ],
+            "1": [
+              99000,
+              75000
+            ]
+          },
+          "insertion_fs": 1750667,
+          "bit": 16
+        },
+        "d01_184_/D": {
+          "captures": 10000,
+          "changes": 10930,
+          "first_capture_fs": 426863164,
+          "last_capture_fs": 133713533164,
+          "margins_fs": {
+            "0": [
+              613000,
+              0
+            ],
+            "1": [
+              95000,
+              79000
+            ]
+          },
+          "insertion_fs": 1751164,
+          "bit": 17
+        },
+        "d01_180_/D": {
+          "captures": 10000,
+          "changes": 8800,
+          "first_capture_fs": 426863326,
+          "last_capture_fs": 133713533326,
+          "margins_fs": {
+            "0": [
+              572000,
+              14000
+            ],
+            "1": [
+              100000,
+              74000
+            ]
+          },
+          "insertion_fs": 1751326,
+          "bit": 18
+        },
+        "d01_176_/D": {
+          "captures": 10000,
+          "changes": 543,
+          "first_capture_fs": 426863378,
+          "last_capture_fs": 133713533378,
+          "margins_fs": {
+            "0": [
+              572000,
+              14000
+            ],
+            "1": [
+              101000,
+              74000
+            ]
+          },
+          "insertion_fs": 1751378,
+          "bit": 19
+        },
+        "d10_212_/D": {
+          "captures": 10000,
+          "changes": 5086,
+          "first_capture_fs": 426865471,
+          "last_capture_fs": 133713535471,
+          "margins_fs": {
+            "0": [
+              615000,
+              0
+            ],
+            "1": [
+              99000,
+              75000
+            ]
+          },
+          "insertion_fs": 1753471,
+          "bit": 20
+        },
+        "d10_208_/D": {
+          "captures": 10000,
+          "changes": 7903,
+          "first_capture_fs": 426865357,
+          "last_capture_fs": 133713535357,
+          "margins_fs": {
+            "0": [
+              634000,
+              0
+            ],
+            "1": [
+              99000,
+              75000
+            ]
+          },
+          "insertion_fs": 1753357,
+          "bit": 21
+        },
+        "d10_204_/D": {
+          "captures": 10000,
+          "changes": 7942,
+          "first_capture_fs": 426865496,
+          "last_capture_fs": 133713535496,
+          "margins_fs": {
+            "0": [
+              611000,
+              0
+            ],
+            "1": [
+              93000,
+              81000
+            ]
+          },
+          "insertion_fs": 1753496,
+          "bit": 22
+        },
+        "d10_200_/D": {
+          "captures": 10000,
+          "changes": 8737,
+          "first_capture_fs": 426865734,
+          "last_capture_fs": 133713535734,
+          "margins_fs": {
+            "0": [
+              609000,
+              0
+            ],
+            "1": [
+              91000,
+              83000
+            ]
+          },
+          "insertion_fs": 1753734,
+          "bit": 23
+        },
+        "d10_196_/D": {
+          "captures": 10000,
+          "changes": 9576,
+          "first_capture_fs": 426865861,
+          "last_capture_fs": 133713535861,
+          "margins_fs": {
+            "0": [
+              573000,
+              13000
+            ],
+            "1": [
+              106000,
+              69000
+            ]
+          },
+          "insertion_fs": 1753861,
+          "bit": 24
+        },
+        "d10_192_/D": {
+          "captures": 10000,
+          "changes": 9547,
+          "first_capture_fs": 426864918,
+          "last_capture_fs": 133713534918,
+          "margins_fs": {
+            "0": [
+              570000,
+              16000
+            ],
+            "1": [
+              98000,
+              76000
+            ]
+          },
+          "insertion_fs": 1752918,
+          "bit": 25
+        },
+        "d10_188_/D": {
+          "captures": 10000,
+          "changes": 10200,
+          "first_capture_fs": 426865070,
+          "last_capture_fs": 133713535070,
+          "margins_fs": {
+            "0": [
+              635000,
+              0
+            ],
+            "1": [
+              83000,
+              90000
+            ]
+          },
+          "insertion_fs": 1753070,
+          "bit": 26
+        },
+        "d10_184_/D": {
+          "captures": 10000,
+          "changes": 14651,
+          "first_capture_fs": 426865293,
+          "last_capture_fs": 133713535293,
+          "margins_fs": {
+            "0": [
+              588000,
+              0
+            ],
+            "1": [
+              93000,
+              81000
+            ]
+          },
+          "insertion_fs": 1753293,
+          "bit": 27
+        },
+        "d10_180_/D": {
+          "captures": 10000,
+          "changes": 8645,
+          "first_capture_fs": 426865454,
+          "last_capture_fs": 133713535454,
+          "margins_fs": {
+            "0": [
+              570000,
+              15000
+            ],
+            "1": [
+              100000,
+              75000
+            ]
+          },
+          "insertion_fs": 1753454,
+          "bit": 28
+        },
+        "d10_176_/D": {
+          "captures": 10000,
+          "changes": 471,
+          "first_capture_fs": 426865480,
+          "last_capture_fs": 133713535480,
+          "margins_fs": {
+            "0": [
+              595000,
+              0
+            ],
+            "1": [
+              107000,
+              68000
+            ]
+          },
+          "insertion_fs": 1753480,
+          "bit": 29
+        },
+        "d11_212_/D": {
+          "captures": 10000,
+          "changes": 5085,
+          "first_capture_fs": 426848175,
+          "last_capture_fs": 133713518175,
+          "margins_fs": {
+            "0": [
+              620000,
+              0
+            ],
+            "1": [
+              98000,
+              75000
+            ]
+          },
+          "insertion_fs": 1736175,
+          "bit": 30
+        },
+        "d11_208_/D": {
+          "captures": 10000,
+          "changes": 7495,
+          "first_capture_fs": 426848191,
+          "last_capture_fs": 133713518191,
+          "margins_fs": {
+            "0": [
+              646000,
+              0
+            ],
+            "1": [
+              109000,
+              65000
+            ]
+          },
+          "insertion_fs": 1736191,
+          "bit": 31
+        },
+        "d11_204_/D": {
+          "captures": 10000,
+          "changes": 7531,
+          "first_capture_fs": 426847938,
+          "last_capture_fs": 133713517938,
+          "margins_fs": {
+            "0": [
+              623000,
+              0
+            ],
+            "1": [
+              103000,
+              71000
+            ]
+          },
+          "insertion_fs": 1735938,
+          "bit": 32
+        },
+        "d11_200_/D": {
+          "captures": 10000,
+          "changes": 8909,
+          "first_capture_fs": 426848108,
+          "last_capture_fs": 133713518108,
+          "margins_fs": {
+            "0": [
+              628000,
+              0
+            ],
+            "1": [
+              112000,
+              63000
+            ]
+          },
+          "insertion_fs": 1736108,
+          "bit": 33
+        },
+        "d11_196_/D": {
+          "captures": 10000,
+          "changes": 9373,
+          "first_capture_fs": 426848259,
+          "last_capture_fs": 133713518259,
+          "margins_fs": {
+            "0": [
+              585000,
+              2000
+            ],
+            "1": [
+              118000,
+              57000
+            ]
+          },
+          "insertion_fs": 1736259,
+          "bit": 34
+        },
+        "d11_192_/D": {
+          "captures": 10000,
+          "changes": 9242,
+          "first_capture_fs": 426848181,
+          "last_capture_fs": 133713518181,
+          "margins_fs": {
+            "0": [
+              642000,
+              0
+            ],
+            "1": [
+              103000,
+              71000
+            ]
+          },
+          "insertion_fs": 1736181,
+          "bit": 35
+        },
+        "d11_188_/D": {
+          "captures": 10000,
+          "changes": 20195,
+          "first_capture_fs": 426846566,
+          "last_capture_fs": 133713516566,
+          "margins_fs": {
+            "0": [
+              582000,
+              5000
+            ],
+            "1": [
+              110000,
+              64000
+            ]
+          },
+          "insertion_fs": 1734566,
+          "bit": 36
+        },
+        "d11_184_/D": {
+          "captures": 10000,
+          "changes": 17942,
+          "first_capture_fs": 426865677,
+          "last_capture_fs": 133713535677,
+          "margins_fs": {
+            "0": [
+              572000,
+              14000
+            ],
+            "1": [
+              104000,
+              71000
+            ]
+          },
+          "insertion_fs": 1753677,
+          "bit": 37
+        },
+        "d11_180_/D": {
+          "captures": 10000,
+          "changes": 8957,
+          "first_capture_fs": 426865632,
+          "last_capture_fs": 133713535632,
+          "margins_fs": {
+            "0": [
+              578000,
+              8000
+            ],
+            "1": [
+              118000,
+              58000
+            ]
+          },
+          "insertion_fs": 1753632,
+          "bit": 38
+        },
+        "d11_176_/D": {
+          "captures": 10000,
+          "changes": 615,
+          "first_capture_fs": 426865552,
+          "last_capture_fs": 133713535552,
+          "margins_fs": {
+            "0": [
+              578000,
+              9000
+            ],
+            "1": [
+              118000,
+              58000
+            ]
+          },
+          "insertion_fs": 1753552,
+          "bit": 39
+        }
+      },
+      "annotation": {
+        "cell_arcs": 3522,
+        "conditional_arcs": 1824,
+        "wires": 2732,
+        "flops": 104,
+        "sdf_sha256": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f",
+        "raw_sdf_sha256": "504e2b8f1400a32482881b3fe3006a702180e870bb54ef4f89936f87542b57ef"
+      },
+      "sensor_annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "raw_sdf_sha256": "1b9c1668056f307970577e65e7b0c539ca2bd345283ecffb88159837e61a2ff0"
+      },
+      "calibration": {
+        "clk_code": 3,
+        "period_ps": 13330,
+        "reference_ps": 10000,
+        "reset_release_fs": 30000000,
+        "request_fs": 285000000,
+        "lock_fs": 325137000,
+        "run_fs": 365000000,
+        "first_source_fs": 398452000,
+        "recalibrate_fs": 133730000000,
+        "drained_fs": 133791762000,
+        "stop_fs": 133815000000,
+        "unlock_fs": 133818422000,
+        "next_request_fs": 134075000000,
+        "next_lock_fs": 134115137000,
+        "next_run_fs": 134155000000,
+        "restart_fs": 134188452000,
+        "drain_cycles": 3,
+        "restart_words": 4,
+        "samples": [
+          {
+            "level": 1,
+            "launch_fs": 135713067,
+            "observation_fs": 155000000,
+            "edge_fs": [
+              145713067,
+              145717040
+            ],
+            "taps": 0,
+            "normalized": 0
+          },
+          {
+            "level": 0,
+            "launch_fs": 215713067,
+            "observation_fs": 235000000,
+            "edge_fs": [
+              225713067,
+              225717040
+            ],
+            "taps": 3,
+            "normalized": 0
+          },
+          {
+            "level": 1,
+            "launch_fs": 133925713067,
+            "observation_fs": 133945000000,
+            "edge_fs": [
+              133935713067,
+              133935717040
+            ],
+            "taps": 0,
+            "normalized": 0
+          },
+          {
+            "level": 0,
+            "launch_fs": 134005713067,
+            "observation_fs": 134025000000,
+            "edge_fs": [
+              134015713067,
+              134015717040
+            ],
+            "taps": 3,
+            "normalized": 0
+          }
+        ]
+      },
+      "sensor_pins": {
+        "sample0": {
+          "captures": 13415,
+          "changes": 5,
+          "first_capture_fs": 125713067,
+          "last_capture_fs": 134265713067,
+          "margins_fs": {
+            "0": [
+              788000,
+              0
+            ],
+            "1": [
+              254000,
+              0
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 13415,
+          "changes": 5,
+          "first_capture_fs": 125717040,
+          "last_capture_fs": 134265717040,
+          "margins_fs": {
+            "0": [
+              778000,
+              0
+            ],
+            "1": [
+              231000,
+              0
+            ]
+          }
+        }
+      },
+      "other_epoch_mismatches": 9920
+    }
+  }
+}

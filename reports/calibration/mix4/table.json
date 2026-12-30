@@ -1,0 +1,151 @@
+{
+  "feasible": true,
+  "errors": [],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [
+    {
+      "lo": 0,
+      "hi": 0,
+      "clk_code": 3,
+      "tag": "ss",
+      "corner": "ss_n40C_1v40",
+      "period_ps": 13100,
+      "reference_margin_ps": 998
+    },
+    {
+      "lo": 1,
+      "hi": 1,
+      "clk_code": 2,
+      "tag": "tt",
+      "corner": "tt_025C_1v80",
+      "period_ps": 3400,
+      "reference_margin_ps": 1824
+    },
+    {
+      "lo": 3,
+      "hi": 3,
+      "clk_code": 1,
+      "tag": "ff",
+      "corner": "ff_n40C_1v95",
+      "period_ps": 2100,
+      "reference_margin_ps": 1909
+    }
+  ],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 3097,
+      "max_period_ps": 3633,
+      "pulse_min_period_ps": 852,
+      "directional_min_period_ps": 2736,
+      "rejected_by": null,
+      "candidates": 5,
+      "point": {
+        "period_ps": 3400,
+        "short_ps": 3391,
+        "long_ps": 3409,
+        "short_half_ps": 1693,
+        "period_margin_ps": 224,
+        "checks": {
+          "setup": {
+            "corner": "tt_025C_1v80",
+            "node": "_511_/D:rise",
+            "slack_ps": 589
+          },
+          "hold": {
+            "corner": "tt_025C_1v80",
+            "node": "_510_/D:fall",
+            "slack_ps": 224
+          },
+          "internal": {
+            "corner": "tt_025C_1v80",
+            "node": "wp_delay_51_0/X",
+            "slack_ps": 883
+          }
+        }
+      }
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 1940,
+      "max_period_ps": 2306,
+      "pulse_min_period_ps": 580,
+      "directional_min_period_ps": 1727,
+      "rejected_by": null,
+      "candidates": 3,
+      "point": {
+        "period_ps": 2100,
+        "short_ps": 2092,
+        "long_ps": 2108,
+        "short_half_ps": 1043,
+        "period_margin_ps": 152,
+        "checks": {
+          "setup": {
+            "corner": "ff_n40C_1v95",
+            "node": "_511_/D:rise",
+            "slack_ps": 304
+          },
+          "hold": {
+            "corner": "ff_n40C_1v95",
+            "node": "_510_/D:fall",
+            "slack_ps": 198
+          },
+          "internal": {
+            "corner": "ff_n40C_1v95",
+            "node": "wp_delay_48_6/X",
+            "slack_ps": 549
+          }
+        }
+      }
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 13010,
+      "max_period_ps": 13176,
+      "pulse_min_period_ps": 3611,
+      "directional_min_period_ps": 13010,
+      "rejected_by": null,
+      "candidates": 1,
+      "point": {
+        "period_ps": 13100,
+        "short_ps": 13081,
+        "long_ps": 13119,
+        "short_half_ps": 6538,
+        "period_margin_ps": 57,
+        "checks": {
+          "setup": {
+            "corner": "ss_n40C_1v40",
+            "node": "_508_/D:fall",
+            "slack_ps": 959
+          },
+          "hold": {
+            "corner": "ss_n40C_1v40",
+            "node": "_510_/D:fall",
+            "slack_ps": 57
+          },
+          "internal": {
+            "corner": "ss_n40C_1v40",
+            "node": "wp_delay_51_0/X",
+            "slack_ps": 1274
+          }
+        }
+      }
+    }
+  },
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "82a612bb0e51a9f7d4d6ee778f8a93455b07fd5f822cebe6bca69987595ad348",
+    "summary.json": "78aa59827231d2d3106d49a81df558574d03721ccda212a593b4abe205ec400c",
+    "routed.v": "d54d85c32bf9e49fcab9095a6418d57e0fb130ff22fdef5dad539794b3655ebe",
+    "directional.json": "4d4e7b170409ba2859bf122c1c76095c025dd4c7878acb7bbcd79d57cc74b582",
+    "tt.sdf": "7434b70ae82712f41c23a5beb1225306f05dd0906b75c685b6f36d3debbdfa8e",
+    "ff.sdf": "ec801ad2eb6e8035e06b0900f5515b4bd6838e92f9750da30ac94a01497ed742",
+    "ss.sdf": "1e08bea093b25432eb89968e9f387ba8a88fc43fc51996024f733ae574e83729",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b"
+  }
+}

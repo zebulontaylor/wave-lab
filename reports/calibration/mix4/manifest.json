@@ -1,0 +1,105 @@
+{
+  "top": "dot4csa_wave",
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "output": "sum",
+  "words": 10000,
+  "middles": [],
+  "check_launch_clocks": true,
+  "seed": "0xd1b54a32d192ed03",
+  "launches": [
+    "_512_",
+    "_513_",
+    "_514_",
+    "_515_",
+    "_516_",
+    "_517_",
+    "_518_",
+    "_519_",
+    "_520_",
+    "_521_",
+    "_522_",
+    "_523_",
+    "_524_",
+    "_525_",
+    "_526_",
+    "_527_",
+    "_528_",
+    "_529_",
+    "_530_",
+    "_531_",
+    "_532_",
+    "_533_",
+    "_534_",
+    "_535_",
+    "_536_",
+    "_537_",
+    "_538_",
+    "_539_",
+    "_540_",
+    "_541_",
+    "_542_",
+    "_543_"
+  ],
+  "captures": [
+    "_502_",
+    "_503_",
+    "_504_",
+    "_505_",
+    "_506_",
+    "_507_",
+    "_508_",
+    "_509_",
+    "_510_",
+    "_511_"
+  ],
+  "route": "build/trials/mix4/route/dot4csa_wave",
+  "annotation": {
+    "tt": {
+      "cell_arcs": 972,
+      "conditional_arcs": 384,
+      "wires": 823,
+      "flops": 42,
+      "sdf_sha256": "7434b70ae82712f41c23a5beb1225306f05dd0906b75c685b6f36d3debbdfa8e",
+      "raw_sdf_sha256": "8169c6fe1506bd35b10ee5f00c15c6cd29d0a0d6b1fac8a94f6544df914b2905"
+    },
+    "ff": {
+      "cell_arcs": 971,
+      "conditional_arcs": 384,
+      "wires": 823,
+      "flops": 42,
+      "omitted_open_outputs": [
+        "clkload0/Y"
+      ],
+      "sdf_sha256": "ec801ad2eb6e8035e06b0900f5515b4bd6838e92f9750da30ac94a01497ed742",
+      "raw_sdf_sha256": "82979d2c89fb2eff1219682ec436f508573f44cbcedd23f724ec874ce408c3d0"
+    },
+    "ss": {
+      "cell_arcs": 972,
+      "conditional_arcs": 384,
+      "wires": 823,
+      "flops": 42,
+      "sdf_sha256": "1e08bea093b25432eb89968e9f387ba8a88fc43fc51996024f733ae574e83729",
+      "raw_sdf_sha256": "0502e4ed42a507b81b3ec13bf9650af49410c57eba4bdbf90f181151917618af"
+    }
+  },
+  "source_sha256": {
+    "routed.v": "d54d85c32bf9e49fcab9095a6418d57e0fb130ff22fdef5dad539794b3655ebe",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "2aeb4814a0f19ab2e160c6cd7b0ad5b7591c885d3f451b4f508b35f0289453c7",
+    "routed.spef": "4333df1930774e0e3001fa38a1674fc86d161ad4943fa17dc6885124cea1cc4c",
+    "timing.json": "82a612bb0e51a9f7d4d6ee778f8a93455b07fd5f822cebe6bca69987595ad348"
+  },
+  "sha256": {
+    "routed.v": "d54d85c32bf9e49fcab9095a6418d57e0fb130ff22fdef5dad539794b3655ebe",
+    "cells.v": "661cfd3e90a916979402ff51a4cff27d17e3cbad9e1d085050800905a1a3a2a8",
+    "gate_tb.sv": "3fe27a65b748ecdbed17b1fd7df1b32d86b3e6d31554402a3df798c531090185",
+    "timing.json": "82a612bb0e51a9f7d4d6ee778f8a93455b07fd5f822cebe6bca69987595ad348",
+    "directional.json": "4d4e7b170409ba2859bf122c1c76095c025dd4c7878acb7bbcd79d57cc74b582",
+    "table.json": "2ff23e478f2dda50f8fe8c275dd685983c6eca774f90a10b457f998dd5b5346c"
+  }
+}

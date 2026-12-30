@@ -1,0 +1,202 @@
+{
+  "layout": "hd",
+  "compiler": "Y-2026.03_Full64",
+  "inputs": {
+    "cells.v": "b803f9509ff9924ba6bd3ff56af80f7242de26d6efc0baa01ec0554da22466c2",
+    "routed.v": "000862eac96346b0d4f5a37fd9f168567da9cad91cff985dc3bd003f3f0b9e1f",
+    "gate_tb.sv": "64fc3762765b5804b67cd0dca7abec14b6d63e2aa6822558a3cb0d0dcecf7005",
+    "cases.json": "736996f910325f819920acd08d220f79b02d1be86e14a241612f968259e463e1",
+    "tt.sdf": "70c96a3255294e6cab1878414afd042e46b8cd8793af13b5dc7bdc63ea9bb8e9",
+    "manifest.json": "b0a2a6d2615c9ce11adf94d5ceed8ac7d46ab184e5200a8b1c3051b138c5ab9a",
+    "timing.json": "0ad8f1f3b145e3ed11efd6f6edc04fac47b4617677d2a161a0ee553dac98f91c"
+  },
+  "evidence": {
+    "summary.log": "5c7d6654ae5227ce8eb7dd62417f384e1677d503b9dc0de68b52f7e0d2be932f",
+    "pin_checks.json": "447ba95492dd1e691e1efbdf9a0acc451a0ca640f4153e1a1efe6387bc2fba24",
+    "version.log": "697962d261047db2ef374f2637e6fd87bcc57f241d0cc15d039cd78aab7abf47",
+    "tt_1500.log": "a10ef0e8a74b2e4960bcfce02c072c0d66faa892bf9d0fb2c2787a3961621b95",
+    "tt_1500_bit0_events.log": "a90e6fd1072086c173034e418145fe4b1b66da879a20c0131aee3c0146ba0c57",
+    "tt_1500_bit1_events.log": "cc93c40abe82897a1edce0efdeba609f95448c004c1e9fe2ecbc87e4afde0d0f",
+    "tt_1500_bit2_events.log": "d0a4e0cc14e60855344b2d8657cddcfa747e6e05cc3eb3d3bcbb5490a3310508",
+    "tt_1500_bit3_events.log": "8bbda1ff4bd9842e609f0743d4d350ff044810f8f91ff6e144b2f31837ccd2bd",
+    "tt_1500_bit4_events.log": "927a23e0c42ca10266f41024db4f93b80d7c10ee8659b3de48fd92864cc4151c",
+    "tt_1500_bit5_events.log": "7d848c80178fdedd95d7e5f72e0f47a7ebbe31b80940ef536a92765fd8265433",
+    "tt_1500_bit6_events.log": "31a292394b79b4b7e20a66833ad333f53edbd9a1673521131e0bdf1b09621508",
+    "tt_1500_bit7_events.log": "c3621facba64bdadd0e14fd77cbe54818ff4197103f76ca7ae0207a258acb7d8",
+    "tt_1500_stimulus.log": "1df4b6ce4b957a6a214ee1598affdde9f51b77e62381abf5676ff5d4c0cff4a7",
+    "compile_tt.log": "b7fb3795ebeeb0420810dd7b10cc23bc5b0142a58d3e2eaa89708b570f83d22e"
+  },
+  "cases": {
+    "tt_1500": {
+      "launch": {
+        "checked": 10000,
+        "other_epoch_mismatches": 9840
+      },
+      "top": "small_hd_wave",
+      "expected_latency": 1,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "b0a2a6d2615c9ce11adf94d5ceed8ac7d46ab184e5200a8b1c3051b138c5ab9a",
+        "cases.json": "736996f910325f819920acd08d220f79b02d1be86e14a241612f968259e463e1",
+        "timing.json": "0ad8f1f3b145e3ed11efd6f6edc04fac47b4617677d2a161a0ee553dac98f91c"
+      },
+      "passed": true,
+      "first_bad_launch": null,
+      "pins": {
+        "_32_/D": {
+          "captures": 10000,
+          "changes": 5225,
+          "first_capture_fs": 51895572,
+          "last_capture_fs": 15050395572,
+          "margins_fs": {
+            "0": [
+              127000,
+              0
+            ],
+            "1": [
+              67000,
+              0
+            ]
+          },
+          "insertion_fs": 394572,
+          "bit": 0
+        },
+        "_33_/D": {
+          "captures": 10000,
+          "changes": 4948,
+          "first_capture_fs": 51895584,
+          "last_capture_fs": 15050395584,
+          "margins_fs": {
+            "0": [
+              126000,
+              0
+            ],
+            "1": [
+              69000,
+              0
+            ]
+          },
+          "insertion_fs": 394584,
+          "bit": 1
+        },
+        "_34_/D": {
+          "captures": 10000,
+          "changes": 4962,
+          "first_capture_fs": 51890733,
+          "last_capture_fs": 15050390733,
+          "margins_fs": {
+            "0": [
+              128000,
+              0
+            ],
+            "1": [
+              68000,
+              0
+            ]
+          },
+          "insertion_fs": 389733,
+          "bit": 2
+        },
+        "_35_/D": {
+          "captures": 10000,
+          "changes": 4930,
+          "first_capture_fs": 51890816,
+          "last_capture_fs": 15050390816,
+          "margins_fs": {
+            "0": [
+              127000,
+              0
+            ],
+            "1": [
+              69000,
+              0
+            ]
+          },
+          "insertion_fs": 389816,
+          "bit": 3
+        },
+        "_36_/D": {
+          "captures": 10000,
+          "changes": 5503,
+          "first_capture_fs": 51888539,
+          "last_capture_fs": 15050388539,
+          "margins_fs": {
+            "0": [
+              129000,
+              0
+            ],
+            "1": [
+              69000,
+              0
+            ]
+          },
+          "insertion_fs": 387539,
+          "bit": 4
+        },
+        "_37_/D": {
+          "captures": 10000,
+          "changes": 4936,
+          "first_capture_fs": 51888117,
+          "last_capture_fs": 15050388117,
+          "margins_fs": {
+            "0": [
+              138000,
+              0
+            ],
+            "1": [
+              79000,
+              0
+            ]
+          },
+          "insertion_fs": 387117,
+          "bit": 5
+        },
+        "_38_/D": {
+          "captures": 10000,
+          "changes": 4919,
+          "first_capture_fs": 51892079,
+          "last_capture_fs": 15050392079,
+          "margins_fs": {
+            "0": [
+              135000,
+              0
+            ],
+            "1": [
+              76000,
+              0
+            ]
+          },
+          "insertion_fs": 391079,
+          "bit": 6
+        },
+        "_39_/D": {
+          "captures": 10000,
+          "changes": 4996,
+          "first_capture_fs": 51892116,
+          "last_capture_fs": 15050392116,
+          "margins_fs": {
+            "0": [
+              133000,
+              0
+            ],
+            "1": [
+              74000,
+              0
+            ]
+          },
+          "insertion_fs": 391116,
+          "bit": 7
+        }
+      },
+      "annotation": {
+        "cell_arcs": 124,
+        "conditional_arcs": 72,
+        "wires": 120,
+        "flops": 32,
+        "sdf_sha256": "70c96a3255294e6cab1878414afd042e46b8cd8793af13b5dc7bdc63ea9bb8e9"
+      }
+    }
+  },
+  "skipped": []
+}

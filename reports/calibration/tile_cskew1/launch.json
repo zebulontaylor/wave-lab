@@ -1,0 +1,92 @@
+{
+  "ss_15300": {
+    "period_ps": 15300,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_134_/D",
+        "edge": "negedge",
+        "skew_fs": 7138118,
+        "wire_fs": 372,
+        "setup_slack_fs": 14091370,
+        "hold_slack_fs": 499254
+      },
+      "hold": {
+        "pin": "d10_141_/D",
+        "edge": "posedge",
+        "skew_fs": 7331403,
+        "wire_fs": 492,
+        "setup_slack_fs": 14896322,
+        "hold_slack_fs": 189132
+      }
+    },
+    "passed": true,
+    "corner": "ss",
+    "raw_sdf_sha256": "29da78876a62e6e044fa3688fb91ea3133bf02a20f59ec85eba2847f8b61addb",
+    "sdf_sha256": "003b8edf8dc88f7066d0d4fe15fc50a02bf727f2e8ff81422c6b045fc9623f5c"
+  },
+  "tt_4000": {
+    "period_ps": 4000,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_169_/D",
+        "edge": "negedge",
+        "skew_fs": 1788493,
+        "wire_fs": 243,
+        "setup_slack_fs": 3673260,
+        "hold_slack_fs": 204750
+      },
+      "hold": {
+        "pin": "d10_141_/D",
+        "edge": "posedge",
+        "skew_fs": 1841146,
+        "wire_fs": 507,
+        "setup_slack_fs": 3777257,
+        "hold_slack_fs": 139123
+      }
+    },
+    "passed": true,
+    "corner": "tt",
+    "raw_sdf_sha256": "82d56352166ff22d559982898467c73bc9000f9d95cee670493d2b00de3ec387",
+    "sdf_sha256": "6e22053b7aa6d3cbfc1977d7742235c33a9c70783d1df43e16e83fc6cbf52a80"
+  },
+  "ff_2500": {
+    "period_ps": 2500,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_169_/D",
+        "edge": "negedge",
+        "skew_fs": 1172968,
+        "wire_fs": 249,
+        "setup_slack_fs": 2332969,
+        "hold_slack_fs": 70281
+      },
+      "hold": {
+        "pin": "d10_141_/D",
+        "edge": "posedge",
+        "skew_fs": 1212063,
+        "wire_fs": 507,
+        "setup_slack_fs": 2402983,
+        "hold_slack_fs": 24417
+      }
+    },
+    "passed": true,
+    "corner": "ff",
+    "raw_sdf_sha256": "d921a44cec17482dfd27179bbc4b7184a9ea482304db323a047e1bcc926933f6",
+    "sdf_sha256": "1c083dc1a8a89b7b114594b1f06d4740d1c5dd9fbeb13209a581b4f5d8c8711c"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "top": "tiledcompact_wave",
+  "routed": true,
+  "flops": 104,
+  "endpoints": 40,
+  "mapped_area_um2": 10945.4976,
+  "sha256": {
+    "routed.v": "c5b1c2ef164ac7c7a4c419d6fd7b0357a589fac2f8e291aff81c39ffdaf63a4a",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "16c3cf039c7f1a470722493f89ee377b17b2bb5426cb4e632b449cdf96ba9365",
+    "routed.spef": "2091223a196ea2ba7633d80cb36a1067b02cc9b615d640a01c4f3438d6fee90e",
+    "timing.json": "034f82590ea84deb4745f81275968d4131739b099f29d6194db71a7a28b9afe3"
+  },
+  "corners": {
+    "tt_025C_1v80": {
+      "earliest_ps": 3739,
+      "latest_ps": 5551,
+      "pulse": {
+        "min_period_ps": 1242,
+        "limiting_pin": "d00_71_/CLK",
+        "polarity": "high",
+        "checks": 208,
+        "required_ps": 365.924,
+        "actual_ps": 4765.0256,
+        "slack_ps": 4399.1013
+      },
+      "slew_or_cap_violations": false,
+      "clock": {
+        "launch_min_ps": 1600,
+        "launch_max_ps": 1640,
+        "capture_min_ps": 504,
+        "capture_max_ps": 522,
+        "launch_minus_capture_min_ps": 1078,
+        "launch_minus_capture_max_ps": 1136
+      }
+    },
+    "ff_n40C_1v95": {
+      "earliest_ps": 2302,
+      "latest_ps": 3535,
+      "pulse": {
+        "min_period_ps": 810,
+        "limiting_pin": "d10_134_/CLK",
+        "polarity": "high",
+        "checks": 208,
+        "required_ps": 238.2452,
+        "actual_ps": 4853.6386,
+        "slack_ps": 4615.3936
+      },
+      "slew_or_cap_violations": false,
+      "clock": {
+        "launch_min_ps": 1076,
+        "launch_max_ps": 1106,
+        "capture_min_ps": 352,
+        "capture_max_ps": 366,
+        "launch_minus_capture_min_ps": 710,
+        "launch_minus_capture_max_ps": 754
+      }
+    },
+    "ss_n40C_1v40": {
+      "earliest_ps": 13742,
+      "latest_ps": 23175,
+      "pulse": {
+        "min_period_ps": 7495,
+        "limiting_pin": "d00_71_/CLK",
+        "polarity": "high",
+        "checks": 208,
+        "required_ps": 1596.6618,
+        "actual_ps": 2869.272,
+        "slack_ps": 1272.6102
+      },
+      "slew_or_cap_violations": false,
+      "clock": {
+        "launch_min_ps": 6171,
+        "launch_max_ps": 6315,
+        "capture_min_ps": 1669,
+        "capture_max_ps": 1730,
+        "launch_minus_capture_min_ps": 4441,
+        "launch_minus_capture_max_ps": 4646
+      }
+    }
+  },
+  "endpoint_rows": 80,
+  "internal_pins": 1160
+}

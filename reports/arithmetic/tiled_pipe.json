@@ -1,0 +1,5396 @@
+{
+  "uncertainty_ps": 20,
+  "corners": [
+    {
+      "name": "tt_025C_1v80",
+      "endpoints": [
+        {
+          "name": "_2432_/D:rise",
+          "early_ps": 860,
+          "late_ps": 1957,
+          "setup_ps": 105,
+          "hold_ps": -38
+        },
+        {
+          "name": "_2432_/D:fall",
+          "early_ps": 793,
+          "late_ps": 1824,
+          "setup_ps": 113,
+          "hold_ps": -50
+        },
+        {
+          "name": "_2433_/D:rise",
+          "early_ps": 1155,
+          "late_ps": 2478,
+          "setup_ps": 111,
+          "hold_ps": -80
+        },
+        {
+          "name": "_2433_/D:fall",
+          "early_ps": 959,
+          "late_ps": 2291,
+          "setup_ps": 122,
+          "hold_ps": -39
+        },
+        {
+          "name": "_2434_/D:rise",
+          "early_ps": 1213,
+          "late_ps": 2937,
+          "setup_ps": 101,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2434_/D:fall",
+          "early_ps": 1072,
+          "late_ps": 2831,
+          "setup_ps": 112,
+          "hold_ps": -47
+        },
+        {
+          "name": "_2435_/D:rise",
+          "early_ps": 1454,
+          "late_ps": 3431,
+          "setup_ps": 122,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2435_/D:fall",
+          "early_ps": 1369,
+          "late_ps": 3266,
+          "setup_ps": 127,
+          "hold_ps": -63
+        },
+        {
+          "name": "_2436_/D:rise",
+          "early_ps": 1502,
+          "late_ps": 3590,
+          "setup_ps": 79,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2436_/D:fall",
+          "early_ps": 1448,
+          "late_ps": 3504,
+          "setup_ps": 98,
+          "hold_ps": -35
+        },
+        {
+          "name": "_2437_/D:rise",
+          "early_ps": 1406,
+          "late_ps": 3253,
+          "setup_ps": 36,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2437_/D:fall",
+          "early_ps": 1635,
+          "late_ps": 3682,
+          "setup_ps": 86,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2470_/D:rise",
+          "early_ps": 352,
+          "late_ps": 353,
+          "setup_ps": 30,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2470_/D:fall",
+          "early_ps": 344,
+          "late_ps": 345,
+          "setup_ps": 65,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2471_/D:rise",
+          "early_ps": 357,
+          "late_ps": 358,
+          "setup_ps": 31,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2471_/D:fall",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 67,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2472_/D:rise",
+          "early_ps": 349,
+          "late_ps": 350,
+          "setup_ps": 30,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2472_/D:fall",
+          "early_ps": 341,
+          "late_ps": 342,
+          "setup_ps": 64,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2473_/D:rise",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 33,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2473_/D:fall",
+          "early_ps": 339,
+          "late_ps": 340,
+          "setup_ps": 69,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2474_/D:rise",
+          "early_ps": 496,
+          "late_ps": 1326,
+          "setup_ps": 48,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2474_/D:fall",
+          "early_ps": 448,
+          "late_ps": 1263,
+          "setup_ps": 96,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2475_/D:rise",
+          "early_ps": 578,
+          "late_ps": 1592,
+          "setup_ps": 50,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2475_/D:fall",
+          "early_ps": 509,
+          "late_ps": 1558,
+          "setup_ps": 82,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2476_/D:rise",
+          "early_ps": 750,
+          "late_ps": 2158,
+          "setup_ps": 48,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2476_/D:fall",
+          "early_ps": 684,
+          "late_ps": 2144,
+          "setup_ps": 80,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2477_/D:rise",
+          "early_ps": 987,
+          "late_ps": 2522,
+          "setup_ps": 36,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2477_/D:fall",
+          "early_ps": 1084,
+          "late_ps": 2554,
+          "setup_ps": 74,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2478_/D:rise",
+          "early_ps": 1031,
+          "late_ps": 2678,
+          "setup_ps": 60,
+          "hold_ps": -35
+        },
+        {
+          "name": "_2478_/D:fall",
+          "early_ps": 1033,
+          "late_ps": 2629,
+          "setup_ps": 88,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2479_/D:rise",
+          "early_ps": 732,
+          "late_ps": 2658,
+          "setup_ps": 42,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2479_/D:fall",
+          "early_ps": 759,
+          "late_ps": 2809,
+          "setup_ps": 89,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2480_/D:rise",
+          "early_ps": 1160,
+          "late_ps": 2164,
+          "setup_ps": 52,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2480_/D:fall",
+          "early_ps": 1097,
+          "late_ps": 2174,
+          "setup_ps": 93,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2481_/D:rise",
+          "early_ps": 1255,
+          "late_ps": 2441,
+          "setup_ps": 53,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2481_/D:fall",
+          "early_ps": 1205,
+          "late_ps": 2402,
+          "setup_ps": 92,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2482_/D:rise",
+          "early_ps": 899,
+          "late_ps": 2546,
+          "setup_ps": 49,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2482_/D:fall",
+          "early_ps": 877,
+          "late_ps": 2541,
+          "setup_ps": 78,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2483_/D:rise",
+          "early_ps": 901,
+          "late_ps": 2434,
+          "setup_ps": 38,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2483_/D:fall",
+          "early_ps": 719,
+          "late_ps": 2554,
+          "setup_ps": 78,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2484_/D:rise",
+          "early_ps": 1164,
+          "late_ps": 2176,
+          "setup_ps": 52,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2484_/D:fall",
+          "early_ps": 1107,
+          "late_ps": 2186,
+          "setup_ps": 93,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2485_/D:rise",
+          "early_ps": 1258,
+          "late_ps": 2378,
+          "setup_ps": 42,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2485_/D:fall",
+          "early_ps": 1249,
+          "late_ps": 2430,
+          "setup_ps": 83,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2486_/D:rise",
+          "early_ps": 1110,
+          "late_ps": 2630,
+          "setup_ps": 72,
+          "hold_ps": -47
+        },
+        {
+          "name": "_2486_/D:fall",
+          "early_ps": 1086,
+          "late_ps": 2571,
+          "setup_ps": 93,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2487_/D:rise",
+          "early_ps": 1121,
+          "late_ps": 2612,
+          "setup_ps": 42,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2487_/D:fall",
+          "early_ps": 1111,
+          "late_ps": 2657,
+          "setup_ps": 98,
+          "hold_ps": -41
+        },
+        {
+          "name": "_2488_/D:rise",
+          "early_ps": 1008,
+          "late_ps": 2118,
+          "setup_ps": 57,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2488_/D:fall",
+          "early_ps": 963,
+          "late_ps": 2078,
+          "setup_ps": 85,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2489_/D:rise",
+          "early_ps": 1225,
+          "late_ps": 2359,
+          "setup_ps": 44,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2489_/D:fall",
+          "early_ps": 1207,
+          "late_ps": 2480,
+          "setup_ps": 83,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2490_/D:rise",
+          "early_ps": 1052,
+          "late_ps": 2620,
+          "setup_ps": 55,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2490_/D:fall",
+          "early_ps": 1048,
+          "late_ps": 2616,
+          "setup_ps": 84,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2491_/D:rise",
+          "early_ps": 1138,
+          "late_ps": 2728,
+          "setup_ps": 55,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2491_/D:fall",
+          "early_ps": 1137,
+          "late_ps": 2581,
+          "setup_ps": 112,
+          "hold_ps": -53
+        },
+        {
+          "name": "_2492_/D:rise",
+          "early_ps": 1116,
+          "late_ps": 2403,
+          "setup_ps": 34,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2492_/D:fall",
+          "early_ps": 1210,
+          "late_ps": 2438,
+          "setup_ps": 70,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2493_/D:rise",
+          "early_ps": 1224,
+          "late_ps": 2564,
+          "setup_ps": 33,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2493_/D:fall",
+          "early_ps": 1225,
+          "late_ps": 2601,
+          "setup_ps": 71,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2494_/D:rise",
+          "early_ps": 945,
+          "late_ps": 2701,
+          "setup_ps": 37,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2494_/D:fall",
+          "early_ps": 992,
+          "late_ps": 2703,
+          "setup_ps": 72,
+          "hold_ps": -6
+        },
+        {
+          "name": "_2495_/D:rise",
+          "early_ps": 1072,
+          "late_ps": 2758,
+          "setup_ps": 31,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2495_/D:fall",
+          "early_ps": 1043,
+          "late_ps": 2819,
+          "setup_ps": 80,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2496_/D:rise",
+          "early_ps": 802,
+          "late_ps": 1803,
+          "setup_ps": 46,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2496_/D:fall",
+          "early_ps": 761,
+          "late_ps": 1801,
+          "setup_ps": 74,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2497_/D:rise",
+          "early_ps": 1005,
+          "late_ps": 2412,
+          "setup_ps": 48,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2497_/D:fall",
+          "early_ps": 941,
+          "late_ps": 2345,
+          "setup_ps": 86,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2498_/D:rise",
+          "early_ps": 1099,
+          "late_ps": 2940,
+          "setup_ps": 48,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2498_/D:fall",
+          "early_ps": 1075,
+          "late_ps": 2888,
+          "setup_ps": 78,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2499_/D:rise",
+          "early_ps": 1319,
+          "late_ps": 3356,
+          "setup_ps": 50,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2499_/D:fall",
+          "early_ps": 1303,
+          "late_ps": 3309,
+          "setup_ps": 76,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2500_/D:rise",
+          "early_ps": 1496,
+          "late_ps": 3629,
+          "setup_ps": 49,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2500_/D:fall",
+          "early_ps": 1454,
+          "late_ps": 3604,
+          "setup_ps": 77,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2501_/D:rise",
+          "early_ps": 1481,
+          "late_ps": 3392,
+          "setup_ps": 33,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2501_/D:fall",
+          "early_ps": 1712,
+          "late_ps": 3813,
+          "setup_ps": 81,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2518_/D:rise",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 31,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2518_/D:fall",
+          "early_ps": 340,
+          "late_ps": 341,
+          "setup_ps": 66,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2519_/D:rise",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 31,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2519_/D:fall",
+          "early_ps": 340,
+          "late_ps": 341,
+          "setup_ps": 66,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2520_/D:rise",
+          "early_ps": 354,
+          "late_ps": 355,
+          "setup_ps": 32,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2520_/D:fall",
+          "early_ps": 344,
+          "late_ps": 345,
+          "setup_ps": 67,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2521_/D:rise",
+          "early_ps": 351,
+          "late_ps": 352,
+          "setup_ps": 31,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2521_/D:fall",
+          "early_ps": 342,
+          "late_ps": 343,
+          "setup_ps": 66,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2522_/D:rise",
+          "early_ps": 498,
+          "late_ps": 1311,
+          "setup_ps": 45,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2522_/D:fall",
+          "early_ps": 453,
+          "late_ps": 1246,
+          "setup_ps": 84,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2523_/D:rise",
+          "early_ps": 582,
+          "late_ps": 1612,
+          "setup_ps": 47,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2523_/D:fall",
+          "early_ps": 514,
+          "late_ps": 1595,
+          "setup_ps": 76,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2524_/D:rise",
+          "early_ps": 762,
+          "late_ps": 2168,
+          "setup_ps": 46,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2524_/D:fall",
+          "early_ps": 696,
+          "late_ps": 2154,
+          "setup_ps": 77,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2525_/D:rise",
+          "early_ps": 942,
+          "late_ps": 2518,
+          "setup_ps": 36,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2525_/D:fall",
+          "early_ps": 1018,
+          "late_ps": 2577,
+          "setup_ps": 73,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2526_/D:rise",
+          "early_ps": 976,
+          "late_ps": 2607,
+          "setup_ps": 42,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2526_/D:fall",
+          "early_ps": 973,
+          "late_ps": 2587,
+          "setup_ps": 76,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2527_/D:rise",
+          "early_ps": 734,
+          "late_ps": 2635,
+          "setup_ps": 34,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2527_/D:fall",
+          "early_ps": 739,
+          "late_ps": 2779,
+          "setup_ps": 80,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2528_/D:rise",
+          "early_ps": 1187,
+          "late_ps": 2266,
+          "setup_ps": 54,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2528_/D:fall",
+          "early_ps": 1109,
+          "late_ps": 2267,
+          "setup_ps": 91,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2529_/D:rise",
+          "early_ps": 1226,
+          "late_ps": 2468,
+          "setup_ps": 40,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2529_/D:fall",
+          "early_ps": 1218,
+          "late_ps": 2414,
+          "setup_ps": 78,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2530_/D:rise",
+          "early_ps": 960,
+          "late_ps": 2521,
+          "setup_ps": 42,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2530_/D:fall",
+          "early_ps": 998,
+          "late_ps": 2526,
+          "setup_ps": 78,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2531_/D:rise",
+          "early_ps": 1085,
+          "late_ps": 2587,
+          "setup_ps": 36,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2531_/D:fall",
+          "early_ps": 1051,
+          "late_ps": 2729,
+          "setup_ps": 89,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2532_/D:rise",
+          "early_ps": 1142,
+          "late_ps": 2174,
+          "setup_ps": 45,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2532_/D:fall",
+          "early_ps": 1098,
+          "late_ps": 2189,
+          "setup_ps": 83,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2533_/D:rise",
+          "early_ps": 1304,
+          "late_ps": 2487,
+          "setup_ps": 61,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2533_/D:fall",
+          "early_ps": 1274,
+          "late_ps": 2474,
+          "setup_ps": 99,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2534_/D:rise",
+          "early_ps": 939,
+          "late_ps": 2515,
+          "setup_ps": 36,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2534_/D:fall",
+          "early_ps": 985,
+          "late_ps": 2532,
+          "setup_ps": 72,
+          "hold_ps": -6
+        },
+        {
+          "name": "_2535_/D:rise",
+          "early_ps": 1162,
+          "late_ps": 2684,
+          "setup_ps": 55,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2535_/D:fall",
+          "early_ps": 1139,
+          "late_ps": 2756,
+          "setup_ps": 112,
+          "hold_ps": -53
+        },
+        {
+          "name": "_2536_/D:rise",
+          "early_ps": 1141,
+          "late_ps": 2202,
+          "setup_ps": 64,
+          "hold_ps": -37
+        },
+        {
+          "name": "_2536_/D:fall",
+          "early_ps": 1102,
+          "late_ps": 2117,
+          "setup_ps": 96,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2537_/D:rise",
+          "early_ps": 1259,
+          "late_ps": 2431,
+          "setup_ps": 71,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2537_/D:fall",
+          "early_ps": 1198,
+          "late_ps": 2370,
+          "setup_ps": 97,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2538_/D:rise",
+          "early_ps": 964,
+          "late_ps": 2564,
+          "setup_ps": 73,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2538_/D:fall",
+          "early_ps": 890,
+          "late_ps": 2500,
+          "setup_ps": 98,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2539_/D:rise",
+          "early_ps": 1127,
+          "late_ps": 2607,
+          "setup_ps": 68,
+          "hold_ps": -43
+        },
+        {
+          "name": "_2539_/D:fall",
+          "early_ps": 949,
+          "late_ps": 2617,
+          "setup_ps": 110,
+          "hold_ps": -52
+        },
+        {
+          "name": "_2540_/D:rise",
+          "early_ps": 1179,
+          "late_ps": 2339,
+          "setup_ps": 35,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2540_/D:fall",
+          "early_ps": 1251,
+          "late_ps": 2405,
+          "setup_ps": 72,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2541_/D:rise",
+          "early_ps": 1211,
+          "late_ps": 2475,
+          "setup_ps": 33,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2541_/D:fall",
+          "early_ps": 1222,
+          "late_ps": 2529,
+          "setup_ps": 70,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2542_/D:rise",
+          "early_ps": 979,
+          "late_ps": 2656,
+          "setup_ps": 42,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2542_/D:fall",
+          "early_ps": 1016,
+          "late_ps": 2658,
+          "setup_ps": 77,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2543_/D:rise",
+          "early_ps": 1108,
+          "late_ps": 2716,
+          "setup_ps": 35,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2543_/D:fall",
+          "early_ps": 1070,
+          "late_ps": 2758,
+          "setup_ps": 87,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2544_/D:rise",
+          "early_ps": 770,
+          "late_ps": 1667,
+          "setup_ps": 58,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2544_/D:fall",
+          "early_ps": 724,
+          "late_ps": 1640,
+          "setup_ps": 84,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2545_/D:rise",
+          "early_ps": 1128,
+          "late_ps": 2375,
+          "setup_ps": 113,
+          "hold_ps": -82
+        },
+        {
+          "name": "_2545_/D:fall",
+          "early_ps": 931,
+          "late_ps": 2179,
+          "setup_ps": 121,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2546_/D:rise",
+          "early_ps": 1330,
+          "late_ps": 2792,
+          "setup_ps": 77,
+          "hold_ps": -50
+        },
+        {
+          "name": "_2546_/D:fall",
+          "early_ps": 1291,
+          "late_ps": 2841,
+          "setup_ps": 127,
+          "hold_ps": -66
+        },
+        {
+          "name": "_2547_/D:rise",
+          "early_ps": 1415,
+          "late_ps": 3573,
+          "setup_ps": 123,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2547_/D:fall",
+          "early_ps": 1340,
+          "late_ps": 3408,
+          "setup_ps": 127,
+          "hold_ps": -64
+        },
+        {
+          "name": "_2548_/D:rise",
+          "early_ps": 1513,
+          "late_ps": 3750,
+          "setup_ps": 96,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2548_/D:fall",
+          "early_ps": 1450,
+          "late_ps": 3627,
+          "setup_ps": 108,
+          "hold_ps": -45
+        },
+        {
+          "name": "_2549_/D:rise",
+          "early_ps": 1735,
+          "late_ps": 3827,
+          "setup_ps": 121,
+          "hold_ps": -47
+        },
+        {
+          "name": "_2549_/D:fall",
+          "early_ps": 1511,
+          "late_ps": 3400,
+          "setup_ps": 142,
+          "hold_ps": -74
+        },
+        {
+          "name": "_2566_/D:rise",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 33,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2566_/D:fall",
+          "early_ps": 337,
+          "late_ps": 338,
+          "setup_ps": 68,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2567_/D:rise",
+          "early_ps": 348,
+          "late_ps": 349,
+          "setup_ps": 29,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2567_/D:fall",
+          "early_ps": 340,
+          "late_ps": 341,
+          "setup_ps": 64,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2568_/D:rise",
+          "early_ps": 347,
+          "late_ps": 348,
+          "setup_ps": 33,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2568_/D:fall",
+          "early_ps": 338,
+          "late_ps": 339,
+          "setup_ps": 69,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2569_/D:rise",
+          "early_ps": 351,
+          "late_ps": 352,
+          "setup_ps": 34,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2569_/D:fall",
+          "early_ps": 341,
+          "late_ps": 342,
+          "setup_ps": 70,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2570_/D:rise",
+          "early_ps": 508,
+          "late_ps": 1371,
+          "setup_ps": 48,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2570_/D:fall",
+          "early_ps": 462,
+          "late_ps": 1307,
+          "setup_ps": 94,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2571_/D:rise",
+          "early_ps": 603,
+          "late_ps": 1602,
+          "setup_ps": 53,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2571_/D:fall",
+          "early_ps": 524,
+          "late_ps": 1594,
+          "setup_ps": 82,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2572_/D:rise",
+          "early_ps": 779,
+          "late_ps": 2153,
+          "setup_ps": 51,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2572_/D:fall",
+          "early_ps": 705,
+          "late_ps": 2132,
+          "setup_ps": 80,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2573_/D:rise",
+          "early_ps": 931,
+          "late_ps": 2462,
+          "setup_ps": 32,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2573_/D:fall",
+          "early_ps": 1010,
+          "late_ps": 2519,
+          "setup_ps": 67,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2574_/D:rise",
+          "early_ps": 1001,
+          "late_ps": 2560,
+          "setup_ps": 39,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2574_/D:fall",
+          "early_ps": 1006,
+          "late_ps": 2549,
+          "setup_ps": 74,
+          "hold_ps": -6
+        },
+        {
+          "name": "_2575_/D:rise",
+          "early_ps": 717,
+          "late_ps": 2579,
+          "setup_ps": 30,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2575_/D:fall",
+          "early_ps": 738,
+          "late_ps": 2721,
+          "setup_ps": 73,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2576_/D:rise",
+          "early_ps": 1052,
+          "late_ps": 2268,
+          "setup_ps": 55,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2576_/D:fall",
+          "early_ps": 1006,
+          "late_ps": 2226,
+          "setup_ps": 82,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2577_/D:rise",
+          "early_ps": 1263,
+          "late_ps": 2480,
+          "setup_ps": 40,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2577_/D:fall",
+          "early_ps": 1265,
+          "late_ps": 2600,
+          "setup_ps": 77,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2578_/D:rise",
+          "early_ps": 1029,
+          "late_ps": 2722,
+          "setup_ps": 45,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2578_/D:fall",
+          "early_ps": 1054,
+          "late_ps": 2714,
+          "setup_ps": 75,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2579_/D:rise",
+          "early_ps": 1120,
+          "late_ps": 2795,
+          "setup_ps": 40,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2579_/D:fall",
+          "early_ps": 1103,
+          "late_ps": 2671,
+          "setup_ps": 94,
+          "hold_ps": -37
+        },
+        {
+          "name": "_2580_/D:rise",
+          "early_ps": 1068,
+          "late_ps": 2460,
+          "setup_ps": 30,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2580_/D:fall",
+          "early_ps": 1082,
+          "late_ps": 2452,
+          "setup_ps": 78,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2581_/D:rise",
+          "early_ps": 1221,
+          "late_ps": 2690,
+          "setup_ps": 43,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2581_/D:fall",
+          "early_ps": 1182,
+          "late_ps": 2676,
+          "setup_ps": 72,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2582_/D:rise",
+          "early_ps": 964,
+          "late_ps": 2836,
+          "setup_ps": 45,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2582_/D:fall",
+          "early_ps": 938,
+          "late_ps": 2784,
+          "setup_ps": 70,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2583_/D:rise",
+          "early_ps": 1002,
+          "late_ps": 2885,
+          "setup_ps": 34,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2583_/D:fall",
+          "early_ps": 779,
+          "late_ps": 2483,
+          "setup_ps": 71,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2584_/D:rise",
+          "early_ps": 1134,
+          "late_ps": 2172,
+          "setup_ps": 63,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2584_/D:fall",
+          "early_ps": 1097,
+          "late_ps": 2148,
+          "setup_ps": 96,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2585_/D:rise",
+          "early_ps": 1254,
+          "late_ps": 2393,
+          "setup_ps": 56,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2585_/D:fall",
+          "early_ps": 1240,
+          "late_ps": 2370,
+          "setup_ps": 96,
+          "hold_ps": -38
+        },
+        {
+          "name": "_2586_/D:rise",
+          "early_ps": 1083,
+          "late_ps": 2496,
+          "setup_ps": 60,
+          "hold_ps": -35
+        },
+        {
+          "name": "_2586_/D:fall",
+          "early_ps": 1081,
+          "late_ps": 2448,
+          "setup_ps": 83,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2587_/D:rise",
+          "early_ps": 1169,
+          "late_ps": 2545,
+          "setup_ps": 52,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2587_/D:fall",
+          "early_ps": 1132,
+          "late_ps": 2651,
+          "setup_ps": 108,
+          "hold_ps": -50
+        },
+        {
+          "name": "_2588_/D:rise",
+          "early_ps": 1108,
+          "late_ps": 2248,
+          "setup_ps": 49,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2588_/D:fall",
+          "early_ps": 1122,
+          "late_ps": 2260,
+          "setup_ps": 88,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2589_/D:rise",
+          "early_ps": 1283,
+          "late_ps": 2544,
+          "setup_ps": 52,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2589_/D:fall",
+          "early_ps": 1238,
+          "late_ps": 2492,
+          "setup_ps": 89,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2590_/D:rise",
+          "early_ps": 953,
+          "late_ps": 2641,
+          "setup_ps": 53,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2590_/D:fall",
+          "early_ps": 909,
+          "late_ps": 2614,
+          "setup_ps": 81,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2591_/D:rise",
+          "early_ps": 992,
+          "late_ps": 2501,
+          "setup_ps": 54,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2591_/D:fall",
+          "early_ps": 765,
+          "late_ps": 2667,
+          "setup_ps": 83,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2592_/D:rise",
+          "early_ps": 802,
+          "late_ps": 1739,
+          "setup_ps": 46,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2592_/D:fall",
+          "early_ps": 761,
+          "late_ps": 1737,
+          "setup_ps": 75,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2593_/D:rise",
+          "early_ps": 961,
+          "late_ps": 2232,
+          "setup_ps": 49,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2593_/D:fall",
+          "early_ps": 892,
+          "late_ps": 2163,
+          "setup_ps": 84,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2594_/D:rise",
+          "early_ps": 1253,
+          "late_ps": 2658,
+          "setup_ps": 39,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2594_/D:fall",
+          "early_ps": 1254,
+          "late_ps": 2736,
+          "setup_ps": 88,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2595_/D:rise",
+          "early_ps": 1444,
+          "late_ps": 3449,
+          "setup_ps": 78,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2595_/D:fall",
+          "early_ps": 1393,
+          "late_ps": 3383,
+          "setup_ps": 99,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2596_/D:rise",
+          "early_ps": 1534,
+          "late_ps": 3664,
+          "setup_ps": 64,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2596_/D:fall",
+          "early_ps": 1498,
+          "late_ps": 3614,
+          "setup_ps": 88,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2597_/D:rise",
+          "early_ps": 1713,
+          "late_ps": 3728,
+          "setup_ps": 85,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2597_/D:fall",
+          "early_ps": 1511,
+          "late_ps": 3355,
+          "setup_ps": 111,
+          "hold_ps": -47
+        },
+        {
+          "name": "_2598_/D:rise",
+          "early_ps": 355,
+          "late_ps": 356,
+          "setup_ps": 31,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2598_/D:fall",
+          "early_ps": 345,
+          "late_ps": 346,
+          "setup_ps": 66,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2599_/D:rise",
+          "early_ps": 352,
+          "late_ps": 353,
+          "setup_ps": 30,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2599_/D:fall",
+          "early_ps": 343,
+          "late_ps": 344,
+          "setup_ps": 65,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2600_/D:rise",
+          "early_ps": 350,
+          "late_ps": 351,
+          "setup_ps": 30,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2600_/D:fall",
+          "early_ps": 342,
+          "late_ps": 343,
+          "setup_ps": 65,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2601_/D:rise",
+          "early_ps": 347,
+          "late_ps": 348,
+          "setup_ps": 35,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2601_/D:fall",
+          "early_ps": 338,
+          "late_ps": 339,
+          "setup_ps": 72,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2602_/D:rise",
+          "early_ps": 538,
+          "late_ps": 1377,
+          "setup_ps": 60,
+          "hold_ps": -33
+        },
+        {
+          "name": "_2602_/D:fall",
+          "early_ps": 470,
+          "late_ps": 1296,
+          "setup_ps": 100,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2603_/D:rise",
+          "early_ps": 578,
+          "late_ps": 1613,
+          "setup_ps": 45,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2603_/D:fall",
+          "early_ps": 517,
+          "late_ps": 1593,
+          "setup_ps": 76,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2604_/D:rise",
+          "early_ps": 778,
+          "late_ps": 2194,
+          "setup_ps": 49,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2604_/D:fall",
+          "early_ps": 709,
+          "late_ps": 2178,
+          "setup_ps": 79,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2605_/D:rise",
+          "early_ps": 935,
+          "late_ps": 2564,
+          "setup_ps": 38,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2605_/D:fall",
+          "early_ps": 1022,
+          "late_ps": 2604,
+          "setup_ps": 75,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2606_/D:rise",
+          "early_ps": 970,
+          "late_ps": 2641,
+          "setup_ps": 41,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2606_/D:fall",
+          "early_ps": 983,
+          "late_ps": 2636,
+          "setup_ps": 77,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2607_/D:rise",
+          "early_ps": 742,
+          "late_ps": 2678,
+          "setup_ps": 36,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2607_/D:fall",
+          "early_ps": 744,
+          "late_ps": 2816,
+          "setup_ps": 82,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2608_/D:rise",
+          "early_ps": 1128,
+          "late_ps": 2415,
+          "setup_ps": 88,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2608_/D:fall",
+          "early_ps": 1069,
+          "late_ps": 2312,
+          "setup_ps": 105,
+          "hold_ps": -42
+        },
+        {
+          "name": "_2609_/D:rise",
+          "early_ps": 1340,
+          "late_ps": 2600,
+          "setup_ps": 61,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2609_/D:fall",
+          "early_ps": 1320,
+          "late_ps": 2702,
+          "setup_ps": 100,
+          "hold_ps": -42
+        },
+        {
+          "name": "_2610_/D:rise",
+          "early_ps": 1175,
+          "late_ps": 2911,
+          "setup_ps": 86,
+          "hold_ps": -60
+        },
+        {
+          "name": "_2610_/D:fall",
+          "early_ps": 1115,
+          "late_ps": 2808,
+          "setup_ps": 95,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2611_/D:rise",
+          "early_ps": 1188,
+          "late_ps": 2895,
+          "setup_ps": 59,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2611_/D:fall",
+          "early_ps": 1169,
+          "late_ps": 2776,
+          "setup_ps": 116,
+          "hold_ps": -57
+        },
+        {
+          "name": "_2612_/D:rise",
+          "early_ps": 1170,
+          "late_ps": 2505,
+          "setup_ps": 37,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2612_/D:fall",
+          "early_ps": 1165,
+          "late_ps": 2497,
+          "setup_ps": 88,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2613_/D:rise",
+          "early_ps": 1294,
+          "late_ps": 2723,
+          "setup_ps": 49,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2613_/D:fall",
+          "early_ps": 1243,
+          "late_ps": 2705,
+          "setup_ps": 80,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2614_/D:rise",
+          "early_ps": 983,
+          "late_ps": 2886,
+          "setup_ps": 57,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2614_/D:fall",
+          "early_ps": 945,
+          "late_ps": 2833,
+          "setup_ps": 83,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2615_/D:rise",
+          "early_ps": 1007,
+          "late_ps": 2938,
+          "setup_ps": 45,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2615_/D:fall",
+          "early_ps": 799,
+          "late_ps": 2526,
+          "setup_ps": 89,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2616_/D:rise",
+          "early_ps": 1126,
+          "late_ps": 2210,
+          "setup_ps": 57,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2616_/D:fall",
+          "early_ps": 1122,
+          "late_ps": 2155,
+          "setup_ps": 94,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2617_/D:rise",
+          "early_ps": 1249,
+          "late_ps": 2465,
+          "setup_ps": 58,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2617_/D:fall",
+          "early_ps": 1196,
+          "late_ps": 2411,
+          "setup_ps": 94,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2618_/D:rise",
+          "early_ps": 958,
+          "late_ps": 2583,
+          "setup_ps": 63,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2618_/D:fall",
+          "early_ps": 908,
+          "late_ps": 2548,
+          "setup_ps": 96,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2619_/D:rise",
+          "early_ps": 1068,
+          "late_ps": 2569,
+          "setup_ps": 44,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2619_/D:fall",
+          "early_ps": 912,
+          "late_ps": 2620,
+          "setup_ps": 89,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2620_/D:rise",
+          "early_ps": 1163,
+          "late_ps": 2189,
+          "setup_ps": 50,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2620_/D:fall",
+          "early_ps": 1160,
+          "late_ps": 2200,
+          "setup_ps": 91,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2621_/D:rise",
+          "early_ps": 1212,
+          "late_ps": 2379,
+          "setup_ps": 35,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2621_/D:fall",
+          "early_ps": 1212,
+          "late_ps": 2375,
+          "setup_ps": 73,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2622_/D:rise",
+          "early_ps": 1057,
+          "late_ps": 2486,
+          "setup_ps": 40,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2622_/D:fall",
+          "early_ps": 1026,
+          "late_ps": 2497,
+          "setup_ps": 76,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2623_/D:rise",
+          "early_ps": 1074,
+          "late_ps": 2557,
+          "setup_ps": 33,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2623_/D:fall",
+          "early_ps": 1068,
+          "late_ps": 2652,
+          "setup_ps": 86,
+          "hold_ps": -28
+        }
+      ]
+    },
+    {
+      "name": "ff_n40C_1v95",
+      "endpoints": [
+        {
+          "name": "_2432_/D:rise",
+          "early_ps": 567,
+          "late_ps": 1251,
+          "setup_ps": 46,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2432_/D:fall",
+          "early_ps": 511,
+          "late_ps": 1150,
+          "setup_ps": 78,
+          "hold_ps": -42
+        },
+        {
+          "name": "_2433_/D:rise",
+          "early_ps": 760,
+          "late_ps": 1531,
+          "setup_ps": 48,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2433_/D:fall",
+          "early_ps": 614,
+          "late_ps": 1394,
+          "setup_ps": 84,
+          "hold_ps": -39
+        },
+        {
+          "name": "_2434_/D:rise",
+          "early_ps": 779,
+          "late_ps": 1799,
+          "setup_ps": 45,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2434_/D:fall",
+          "early_ps": 688,
+          "late_ps": 1710,
+          "setup_ps": 78,
+          "hold_ps": -41
+        },
+        {
+          "name": "_2435_/D:rise",
+          "early_ps": 958,
+          "late_ps": 2102,
+          "setup_ps": 50,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2435_/D:fall",
+          "early_ps": 888,
+          "late_ps": 1980,
+          "setup_ps": 84,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2436_/D:rise",
+          "early_ps": 980,
+          "late_ps": 2154,
+          "setup_ps": 39,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2436_/D:fall",
+          "early_ps": 939,
+          "late_ps": 2088,
+          "setup_ps": 70,
+          "hold_ps": -35
+        },
+        {
+          "name": "_2437_/D:rise",
+          "early_ps": 910,
+          "late_ps": 1984,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2437_/D:fall",
+          "early_ps": 991,
+          "late_ps": 2175,
+          "setup_ps": 66,
+          "hold_ps": -33
+        },
+        {
+          "name": "_2470_/D:rise",
+          "early_ps": 214,
+          "late_ps": 215,
+          "setup_ps": 25,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2470_/D:fall",
+          "early_ps": 214,
+          "late_ps": 215,
+          "setup_ps": 54,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2471_/D:rise",
+          "early_ps": 218,
+          "late_ps": 219,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2471_/D:fall",
+          "early_ps": 216,
+          "late_ps": 217,
+          "setup_ps": 54,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2472_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 25,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2472_/D:fall",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 53,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2473_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2473_/D:fall",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 55,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2474_/D:rise",
+          "early_ps": 319,
+          "late_ps": 828,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2474_/D:fall",
+          "early_ps": 275,
+          "late_ps": 783,
+          "setup_ps": 70,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2475_/D:rise",
+          "early_ps": 374,
+          "late_ps": 998,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2475_/D:fall",
+          "early_ps": 325,
+          "late_ps": 968,
+          "setup_ps": 63,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2476_/D:rise",
+          "early_ps": 484,
+          "late_ps": 1311,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2476_/D:fall",
+          "early_ps": 438,
+          "late_ps": 1289,
+          "setup_ps": 61,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2477_/D:rise",
+          "early_ps": 625,
+          "late_ps": 1532,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2477_/D:fall",
+          "early_ps": 675,
+          "late_ps": 1541,
+          "setup_ps": 58,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2478_/D:rise",
+          "early_ps": 662,
+          "late_ps": 1640,
+          "setup_ps": 33,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2478_/D:fall",
+          "early_ps": 622,
+          "late_ps": 1602,
+          "setup_ps": 67,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2479_/D:rise",
+          "early_ps": 458,
+          "late_ps": 1623,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2479_/D:fall",
+          "early_ps": 443,
+          "late_ps": 1670,
+          "setup_ps": 66,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2480_/D:rise",
+          "early_ps": 759,
+          "late_ps": 1312,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2480_/D:fall",
+          "early_ps": 713,
+          "late_ps": 1311,
+          "setup_ps": 67,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2481_/D:rise",
+          "early_ps": 800,
+          "late_ps": 1478,
+          "setup_ps": 31,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2481_/D:fall",
+          "early_ps": 779,
+          "late_ps": 1449,
+          "setup_ps": 68,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2482_/D:rise",
+          "early_ps": 584,
+          "late_ps": 1542,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2482_/D:fall",
+          "early_ps": 565,
+          "late_ps": 1534,
+          "setup_ps": 60,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2483_/D:rise",
+          "early_ps": 558,
+          "late_ps": 1482,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2483_/D:fall",
+          "early_ps": 464,
+          "late_ps": 1542,
+          "setup_ps": 60,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2484_/D:rise",
+          "early_ps": 762,
+          "late_ps": 1320,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2484_/D:fall",
+          "early_ps": 719,
+          "late_ps": 1319,
+          "setup_ps": 67,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2485_/D:rise",
+          "early_ps": 817,
+          "late_ps": 1450,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2485_/D:fall",
+          "early_ps": 806,
+          "late_ps": 1488,
+          "setup_ps": 61,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2486_/D:rise",
+          "early_ps": 728,
+          "late_ps": 1624,
+          "setup_ps": 36,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2486_/D:fall",
+          "early_ps": 701,
+          "late_ps": 1583,
+          "setup_ps": 69,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2487_/D:rise",
+          "early_ps": 720,
+          "late_ps": 1613,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2487_/D:fall",
+          "early_ps": 701,
+          "late_ps": 1604,
+          "setup_ps": 69,
+          "hold_ps": -37
+        },
+        {
+          "name": "_2488_/D:rise",
+          "early_ps": 658,
+          "late_ps": 1297,
+          "setup_ps": 33,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2488_/D:fall",
+          "early_ps": 625,
+          "late_ps": 1265,
+          "setup_ps": 65,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2489_/D:rise",
+          "early_ps": 801,
+          "late_ps": 1447,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2489_/D:fall",
+          "early_ps": 782,
+          "late_ps": 1522,
+          "setup_ps": 63,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2490_/D:rise",
+          "early_ps": 684,
+          "late_ps": 1615,
+          "setup_ps": 32,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2490_/D:fall",
+          "early_ps": 672,
+          "late_ps": 1611,
+          "setup_ps": 65,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2491_/D:rise",
+          "early_ps": 735,
+          "late_ps": 1695,
+          "setup_ps": 32,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2491_/D:fall",
+          "early_ps": 720,
+          "late_ps": 1567,
+          "setup_ps": 78,
+          "hold_ps": -46
+        },
+        {
+          "name": "_2492_/D:rise",
+          "early_ps": 724,
+          "late_ps": 1470,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2492_/D:fall",
+          "early_ps": 772,
+          "late_ps": 1482,
+          "setup_ps": 57,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2493_/D:rise",
+          "early_ps": 798,
+          "late_ps": 1576,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2493_/D:fall",
+          "early_ps": 792,
+          "late_ps": 1602,
+          "setup_ps": 57,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2494_/D:rise",
+          "early_ps": 612,
+          "late_ps": 1668,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2494_/D:fall",
+          "early_ps": 634,
+          "late_ps": 1668,
+          "setup_ps": 58,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2495_/D:rise",
+          "early_ps": 679,
+          "late_ps": 1709,
+          "setup_ps": 26,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2495_/D:fall",
+          "early_ps": 656,
+          "late_ps": 1716,
+          "setup_ps": 61,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2496_/D:rise",
+          "early_ps": 519,
+          "late_ps": 1140,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2496_/D:fall",
+          "early_ps": 491,
+          "late_ps": 1134,
+          "setup_ps": 59,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2497_/D:rise",
+          "early_ps": 652,
+          "late_ps": 1437,
+          "setup_ps": 30,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2497_/D:fall",
+          "early_ps": 607,
+          "late_ps": 1391,
+          "setup_ps": 65,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2498_/D:rise",
+          "early_ps": 713,
+          "late_ps": 1809,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2498_/D:fall",
+          "early_ps": 693,
+          "late_ps": 1779,
+          "setup_ps": 61,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2499_/D:rise",
+          "early_ps": 848,
+          "late_ps": 2035,
+          "setup_ps": 31,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2499_/D:fall",
+          "early_ps": 835,
+          "late_ps": 2007,
+          "setup_ps": 60,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2500_/D:rise",
+          "early_ps": 960,
+          "late_ps": 2176,
+          "setup_ps": 31,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2500_/D:fall",
+          "early_ps": 931,
+          "late_ps": 2155,
+          "setup_ps": 61,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2501_/D:rise",
+          "early_ps": 958,
+          "late_ps": 2073,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2501_/D:fall",
+          "early_ps": 1007,
+          "late_ps": 2262,
+          "setup_ps": 62,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2518_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2518_/D:fall",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 54,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2519_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2519_/D:fall",
+          "early_ps": 210,
+          "late_ps": 211,
+          "setup_ps": 54,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2520_/D:rise",
+          "early_ps": 215,
+          "late_ps": 216,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2520_/D:fall",
+          "early_ps": 214,
+          "late_ps": 215,
+          "setup_ps": 55,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2521_/D:rise",
+          "early_ps": 213,
+          "late_ps": 214,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2521_/D:fall",
+          "early_ps": 212,
+          "late_ps": 213,
+          "setup_ps": 54,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2522_/D:rise",
+          "early_ps": 319,
+          "late_ps": 821,
+          "setup_ps": 30,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2522_/D:fall",
+          "early_ps": 278,
+          "late_ps": 775,
+          "setup_ps": 64,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2523_/D:rise",
+          "early_ps": 375,
+          "late_ps": 1010,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2523_/D:fall",
+          "early_ps": 327,
+          "late_ps": 983,
+          "setup_ps": 60,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2524_/D:rise",
+          "early_ps": 490,
+          "late_ps": 1310,
+          "setup_ps": 30,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2524_/D:fall",
+          "early_ps": 445,
+          "late_ps": 1289,
+          "setup_ps": 60,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2525_/D:rise",
+          "early_ps": 595,
+          "late_ps": 1523,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2525_/D:fall",
+          "early_ps": 633,
+          "late_ps": 1549,
+          "setup_ps": 58,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2526_/D:rise",
+          "early_ps": 618,
+          "late_ps": 1584,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2526_/D:fall",
+          "early_ps": 593,
+          "late_ps": 1565,
+          "setup_ps": 61,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2527_/D:rise",
+          "early_ps": 452,
+          "late_ps": 1602,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2527_/D:fall",
+          "early_ps": 430,
+          "late_ps": 1647,
+          "setup_ps": 61,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2528_/D:rise",
+          "early_ps": 774,
+          "late_ps": 1373,
+          "setup_ps": 32,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2528_/D:fall",
+          "early_ps": 719,
+          "late_ps": 1364,
+          "setup_ps": 67,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2529_/D:rise",
+          "early_ps": 798,
+          "late_ps": 1500,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2529_/D:fall",
+          "early_ps": 787,
+          "late_ps": 1490,
+          "setup_ps": 61,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2530_/D:rise",
+          "early_ps": 622,
+          "late_ps": 1560,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2530_/D:fall",
+          "early_ps": 639,
+          "late_ps": 1562,
+          "setup_ps": 61,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2531_/D:rise",
+          "early_ps": 688,
+          "late_ps": 1608,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2531_/D:fall",
+          "early_ps": 661,
+          "late_ps": 1644,
+          "setup_ps": 65,
+          "hold_ps": -33
+        },
+        {
+          "name": "_2532_/D:rise",
+          "early_ps": 744,
+          "late_ps": 1313,
+          "setup_ps": 30,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2532_/D:fall",
+          "early_ps": 710,
+          "late_ps": 1315,
+          "setup_ps": 64,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2533_/D:rise",
+          "early_ps": 854,
+          "late_ps": 1521,
+          "setup_ps": 34,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2533_/D:fall",
+          "early_ps": 824,
+          "late_ps": 1515,
+          "setup_ps": 72,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2534_/D:rise",
+          "early_ps": 607,
+          "late_ps": 1539,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2534_/D:fall",
+          "early_ps": 629,
+          "late_ps": 1548,
+          "setup_ps": 59,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2535_/D:rise",
+          "early_ps": 747,
+          "late_ps": 1663,
+          "setup_ps": 33,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2535_/D:fall",
+          "early_ps": 720,
+          "late_ps": 1666,
+          "setup_ps": 78,
+          "hold_ps": -46
+        },
+        {
+          "name": "_2536_/D:rise",
+          "early_ps": 717,
+          "late_ps": 1370,
+          "setup_ps": 35,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2536_/D:fall",
+          "early_ps": 687,
+          "late_ps": 1320,
+          "setup_ps": 71,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2537_/D:rise",
+          "early_ps": 805,
+          "late_ps": 1498,
+          "setup_ps": 36,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2537_/D:fall",
+          "early_ps": 771,
+          "late_ps": 1466,
+          "setup_ps": 72,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2538_/D:rise",
+          "early_ps": 628,
+          "late_ps": 1606,
+          "setup_ps": 37,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2538_/D:fall",
+          "early_ps": 573,
+          "late_ps": 1555,
+          "setup_ps": 72,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2539_/D:rise",
+          "early_ps": 703,
+          "late_ps": 1627,
+          "setup_ps": 36,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2539_/D:fall",
+          "early_ps": 613,
+          "late_ps": 1629,
+          "setup_ps": 78,
+          "hold_ps": -46
+        },
+        {
+          "name": "_2540_/D:rise",
+          "early_ps": 767,
+          "late_ps": 1436,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2540_/D:fall",
+          "early_ps": 803,
+          "late_ps": 1468,
+          "setup_ps": 58,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2541_/D:rise",
+          "early_ps": 786,
+          "late_ps": 1525,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2541_/D:fall",
+          "early_ps": 789,
+          "late_ps": 1563,
+          "setup_ps": 56,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2542_/D:rise",
+          "early_ps": 637,
+          "late_ps": 1648,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2542_/D:fall",
+          "early_ps": 652,
+          "late_ps": 1648,
+          "setup_ps": 61,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2543_/D:rise",
+          "early_ps": 704,
+          "late_ps": 1691,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2543_/D:fall",
+          "early_ps": 674,
+          "late_ps": 1685,
+          "setup_ps": 64,
+          "hold_ps": -33
+        },
+        {
+          "name": "_2544_/D:rise",
+          "early_ps": 500,
+          "late_ps": 1058,
+          "setup_ps": 33,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2544_/D:fall",
+          "early_ps": 467,
+          "late_ps": 1035,
+          "setup_ps": 64,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2545_/D:rise",
+          "early_ps": 743,
+          "late_ps": 1494,
+          "setup_ps": 48,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2545_/D:fall",
+          "early_ps": 592,
+          "late_ps": 1351,
+          "setup_ps": 84,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2546_/D:rise",
+          "early_ps": 866,
+          "late_ps": 1716,
+          "setup_ps": 39,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2546_/D:fall",
+          "early_ps": 820,
+          "late_ps": 1720,
+          "setup_ps": 90,
+          "hold_ps": -52
+        },
+        {
+          "name": "_2547_/D:rise",
+          "early_ps": 925,
+          "late_ps": 2194,
+          "setup_ps": 51,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2547_/D:fall",
+          "early_ps": 863,
+          "late_ps": 2069,
+          "setup_ps": 84,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2548_/D:rise",
+          "early_ps": 987,
+          "late_ps": 2257,
+          "setup_ps": 43,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2548_/D:fall",
+          "early_ps": 937,
+          "late_ps": 2163,
+          "setup_ps": 75,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2549_/D:rise",
+          "early_ps": 1109,
+          "late_ps": 2301,
+          "setup_ps": 49,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2549_/D:fall",
+          "early_ps": 973,
+          "late_ps": 2072,
+          "setup_ps": 91,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2566_/D:rise",
+          "early_ps": 210,
+          "late_ps": 211,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2566_/D:fall",
+          "early_ps": 207,
+          "late_ps": 208,
+          "setup_ps": 55,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2567_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 25,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2567_/D:fall",
+          "early_ps": 210,
+          "late_ps": 211,
+          "setup_ps": 53,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2568_/D:rise",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2568_/D:fall",
+          "early_ps": 210,
+          "late_ps": 211,
+          "setup_ps": 55,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2569_/D:rise",
+          "early_ps": 214,
+          "late_ps": 215,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2569_/D:fall",
+          "early_ps": 212,
+          "late_ps": 213,
+          "setup_ps": 56,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2570_/D:rise",
+          "early_ps": 327,
+          "late_ps": 853,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2570_/D:fall",
+          "early_ps": 285,
+          "late_ps": 806,
+          "setup_ps": 69,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2571_/D:rise",
+          "early_ps": 391,
+          "late_ps": 990,
+          "setup_ps": 32,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2571_/D:fall",
+          "early_ps": 335,
+          "late_ps": 965,
+          "setup_ps": 62,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2572_/D:rise",
+          "early_ps": 504,
+          "late_ps": 1289,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2572_/D:fall",
+          "early_ps": 453,
+          "late_ps": 1259,
+          "setup_ps": 62,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2573_/D:rise",
+          "early_ps": 586,
+          "late_ps": 1472,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2573_/D:fall",
+          "early_ps": 627,
+          "late_ps": 1496,
+          "setup_ps": 56,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2574_/D:rise",
+          "early_ps": 639,
+          "late_ps": 1540,
+          "setup_ps": 28,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2574_/D:fall",
+          "early_ps": 616,
+          "late_ps": 1527,
+          "setup_ps": 60,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2575_/D:rise",
+          "early_ps": 441,
+          "late_ps": 1546,
+          "setup_ps": 26,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2575_/D:fall",
+          "early_ps": 428,
+          "late_ps": 1594,
+          "setup_ps": 59,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2576_/D:rise",
+          "early_ps": 684,
+          "late_ps": 1379,
+          "setup_ps": 33,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2576_/D:fall",
+          "early_ps": 651,
+          "late_ps": 1346,
+          "setup_ps": 64,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2577_/D:rise",
+          "early_ps": 815,
+          "late_ps": 1510,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2577_/D:fall",
+          "early_ps": 816,
+          "late_ps": 1585,
+          "setup_ps": 61,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2578_/D:rise",
+          "early_ps": 667,
+          "late_ps": 1666,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2578_/D:fall",
+          "early_ps": 674,
+          "late_ps": 1659,
+          "setup_ps": 61,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2579_/D:rise",
+          "early_ps": 713,
+          "late_ps": 1719,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2579_/D:fall",
+          "early_ps": 692,
+          "late_ps": 1645,
+          "setup_ps": 70,
+          "hold_ps": -38
+        },
+        {
+          "name": "_2580_/D:rise",
+          "early_ps": 689,
+          "late_ps": 1486,
+          "setup_ps": 26,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2580_/D:fall",
+          "early_ps": 682,
+          "late_ps": 1454,
+          "setup_ps": 65,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2581_/D:rise",
+          "early_ps": 790,
+          "late_ps": 1632,
+          "setup_ps": 29,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2581_/D:fall",
+          "early_ps": 760,
+          "late_ps": 1618,
+          "setup_ps": 59,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2582_/D:rise",
+          "early_ps": 624,
+          "late_ps": 1717,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2582_/D:fall",
+          "early_ps": 602,
+          "late_ps": 1684,
+          "setup_ps": 57,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2583_/D:rise",
+          "early_ps": 618,
+          "late_ps": 1745,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2583_/D:fall",
+          "early_ps": 501,
+          "late_ps": 1542,
+          "setup_ps": 58,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2584_/D:rise",
+          "early_ps": 741,
+          "late_ps": 1336,
+          "setup_ps": 35,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2584_/D:fall",
+          "early_ps": 708,
+          "late_ps": 1309,
+          "setup_ps": 70,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2585_/D:rise",
+          "early_ps": 822,
+          "late_ps": 1478,
+          "setup_ps": 32,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2585_/D:fall",
+          "early_ps": 804,
+          "late_ps": 1454,
+          "setup_ps": 70,
+          "hold_ps": -38
+        },
+        {
+          "name": "_2586_/D:rise",
+          "early_ps": 704,
+          "late_ps": 1537,
+          "setup_ps": 33,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2586_/D:fall",
+          "early_ps": 693,
+          "late_ps": 1504,
+          "setup_ps": 64,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2587_/D:rise",
+          "early_ps": 750,
+          "late_ps": 1576,
+          "setup_ps": 32,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2587_/D:fall",
+          "early_ps": 715,
+          "late_ps": 1616,
+          "setup_ps": 76,
+          "hold_ps": -44
+        },
+        {
+          "name": "_2588_/D:rise",
+          "early_ps": 724,
+          "late_ps": 1370,
+          "setup_ps": 30,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2588_/D:fall",
+          "early_ps": 725,
+          "late_ps": 1371,
+          "setup_ps": 65,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2589_/D:rise",
+          "early_ps": 813,
+          "late_ps": 1545,
+          "setup_ps": 31,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2589_/D:fall",
+          "early_ps": 784,
+          "late_ps": 1511,
+          "setup_ps": 67,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2590_/D:rise",
+          "early_ps": 620,
+          "late_ps": 1609,
+          "setup_ps": 32,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2590_/D:fall",
+          "early_ps": 584,
+          "late_ps": 1584,
+          "setup_ps": 64,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2591_/D:rise",
+          "early_ps": 630,
+          "late_ps": 1521,
+          "setup_ps": 32,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2591_/D:fall",
+          "early_ps": 496,
+          "late_ps": 1610,
+          "setup_ps": 62,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2592_/D:rise",
+          "early_ps": 519,
+          "late_ps": 1108,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2592_/D:fall",
+          "early_ps": 491,
+          "late_ps": 1102,
+          "setup_ps": 60,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2593_/D:rise",
+          "early_ps": 625,
+          "late_ps": 1388,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2593_/D:fall",
+          "early_ps": 575,
+          "late_ps": 1343,
+          "setup_ps": 64,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2594_/D:rise",
+          "early_ps": 810,
+          "late_ps": 1646,
+          "setup_ps": 28,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2594_/D:fall",
+          "early_ps": 786,
+          "late_ps": 1668,
+          "setup_ps": 71,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2595_/D:rise",
+          "early_ps": 944,
+          "late_ps": 2103,
+          "setup_ps": 38,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2595_/D:fall",
+          "early_ps": 906,
+          "late_ps": 2052,
+          "setup_ps": 70,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2596_/D:rise",
+          "early_ps": 993,
+          "late_ps": 2192,
+          "setup_ps": 34,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2596_/D:fall",
+          "early_ps": 962,
+          "late_ps": 2153,
+          "setup_ps": 65,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2597_/D:rise",
+          "early_ps": 1062,
+          "late_ps": 2231,
+          "setup_ps": 39,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2597_/D:fall",
+          "early_ps": 955,
+          "late_ps": 2047,
+          "setup_ps": 76,
+          "hold_ps": -37
+        },
+        {
+          "name": "_2598_/D:rise",
+          "early_ps": 216,
+          "late_ps": 217,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2598_/D:fall",
+          "early_ps": 214,
+          "late_ps": 215,
+          "setup_ps": 54,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2599_/D:rise",
+          "early_ps": 213,
+          "late_ps": 214,
+          "setup_ps": 25,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2599_/D:fall",
+          "early_ps": 212,
+          "late_ps": 213,
+          "setup_ps": 54,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2600_/D:rise",
+          "early_ps": 212,
+          "late_ps": 213,
+          "setup_ps": 25,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2600_/D:fall",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 53,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2601_/D:rise",
+          "early_ps": 212,
+          "late_ps": 213,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2601_/D:fall",
+          "early_ps": 211,
+          "late_ps": 212,
+          "setup_ps": 56,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2602_/D:rise",
+          "early_ps": 350,
+          "late_ps": 863,
+          "setup_ps": 33,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2602_/D:fall",
+          "early_ps": 291,
+          "late_ps": 804,
+          "setup_ps": 71,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2603_/D:rise",
+          "early_ps": 372,
+          "late_ps": 1013,
+          "setup_ps": 30,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2603_/D:fall",
+          "early_ps": 330,
+          "late_ps": 991,
+          "setup_ps": 59,
+          "hold_ps": -25
+        },
+        {
+          "name": "_2604_/D:rise",
+          "early_ps": 502,
+          "late_ps": 1331,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2604_/D:fall",
+          "early_ps": 455,
+          "late_ps": 1304,
+          "setup_ps": 61,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2605_/D:rise",
+          "early_ps": 591,
+          "late_ps": 1557,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2605_/D:fall",
+          "early_ps": 636,
+          "late_ps": 1571,
+          "setup_ps": 59,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2606_/D:rise",
+          "early_ps": 616,
+          "late_ps": 1609,
+          "setup_ps": 28,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2606_/D:fall",
+          "early_ps": 598,
+          "late_ps": 1600,
+          "setup_ps": 61,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2607_/D:rise",
+          "early_ps": 457,
+          "late_ps": 1628,
+          "setup_ps": 27,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2607_/D:fall",
+          "early_ps": 432,
+          "late_ps": 1671,
+          "setup_ps": 62,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2608_/D:rise",
+          "early_ps": 741,
+          "late_ps": 1467,
+          "setup_ps": 41,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2608_/D:fall",
+          "early_ps": 696,
+          "late_ps": 1388,
+          "setup_ps": 74,
+          "hold_ps": -37
+        },
+        {
+          "name": "_2609_/D:rise",
+          "early_ps": 870,
+          "late_ps": 1578,
+          "setup_ps": 34,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2609_/D:fall",
+          "early_ps": 856,
+          "late_ps": 1640,
+          "setup_ps": 72,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2610_/D:rise",
+          "early_ps": 771,
+          "late_ps": 1782,
+          "setup_ps": 40,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2610_/D:fall",
+          "early_ps": 719,
+          "late_ps": 1711,
+          "setup_ps": 71,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2611_/D:rise",
+          "early_ps": 766,
+          "late_ps": 1776,
+          "setup_ps": 34,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2611_/D:fall",
+          "early_ps": 738,
+          "late_ps": 1703,
+          "setup_ps": 80,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2612_/D:rise",
+          "early_ps": 757,
+          "late_ps": 1518,
+          "setup_ps": 27,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2612_/D:fall",
+          "early_ps": 736,
+          "late_ps": 1487,
+          "setup_ps": 69,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2613_/D:rise",
+          "early_ps": 834,
+          "late_ps": 1655,
+          "setup_ps": 30,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2613_/D:fall",
+          "early_ps": 801,
+          "late_ps": 1638,
+          "setup_ps": 61,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2614_/D:rise",
+          "early_ps": 638,
+          "late_ps": 1753,
+          "setup_ps": 32,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2614_/D:fall",
+          "early_ps": 607,
+          "late_ps": 1719,
+          "setup_ps": 62,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2615_/D:rise",
+          "early_ps": 628,
+          "late_ps": 1785,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2615_/D:fall",
+          "early_ps": 516,
+          "late_ps": 1572,
+          "setup_ps": 65,
+          "hold_ps": -31
+        },
+        {
+          "name": "_2616_/D:rise",
+          "early_ps": 709,
+          "late_ps": 1374,
+          "setup_ps": 32,
+          "hold_ps": -18
+        },
+        {
+          "name": "_2616_/D:fall",
+          "early_ps": 698,
+          "late_ps": 1346,
+          "setup_ps": 69,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2617_/D:rise",
+          "early_ps": 806,
+          "late_ps": 1520,
+          "setup_ps": 33,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2617_/D:fall",
+          "early_ps": 771,
+          "late_ps": 1491,
+          "setup_ps": 69,
+          "hold_ps": -28
+        },
+        {
+          "name": "_2618_/D:rise",
+          "early_ps": 627,
+          "late_ps": 1618,
+          "setup_ps": 34,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2618_/D:fall",
+          "early_ps": 587,
+          "late_ps": 1588,
+          "setup_ps": 70,
+          "hold_ps": -30
+        },
+        {
+          "name": "_2619_/D:rise",
+          "early_ps": 654,
+          "late_ps": 1597,
+          "setup_ps": 29,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2619_/D:fall",
+          "early_ps": 584,
+          "late_ps": 1630,
+          "setup_ps": 65,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2620_/D:rise",
+          "early_ps": 758,
+          "late_ps": 1332,
+          "setup_ps": 31,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2620_/D:fall",
+          "early_ps": 751,
+          "late_ps": 1332,
+          "setup_ps": 66,
+          "hold_ps": -27
+        },
+        {
+          "name": "_2621_/D:rise",
+          "early_ps": 788,
+          "late_ps": 1451,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2621_/D:fall",
+          "early_ps": 784,
+          "late_ps": 1474,
+          "setup_ps": 58,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2622_/D:rise",
+          "early_ps": 686,
+          "late_ps": 1547,
+          "setup_ps": 28,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2622_/D:fall",
+          "early_ps": 628,
+          "late_ps": 1552,
+          "setup_ps": 60,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2623_/D:rise",
+          "early_ps": 670,
+          "late_ps": 1598,
+          "setup_ps": 26,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2623_/D:fall",
+          "early_ps": 670,
+          "late_ps": 1604,
+          "setup_ps": 64,
+          "hold_ps": -32
+        }
+      ]
+    },
+    {
+      "name": "ss_n40C_1v40",
+      "endpoints": [
+        {
+          "name": "_2432_/D:rise",
+          "early_ps": 2798,
+          "late_ps": 8495,
+          "setup_ps": 712,
+          "hold_ps": -103
+        },
+        {
+          "name": "_2432_/D:fall",
+          "early_ps": 2455,
+          "late_ps": 7504,
+          "setup_ps": 671,
+          "hold_ps": -112
+        },
+        {
+          "name": "_2433_/D:rise",
+          "early_ps": 4215,
+          "late_ps": 10730,
+          "setup_ps": 639,
+          "hold_ps": -404
+        },
+        {
+          "name": "_2433_/D:fall",
+          "early_ps": 3296,
+          "late_ps": 9724,
+          "setup_ps": 712,
+          "hold_ps": -75
+        },
+        {
+          "name": "_2434_/D:rise",
+          "early_ps": 4608,
+          "late_ps": 12983,
+          "setup_ps": 677,
+          "hold_ps": -91
+        },
+        {
+          "name": "_2434_/D:fall",
+          "early_ps": 3675,
+          "late_ps": 12338,
+          "setup_ps": 669,
+          "hold_ps": -102
+        },
+        {
+          "name": "_2435_/D:rise",
+          "early_ps": 4943,
+          "late_ps": 15304,
+          "setup_ps": 852,
+          "hold_ps": -163
+        },
+        {
+          "name": "_2435_/D:fall",
+          "early_ps": 4350,
+          "late_ps": 14540,
+          "setup_ps": 726,
+          "hold_ps": -159
+        },
+        {
+          "name": "_2436_/D:rise",
+          "early_ps": 5190,
+          "late_ps": 16176,
+          "setup_ps": 467,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2436_/D:fall",
+          "early_ps": 4926,
+          "late_ps": 15573,
+          "setup_ps": 635,
+          "hold_ps": -68
+        },
+        {
+          "name": "_2437_/D:rise",
+          "early_ps": 4725,
+          "late_ps": 13585,
+          "setup_ps": 82,
+          "hold_ps": 57
+        },
+        {
+          "name": "_2437_/D:fall",
+          "early_ps": 6377,
+          "late_ps": 16752,
+          "setup_ps": 617,
+          "hold_ps": -57
+        },
+        {
+          "name": "_2470_/D:rise",
+          "early_ps": 1550,
+          "late_ps": 1551,
+          "setup_ps": 47,
+          "hold_ps": 86
+        },
+        {
+          "name": "_2470_/D:fall",
+          "early_ps": 1297,
+          "late_ps": 1298,
+          "setup_ps": 521,
+          "hold_ps": 20
+        },
+        {
+          "name": "_2471_/D:rise",
+          "early_ps": 1567,
+          "late_ps": 1568,
+          "setup_ps": 54,
+          "hold_ps": 79
+        },
+        {
+          "name": "_2471_/D:fall",
+          "early_ps": 1305,
+          "late_ps": 1306,
+          "setup_ps": 524,
+          "hold_ps": 17
+        },
+        {
+          "name": "_2472_/D:rise",
+          "early_ps": 1544,
+          "late_ps": 1545,
+          "setup_ps": 44,
+          "hold_ps": 89
+        },
+        {
+          "name": "_2472_/D:fall",
+          "early_ps": 1290,
+          "late_ps": 1291,
+          "setup_ps": 516,
+          "hold_ps": 24
+        },
+        {
+          "name": "_2473_/D:rise",
+          "early_ps": 1529,
+          "late_ps": 1530,
+          "setup_ps": 65,
+          "hold_ps": 69
+        },
+        {
+          "name": "_2473_/D:fall",
+          "early_ps": 1268,
+          "late_ps": 1269,
+          "setup_ps": 539,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2474_/D:rise",
+          "early_ps": 1806,
+          "late_ps": 6116,
+          "setup_ps": 169,
+          "hold_ps": -4
+        },
+        {
+          "name": "_2474_/D:fall",
+          "early_ps": 1853,
+          "late_ps": 5762,
+          "setup_ps": 643,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2475_/D:rise",
+          "early_ps": 2092,
+          "late_ps": 6746,
+          "setup_ps": 180,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2475_/D:fall",
+          "early_ps": 1797,
+          "late_ps": 6884,
+          "setup_ps": 571,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2476_/D:rise",
+          "early_ps": 2697,
+          "late_ps": 9570,
+          "setup_ps": 172,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2476_/D:fall",
+          "early_ps": 2414,
+          "late_ps": 9720,
+          "setup_ps": 563,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2477_/D:rise",
+          "early_ps": 3680,
+          "late_ps": 10663,
+          "setup_ps": 81,
+          "hold_ps": 55
+        },
+        {
+          "name": "_2477_/D:fall",
+          "early_ps": 3970,
+          "late_ps": 11319,
+          "setup_ps": 560,
+          "hold_ps": -12
+        },
+        {
+          "name": "_2478_/D:rise",
+          "early_ps": 3762,
+          "late_ps": 11439,
+          "setup_ps": 266,
+          "hold_ps": -113
+        },
+        {
+          "name": "_2478_/D:fall",
+          "early_ps": 3658,
+          "late_ps": 11326,
+          "setup_ps": 593,
+          "hold_ps": -11
+        },
+        {
+          "name": "_2479_/D:rise",
+          "early_ps": 2931,
+          "late_ps": 11521,
+          "setup_ps": 111,
+          "hold_ps": 29
+        },
+        {
+          "name": "_2479_/D:fall",
+          "early_ps": 2886,
+          "late_ps": 11825,
+          "setup_ps": 612,
+          "hold_ps": -63
+        },
+        {
+          "name": "_2480_/D:rise",
+          "early_ps": 3754,
+          "late_ps": 9756,
+          "setup_ps": 196,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2480_/D:fall",
+          "early_ps": 3567,
+          "late_ps": 9861,
+          "setup_ps": 640,
+          "hold_ps": -39
+        },
+        {
+          "name": "_2481_/D:rise",
+          "early_ps": 4237,
+          "late_ps": 11037,
+          "setup_ps": 229,
+          "hold_ps": 38
+        },
+        {
+          "name": "_2481_/D:fall",
+          "early_ps": 4040,
+          "late_ps": 10867,
+          "setup_ps": 617,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2482_/D:rise",
+          "early_ps": 3001,
+          "late_ps": 11422,
+          "setup_ps": 203,
+          "hold_ps": 60
+        },
+        {
+          "name": "_2482_/D:fall",
+          "early_ps": 2824,
+          "late_ps": 11245,
+          "setup_ps": 561,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2483_/D:rise",
+          "early_ps": 3038,
+          "late_ps": 10564,
+          "setup_ps": 74,
+          "hold_ps": 66
+        },
+        {
+          "name": "_2483_/D:fall",
+          "early_ps": 2321,
+          "late_ps": 11415,
+          "setup_ps": 564,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2484_/D:rise",
+          "early_ps": 3793,
+          "late_ps": 9789,
+          "setup_ps": 195,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2484_/D:fall",
+          "early_ps": 3623,
+          "late_ps": 9894,
+          "setup_ps": 639,
+          "hold_ps": -38
+        },
+        {
+          "name": "_2485_/D:rise",
+          "early_ps": 4067,
+          "late_ps": 10387,
+          "setup_ps": 126,
+          "hold_ps": 12
+        },
+        {
+          "name": "_2485_/D:fall",
+          "early_ps": 4136,
+          "late_ps": 10425,
+          "setup_ps": 602,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2486_/D:rise",
+          "early_ps": 3844,
+          "late_ps": 11311,
+          "setup_ps": 362,
+          "hold_ps": -201
+        },
+        {
+          "name": "_2486_/D:fall",
+          "early_ps": 3605,
+          "late_ps": 10953,
+          "setup_ps": 623,
+          "hold_ps": -48
+        },
+        {
+          "name": "_2487_/D:rise",
+          "early_ps": 4478,
+          "late_ps": 11133,
+          "setup_ps": 123,
+          "hold_ps": 16
+        },
+        {
+          "name": "_2487_/D:fall",
+          "early_ps": 4190,
+          "late_ps": 11924,
+          "setup_ps": 693,
+          "hold_ps": -135
+        },
+        {
+          "name": "_2488_/D:rise",
+          "early_ps": 3267,
+          "late_ps": 9350,
+          "setup_ps": 277,
+          "hold_ps": 39
+        },
+        {
+          "name": "_2488_/D:fall",
+          "early_ps": 3078,
+          "late_ps": 9049,
+          "setup_ps": 591,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2489_/D:rise",
+          "early_ps": 4024,
+          "late_ps": 10063,
+          "setup_ps": 136,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2489_/D:fall",
+          "early_ps": 4059,
+          "late_ps": 10502,
+          "setup_ps": 580,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2490_/D:rise",
+          "early_ps": 3627,
+          "late_ps": 11165,
+          "setup_ps": 234,
+          "hold_ps": -84
+        },
+        {
+          "name": "_2490_/D:fall",
+          "early_ps": 3519,
+          "late_ps": 11081,
+          "setup_ps": 578,
+          "hold_ps": 1
+        },
+        {
+          "name": "_2491_/D:rise",
+          "early_ps": 4712,
+          "late_ps": 11496,
+          "setup_ps": 204,
+          "hold_ps": -56
+        },
+        {
+          "name": "_2491_/D:fall",
+          "early_ps": 4251,
+          "late_ps": 11524,
+          "setup_ps": 717,
+          "hold_ps": -159
+        },
+        {
+          "name": "_2492_/D:rise",
+          "early_ps": 3680,
+          "late_ps": 10447,
+          "setup_ps": 62,
+          "hold_ps": 75
+        },
+        {
+          "name": "_2492_/D:fall",
+          "early_ps": 3963,
+          "late_ps": 10943,
+          "setup_ps": 531,
+          "hold_ps": 12
+        },
+        {
+          "name": "_2493_/D:rise",
+          "early_ps": 3969,
+          "late_ps": 10948,
+          "setup_ps": 63,
+          "hold_ps": 73
+        },
+        {
+          "name": "_2493_/D:fall",
+          "early_ps": 4081,
+          "late_ps": 11168,
+          "setup_ps": 532,
+          "hold_ps": 11
+        },
+        {
+          "name": "_2494_/D:rise",
+          "early_ps": 3220,
+          "late_ps": 11631,
+          "setup_ps": 95,
+          "hold_ps": 43
+        },
+        {
+          "name": "_2494_/D:fall",
+          "early_ps": 3339,
+          "late_ps": 11586,
+          "setup_ps": 523,
+          "hold_ps": 41
+        },
+        {
+          "name": "_2495_/D:rise",
+          "early_ps": 4246,
+          "late_ps": 11768,
+          "setup_ps": 39,
+          "hold_ps": 98
+        },
+        {
+          "name": "_2495_/D:fall",
+          "early_ps": 4000,
+          "late_ps": 12425,
+          "setup_ps": 606,
+          "hold_ps": -60
+        },
+        {
+          "name": "_2496_/D:rise",
+          "early_ps": 2553,
+          "late_ps": 7800,
+          "setup_ps": 173,
+          "hold_ps": 77
+        },
+        {
+          "name": "_2496_/D:fall",
+          "early_ps": 2398,
+          "late_ps": 7646,
+          "setup_ps": 544,
+          "hold_ps": 8
+        },
+        {
+          "name": "_2497_/D:rise",
+          "early_ps": 3617,
+          "late_ps": 10245,
+          "setup_ps": 159,
+          "hold_ps": 8
+        },
+        {
+          "name": "_2497_/D:fall",
+          "early_ps": 3343,
+          "late_ps": 9900,
+          "setup_ps": 593,
+          "hold_ps": -3
+        },
+        {
+          "name": "_2498_/D:rise",
+          "early_ps": 3958,
+          "late_ps": 12883,
+          "setup_ps": 195,
+          "hold_ps": 70
+        },
+        {
+          "name": "_2498_/D:fall",
+          "early_ps": 3775,
+          "late_ps": 12705,
+          "setup_ps": 552,
+          "hold_ps": 8
+        },
+        {
+          "name": "_2499_/D:rise",
+          "early_ps": 4487,
+          "late_ps": 14822,
+          "setup_ps": 212,
+          "hold_ps": 65
+        },
+        {
+          "name": "_2499_/D:fall",
+          "early_ps": 4274,
+          "late_ps": 14639,
+          "setup_ps": 559,
+          "hold_ps": 4
+        },
+        {
+          "name": "_2500_/D:rise",
+          "early_ps": 5120,
+          "late_ps": 16036,
+          "setup_ps": 208,
+          "hold_ps": 71
+        },
+        {
+          "name": "_2500_/D:fall",
+          "early_ps": 4950,
+          "late_ps": 15821,
+          "setup_ps": 545,
+          "hold_ps": 12
+        },
+        {
+          "name": "_2501_/D:rise",
+          "early_ps": 4900,
+          "late_ps": 13980,
+          "setup_ps": 58,
+          "hold_ps": 79
+        },
+        {
+          "name": "_2501_/D:fall",
+          "early_ps": 6568,
+          "late_ps": 17081,
+          "setup_ps": 603,
+          "hold_ps": -45
+        },
+        {
+          "name": "_2518_/D:rise",
+          "early_ps": 1540,
+          "late_ps": 1541,
+          "setup_ps": 50,
+          "hold_ps": 83
+        },
+        {
+          "name": "_2518_/D:fall",
+          "early_ps": 1284,
+          "late_ps": 1285,
+          "setup_ps": 522,
+          "hold_ps": 19
+        },
+        {
+          "name": "_2519_/D:rise",
+          "early_ps": 1540,
+          "late_ps": 1541,
+          "setup_ps": 50,
+          "hold_ps": 83
+        },
+        {
+          "name": "_2519_/D:fall",
+          "early_ps": 1284,
+          "late_ps": 1285,
+          "setup_ps": 522,
+          "hold_ps": 19
+        },
+        {
+          "name": "_2520_/D:rise",
+          "early_ps": 1561,
+          "late_ps": 1562,
+          "setup_ps": 60,
+          "hold_ps": 75
+        },
+        {
+          "name": "_2520_/D:fall",
+          "early_ps": 1293,
+          "late_ps": 1294,
+          "setup_ps": 526,
+          "hold_ps": 15
+        },
+        {
+          "name": "_2521_/D:rise",
+          "early_ps": 1549,
+          "late_ps": 1550,
+          "setup_ps": 54,
+          "hold_ps": 80
+        },
+        {
+          "name": "_2521_/D:fall",
+          "early_ps": 1288,
+          "late_ps": 1289,
+          "setup_ps": 523,
+          "hold_ps": 17
+        },
+        {
+          "name": "_2522_/D:rise",
+          "early_ps": 1830,
+          "late_ps": 5819,
+          "setup_ps": 143,
+          "hold_ps": 21
+        },
+        {
+          "name": "_2522_/D:fall",
+          "early_ps": 1895,
+          "late_ps": 5484,
+          "setup_ps": 582,
+          "hold_ps": 14
+        },
+        {
+          "name": "_2523_/D:rise",
+          "early_ps": 2121,
+          "late_ps": 7063,
+          "setup_ps": 160,
+          "hold_ps": 7
+        },
+        {
+          "name": "_2523_/D:fall",
+          "early_ps": 1831,
+          "late_ps": 7207,
+          "setup_ps": 537,
+          "hold_ps": 10
+        },
+        {
+          "name": "_2524_/D:rise",
+          "early_ps": 2763,
+          "late_ps": 9864,
+          "setup_ps": 152,
+          "hold_ps": 16
+        },
+        {
+          "name": "_2524_/D:fall",
+          "early_ps": 2484,
+          "late_ps": 10016,
+          "setup_ps": 537,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2525_/D:rise",
+          "early_ps": 3540,
+          "late_ps": 10865,
+          "setup_ps": 80,
+          "hold_ps": 58
+        },
+        {
+          "name": "_2525_/D:fall",
+          "early_ps": 3766,
+          "late_ps": 11419,
+          "setup_ps": 542,
+          "hold_ps": 2
+        },
+        {
+          "name": "_2526_/D:rise",
+          "early_ps": 3507,
+          "late_ps": 11441,
+          "setup_ps": 134,
+          "hold_ps": 8
+        },
+        {
+          "name": "_2526_/D:fall",
+          "early_ps": 3469,
+          "late_ps": 11492,
+          "setup_ps": 545,
+          "hold_ps": 32
+        },
+        {
+          "name": "_2527_/D:rise",
+          "early_ps": 2987,
+          "late_ps": 11704,
+          "setup_ps": 68,
+          "hold_ps": 68
+        },
+        {
+          "name": "_2527_/D:fall",
+          "early_ps": 2862,
+          "late_ps": 11968,
+          "setup_ps": 588,
+          "hold_ps": -40
+        },
+        {
+          "name": "_2528_/D:rise",
+          "early_ps": 3822,
+          "late_ps": 10254,
+          "setup_ps": 204,
+          "hold_ps": -34
+        },
+        {
+          "name": "_2528_/D:fall",
+          "early_ps": 3626,
+          "late_ps": 10312,
+          "setup_ps": 620,
+          "hold_ps": -21
+        },
+        {
+          "name": "_2529_/D:rise",
+          "early_ps": 3931,
+          "late_ps": 10849,
+          "setup_ps": 110,
+          "hold_ps": 30
+        },
+        {
+          "name": "_2529_/D:fall",
+          "early_ps": 3962,
+          "late_ps": 10745,
+          "setup_ps": 553,
+          "hold_ps": -9
+        },
+        {
+          "name": "_2530_/D:rise",
+          "early_ps": 3236,
+          "late_ps": 11014,
+          "setup_ps": 132,
+          "hold_ps": 8
+        },
+        {
+          "name": "_2530_/D:fall",
+          "early_ps": 3316,
+          "late_ps": 11005,
+          "setup_ps": 561,
+          "hold_ps": 13
+        },
+        {
+          "name": "_2531_/D:rise",
+          "early_ps": 4248,
+          "late_ps": 11067,
+          "setup_ps": 75,
+          "hold_ps": 62
+        },
+        {
+          "name": "_2531_/D:fall",
+          "early_ps": 3960,
+          "late_ps": 12335,
+          "setup_ps": 645,
+          "hold_ps": -93
+        },
+        {
+          "name": "_2532_/D:rise",
+          "early_ps": 3722,
+          "late_ps": 9708,
+          "setup_ps": 141,
+          "hold_ps": 23
+        },
+        {
+          "name": "_2532_/D:fall",
+          "early_ps": 3614,
+          "late_ps": 9837,
+          "setup_ps": 574,
+          "hold_ps": 14
+        },
+        {
+          "name": "_2533_/D:rise",
+          "early_ps": 4237,
+          "late_ps": 10728,
+          "setup_ps": 249,
+          "hold_ps": -96
+        },
+        {
+          "name": "_2533_/D:fall",
+          "early_ps": 4129,
+          "late_ps": 10495,
+          "setup_ps": 613,
+          "hold_ps": -65
+        },
+        {
+          "name": "_2534_/D:rise",
+          "early_ps": 3168,
+          "late_ps": 10825,
+          "setup_ps": 92,
+          "hold_ps": 47
+        },
+        {
+          "name": "_2534_/D:fall",
+          "early_ps": 3296,
+          "late_ps": 10871,
+          "setup_ps": 528,
+          "hold_ps": 41
+        },
+        {
+          "name": "_2535_/D:rise",
+          "early_ps": 4627,
+          "late_ps": 11397,
+          "setup_ps": 210,
+          "hold_ps": -62
+        },
+        {
+          "name": "_2535_/D:fall",
+          "early_ps": 4246,
+          "late_ps": 12173,
+          "setup_ps": 719,
+          "hold_ps": -161
+        },
+        {
+          "name": "_2536_/D:rise",
+          "early_ps": 3741,
+          "late_ps": 9122,
+          "setup_ps": 282,
+          "hold_ps": -99
+        },
+        {
+          "name": "_2536_/D:fall",
+          "early_ps": 3586,
+          "late_ps": 8893,
+          "setup_ps": 622,
+          "hold_ps": -17
+        },
+        {
+          "name": "_2537_/D:rise",
+          "early_ps": 4303,
+          "late_ps": 10460,
+          "setup_ps": 393,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2537_/D:fall",
+          "early_ps": 4001,
+          "late_ps": 9940,
+          "setup_ps": 610,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2538_/D:rise",
+          "early_ps": 3169,
+          "late_ps": 10839,
+          "setup_ps": 430,
+          "hold_ps": -3
+        },
+        {
+          "name": "_2538_/D:fall",
+          "early_ps": 2815,
+          "late_ps": 10290,
+          "setup_ps": 620,
+          "hold_ps": -42
+        },
+        {
+          "name": "_2539_/D:rise",
+          "early_ps": 3953,
+          "late_ps": 10616,
+          "setup_ps": 290,
+          "hold_ps": -133
+        },
+        {
+          "name": "_2539_/D:fall",
+          "early_ps": 3231,
+          "late_ps": 10935,
+          "setup_ps": 673,
+          "hold_ps": -121
+        },
+        {
+          "name": "_2540_/D:rise",
+          "early_ps": 3880,
+          "late_ps": 10097,
+          "setup_ps": 74,
+          "hold_ps": 63
+        },
+        {
+          "name": "_2540_/D:fall",
+          "early_ps": 4097,
+          "late_ps": 10753,
+          "setup_ps": 539,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2541_/D:rise",
+          "early_ps": 3923,
+          "late_ps": 10507,
+          "setup_ps": 59,
+          "hold_ps": 76
+        },
+        {
+          "name": "_2541_/D:fall",
+          "early_ps": 4075,
+          "late_ps": 10882,
+          "setup_ps": 533,
+          "hold_ps": 11
+        },
+        {
+          "name": "_2542_/D:rise",
+          "early_ps": 3369,
+          "late_ps": 11442,
+          "setup_ps": 137,
+          "hold_ps": 4
+        },
+        {
+          "name": "_2542_/D:fall",
+          "early_ps": 3439,
+          "late_ps": 11400,
+          "setup_ps": 555,
+          "hold_ps": 18
+        },
+        {
+          "name": "_2543_/D:rise",
+          "early_ps": 4360,
+          "late_ps": 11596,
+          "setup_ps": 67,
+          "hold_ps": 70
+        },
+        {
+          "name": "_2543_/D:fall",
+          "early_ps": 4085,
+          "late_ps": 12071,
+          "setup_ps": 636,
+          "hold_ps": -85
+        },
+        {
+          "name": "_2544_/D:rise",
+          "early_ps": 2475,
+          "late_ps": 7007,
+          "setup_ps": 285,
+          "hold_ps": 37
+        },
+        {
+          "name": "_2544_/D:fall",
+          "early_ps": 2284,
+          "late_ps": 6691,
+          "setup_ps": 582,
+          "hold_ps": -23
+        },
+        {
+          "name": "_2545_/D:rise",
+          "early_ps": 4177,
+          "late_ps": 10188,
+          "setup_ps": 644,
+          "hold_ps": -408
+        },
+        {
+          "name": "_2545_/D:fall",
+          "early_ps": 3250,
+          "late_ps": 9155,
+          "setup_ps": 703,
+          "hold_ps": -72
+        },
+        {
+          "name": "_2546_/D:rise",
+          "early_ps": 4349,
+          "late_ps": 11790,
+          "setup_ps": 338,
+          "hold_ps": -177
+        },
+        {
+          "name": "_2546_/D:fall",
+          "early_ps": 4376,
+          "late_ps": 12223,
+          "setup_ps": 726,
+          "hold_ps": -165
+        },
+        {
+          "name": "_2547_/D:rise",
+          "early_ps": 5034,
+          "late_ps": 16361,
+          "setup_ps": 859,
+          "hold_ps": -166
+        },
+        {
+          "name": "_2547_/D:fall",
+          "early_ps": 4628,
+          "late_ps": 15160,
+          "setup_ps": 727,
+          "hold_ps": -162
+        },
+        {
+          "name": "_2548_/D:rise",
+          "early_ps": 5253,
+          "late_ps": 17216,
+          "setup_ps": 618,
+          "hold_ps": -81
+        },
+        {
+          "name": "_2548_/D:fall",
+          "early_ps": 4947,
+          "late_ps": 16374,
+          "setup_ps": 665,
+          "hold_ps": -100
+        },
+        {
+          "name": "_2549_/D:rise",
+          "early_ps": 6136,
+          "late_ps": 17416,
+          "setup_ps": 751,
+          "hold_ps": -159
+        },
+        {
+          "name": "_2549_/D:fall",
+          "early_ps": 5060,
+          "late_ps": 14412,
+          "setup_ps": 779,
+          "hold_ps": -200
+        },
+        {
+          "name": "_2566_/D:rise",
+          "early_ps": 1545,
+          "late_ps": 1546,
+          "setup_ps": 66,
+          "hold_ps": 70
+        },
+        {
+          "name": "_2566_/D:fall",
+          "early_ps": 1267,
+          "late_ps": 1268,
+          "setup_ps": 524,
+          "hold_ps": 16
+        },
+        {
+          "name": "_2567_/D:rise",
+          "early_ps": 1548,
+          "late_ps": 1549,
+          "setup_ps": 40,
+          "hold_ps": 93
+        },
+        {
+          "name": "_2567_/D:fall",
+          "early_ps": 1295,
+          "late_ps": 1296,
+          "setup_ps": 510,
+          "hold_ps": 29
+        },
+        {
+          "name": "_2568_/D:rise",
+          "early_ps": 1527,
+          "late_ps": 1528,
+          "setup_ps": 64,
+          "hold_ps": 70
+        },
+        {
+          "name": "_2568_/D:fall",
+          "early_ps": 1267,
+          "late_ps": 1268,
+          "setup_ps": 539,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2569_/D:rise",
+          "early_ps": 1541,
+          "late_ps": 1542,
+          "setup_ps": 71,
+          "hold_ps": 64
+        },
+        {
+          "name": "_2569_/D:fall",
+          "early_ps": 1274,
+          "late_ps": 1275,
+          "setup_ps": 541,
+          "hold_ps": 2
+        },
+        {
+          "name": "_2570_/D:rise",
+          "early_ps": 1845,
+          "late_ps": 6296,
+          "setup_ps": 168,
+          "hold_ps": -2
+        },
+        {
+          "name": "_2570_/D:fall",
+          "early_ps": 1914,
+          "late_ps": 5938,
+          "setup_ps": 632,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2571_/D:rise",
+          "early_ps": 2176,
+          "late_ps": 6828,
+          "setup_ps": 203,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2571_/D:fall",
+          "early_ps": 1836,
+          "late_ps": 6921,
+          "setup_ps": 566,
+          "hold_ps": -15
+        },
+        {
+          "name": "_2572_/D:rise",
+          "early_ps": 2799,
+          "late_ps": 9611,
+          "setup_ps": 189,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2572_/D:fall",
+          "early_ps": 2482,
+          "late_ps": 9725,
+          "setup_ps": 563,
+          "hold_ps": -16
+        },
+        {
+          "name": "_2573_/D:rise",
+          "early_ps": 3408,
+          "late_ps": 10421,
+          "setup_ps": 43,
+          "hold_ps": 94
+        },
+        {
+          "name": "_2573_/D:fall",
+          "early_ps": 3643,
+          "late_ps": 11109,
+          "setup_ps": 499,
+          "hold_ps": 38
+        },
+        {
+          "name": "_2574_/D:rise",
+          "early_ps": 3392,
+          "late_ps": 11024,
+          "setup_ps": 109,
+          "hold_ps": 32
+        },
+        {
+          "name": "_2574_/D:fall",
+          "early_ps": 3401,
+          "late_ps": 11116,
+          "setup_ps": 525,
+          "hold_ps": 48
+        },
+        {
+          "name": "_2575_/D:rise",
+          "early_ps": 2921,
+          "late_ps": 11282,
+          "setup_ps": 33,
+          "hold_ps": 103
+        },
+        {
+          "name": "_2575_/D:fall",
+          "early_ps": 2901,
+          "late_ps": 11532,
+          "setup_ps": 540,
+          "hold_ps": -1
+        },
+        {
+          "name": "_2576_/D:rise",
+          "early_ps": 3431,
+          "late_ps": 10197,
+          "setup_ps": 268,
+          "hold_ps": 57
+        },
+        {
+          "name": "_2576_/D:fall",
+          "early_ps": 3239,
+          "late_ps": 9879,
+          "setup_ps": 566,
+          "hold_ps": 4
+        },
+        {
+          "name": "_2577_/D:rise",
+          "early_ps": 4057,
+          "late_ps": 10814,
+          "setup_ps": 107,
+          "hold_ps": 33
+        },
+        {
+          "name": "_2577_/D:fall",
+          "early_ps": 4125,
+          "late_ps": 11256,
+          "setup_ps": 546,
+          "hold_ps": -4
+        },
+        {
+          "name": "_2578_/D:rise",
+          "early_ps": 3497,
+          "late_ps": 11832,
+          "setup_ps": 160,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2578_/D:fall",
+          "early_ps": 3508,
+          "late_ps": 11744,
+          "setup_ps": 533,
+          "hold_ps": 35
+        },
+        {
+          "name": "_2579_/D:rise",
+          "early_ps": 4502,
+          "late_ps": 12034,
+          "setup_ps": 105,
+          "hold_ps": 36
+        },
+        {
+          "name": "_2579_/D:fall",
+          "early_ps": 4172,
+          "late_ps": 11554,
+          "setup_ps": 640,
+          "hold_ps": -93
+        },
+        {
+          "name": "_2580_/D:rise",
+          "early_ps": 3345,
+          "late_ps": 10644,
+          "setup_ps": 24,
+          "hold_ps": 114
+        },
+        {
+          "name": "_2580_/D:fall",
+          "early_ps": 3617,
+          "late_ps": 11275,
+          "setup_ps": 529,
+          "hold_ps": 11
+        },
+        {
+          "name": "_2581_/D:rise",
+          "early_ps": 4043,
+          "late_ps": 12123,
+          "setup_ps": 148,
+          "hold_ps": 98
+        },
+        {
+          "name": "_2581_/D:fall",
+          "early_ps": 3889,
+          "late_ps": 11978,
+          "setup_ps": 513,
+          "hold_ps": 30
+        },
+        {
+          "name": "_2582_/D:rise",
+          "early_ps": 3187,
+          "late_ps": 12649,
+          "setup_ps": 175,
+          "hold_ps": 99
+        },
+        {
+          "name": "_2582_/D:fall",
+          "early_ps": 2983,
+          "late_ps": 12472,
+          "setup_ps": 500,
+          "hold_ps": 40
+        },
+        {
+          "name": "_2583_/D:rise",
+          "early_ps": 3296,
+          "late_ps": 13032,
+          "setup_ps": 41,
+          "hold_ps": 98
+        },
+        {
+          "name": "_2583_/D:fall",
+          "early_ps": 2493,
+          "late_ps": 10517,
+          "setup_ps": 519,
+          "hold_ps": 30
+        },
+        {
+          "name": "_2584_/D:rise",
+          "early_ps": 3776,
+          "late_ps": 9411,
+          "setup_ps": 273,
+          "hold_ps": -92
+        },
+        {
+          "name": "_2584_/D:fall",
+          "early_ps": 3634,
+          "late_ps": 9340,
+          "setup_ps": 626,
+          "hold_ps": -24
+        },
+        {
+          "name": "_2585_/D:rise",
+          "early_ps": 4150,
+          "late_ps": 10062,
+          "setup_ps": 224,
+          "hold_ps": -76
+        },
+        {
+          "name": "_2585_/D:fall",
+          "early_ps": 4143,
+          "late_ps": 9862,
+          "setup_ps": 629,
+          "hold_ps": -76
+        },
+        {
+          "name": "_2586_/D:rise",
+          "early_ps": 3810,
+          "late_ps": 10680,
+          "setup_ps": 270,
+          "hold_ps": -116
+        },
+        {
+          "name": "_2586_/D:fall",
+          "early_ps": 3666,
+          "late_ps": 10532,
+          "setup_ps": 573,
+          "hold_ps": -6
+        },
+        {
+          "name": "_2587_/D:rise",
+          "early_ps": 4496,
+          "late_ps": 10539,
+          "setup_ps": 188,
+          "hold_ps": -41
+        },
+        {
+          "name": "_2587_/D:fall",
+          "early_ps": 4213,
+          "late_ps": 11915,
+          "setup_ps": 705,
+          "hold_ps": -149
+        },
+        {
+          "name": "_2588_/D:rise",
+          "early_ps": 3710,
+          "late_ps": 9848,
+          "setup_ps": 174,
+          "hold_ps": -10
+        },
+        {
+          "name": "_2588_/D:fall",
+          "early_ps": 3869,
+          "late_ps": 9964,
+          "setup_ps": 598,
+          "hold_ps": -22
+        },
+        {
+          "name": "_2589_/D:rise",
+          "early_ps": 4220,
+          "late_ps": 11103,
+          "setup_ps": 228,
+          "hold_ps": 49
+        },
+        {
+          "name": "_2589_/D:fall",
+          "early_ps": 4010,
+          "late_ps": 10932,
+          "setup_ps": 596,
+          "hold_ps": -20
+        },
+        {
+          "name": "_2590_/D:rise",
+          "early_ps": 3135,
+          "late_ps": 11579,
+          "setup_ps": 252,
+          "hold_ps": 74
+        },
+        {
+          "name": "_2590_/D:fall",
+          "early_ps": 2856,
+          "late_ps": 11260,
+          "setup_ps": 541,
+          "hold_ps": 23
+        },
+        {
+          "name": "_2591_/D:rise",
+          "early_ps": 3321,
+          "late_ps": 10596,
+          "setup_ps": 213,
+          "hold_ps": 49
+        },
+        {
+          "name": "_2591_/D:fall",
+          "early_ps": 2438,
+          "late_ps": 11539,
+          "setup_ps": 571,
+          "hold_ps": -19
+        },
+        {
+          "name": "_2592_/D:rise",
+          "early_ps": 2558,
+          "late_ps": 7472,
+          "setup_ps": 174,
+          "hold_ps": 79
+        },
+        {
+          "name": "_2592_/D:fall",
+          "early_ps": 2402,
+          "late_ps": 7313,
+          "setup_ps": 549,
+          "hold_ps": 11
+        },
+        {
+          "name": "_2593_/D:rise",
+          "early_ps": 3387,
+          "late_ps": 9524,
+          "setup_ps": 169,
+          "hold_ps": -2
+        },
+        {
+          "name": "_2593_/D:fall",
+          "early_ps": 3088,
+          "late_ps": 9157,
+          "setup_ps": 586,
+          "hold_ps": -1
+        },
+        {
+          "name": "_2594_/D:rise",
+          "early_ps": 4215,
+          "late_ps": 11516,
+          "setup_ps": 91,
+          "hold_ps": 52
+        },
+        {
+          "name": "_2594_/D:fall",
+          "early_ps": 4451,
+          "late_ps": 12158,
+          "setup_ps": 594,
+          "hold_ps": -45
+        },
+        {
+          "name": "_2595_/D:rise",
+          "early_ps": 5070,
+          "late_ps": 15701,
+          "setup_ps": 450,
+          "hold_ps": -32
+        },
+        {
+          "name": "_2595_/D:fall",
+          "early_ps": 4517,
+          "late_ps": 15139,
+          "setup_ps": 637,
+          "hold_ps": -76
+        },
+        {
+          "name": "_2596_/D:rise",
+          "early_ps": 5029,
+          "late_ps": 16737,
+          "setup_ps": 337,
+          "hold_ps": 10
+        },
+        {
+          "name": "_2596_/D:fall",
+          "early_ps": 4825,
+          "late_ps": 16367,
+          "setup_ps": 613,
+          "hold_ps": -44
+        },
+        {
+          "name": "_2597_/D:rise",
+          "early_ps": 6285,
+          "late_ps": 16942,
+          "setup_ps": 465,
+          "hold_ps": -55
+        },
+        {
+          "name": "_2597_/D:fall",
+          "early_ps": 4898,
+          "late_ps": 14258,
+          "setup_ps": 680,
+          "hold_ps": -112
+        },
+        {
+          "name": "_2598_/D:rise",
+          "early_ps": 1565,
+          "late_ps": 1566,
+          "setup_ps": 54,
+          "hold_ps": 80
+        },
+        {
+          "name": "_2598_/D:fall",
+          "early_ps": 1299,
+          "late_ps": 1300,
+          "setup_ps": 519,
+          "hold_ps": 21
+        },
+        {
+          "name": "_2599_/D:rise",
+          "early_ps": 1553,
+          "late_ps": 1554,
+          "setup_ps": 49,
+          "hold_ps": 85
+        },
+        {
+          "name": "_2599_/D:fall",
+          "early_ps": 1293,
+          "late_ps": 1294,
+          "setup_ps": 517,
+          "hold_ps": 23
+        },
+        {
+          "name": "_2600_/D:rise",
+          "early_ps": 1547,
+          "late_ps": 1548,
+          "setup_ps": 46,
+          "hold_ps": 87
+        },
+        {
+          "name": "_2600_/D:fall",
+          "early_ps": 1291,
+          "late_ps": 1292,
+          "setup_ps": 516,
+          "hold_ps": 23
+        },
+        {
+          "name": "_2601_/D:rise",
+          "early_ps": 1520,
+          "late_ps": 1521,
+          "setup_ps": 78,
+          "hold_ps": 56
+        },
+        {
+          "name": "_2601_/D:fall",
+          "early_ps": 1255,
+          "late_ps": 1256,
+          "setup_ps": 554,
+          "hold_ps": -8
+        },
+        {
+          "name": "_2602_/D:rise",
+          "early_ps": 1968,
+          "late_ps": 6248,
+          "setup_ps": 255,
+          "hold_ps": -79
+        },
+        {
+          "name": "_2602_/D:fall",
+          "early_ps": 1917,
+          "late_ps": 5804,
+          "setup_ps": 657,
+          "hold_ps": -41
+        },
+        {
+          "name": "_2603_/D:rise",
+          "early_ps": 2085,
+          "late_ps": 7024,
+          "setup_ps": 142,
+          "hold_ps": 20
+        },
+        {
+          "name": "_2603_/D:fall",
+          "early_ps": 1828,
+          "late_ps": 7203,
+          "setup_ps": 544,
+          "hold_ps": 5
+        },
+        {
+          "name": "_2604_/D:rise",
+          "early_ps": 2803,
+          "late_ps": 9907,
+          "setup_ps": 172,
+          "hold_ps": -1
+        },
+        {
+          "name": "_2604_/D:fall",
+          "early_ps": 2508,
+          "late_ps": 10045,
+          "setup_ps": 550,
+          "hold_ps": -5
+        },
+        {
+          "name": "_2605_/D:rise",
+          "early_ps": 3477,
+          "late_ps": 10964,
+          "setup_ps": 89,
+          "hold_ps": 49
+        },
+        {
+          "name": "_2605_/D:fall",
+          "early_ps": 3739,
+          "late_ps": 11418,
+          "setup_ps": 554,
+          "hold_ps": -7
+        },
+        {
+          "name": "_2606_/D:rise",
+          "early_ps": 3449,
+          "late_ps": 11593,
+          "setup_ps": 127,
+          "hold_ps": 13
+        },
+        {
+          "name": "_2606_/D:fall",
+          "early_ps": 3471,
+          "late_ps": 11629,
+          "setup_ps": 558,
+          "hold_ps": 18
+        },
+        {
+          "name": "_2607_/D:rise",
+          "early_ps": 3020,
+          "late_ps": 11833,
+          "setup_ps": 79,
+          "hold_ps": 58
+        },
+        {
+          "name": "_2607_/D:fall",
+          "early_ps": 2876,
+          "late_ps": 12053,
+          "setup_ps": 592,
+          "hold_ps": -45
+        },
+        {
+          "name": "_2608_/D:rise",
+          "early_ps": 3654,
+          "late_ps": 10917,
+          "setup_ps": 542,
+          "hold_ps": -60
+        },
+        {
+          "name": "_2608_/D:fall",
+          "early_ps": 3375,
+          "late_ps": 10206,
+          "setup_ps": 665,
+          "hold_ps": -91
+        },
+        {
+          "name": "_2609_/D:rise",
+          "early_ps": 4364,
+          "late_ps": 11295,
+          "setup_ps": 252,
+          "hold_ps": -101
+        },
+        {
+          "name": "_2609_/D:fall",
+          "early_ps": 4308,
+          "late_ps": 11619,
+          "setup_ps": 639,
+          "hold_ps": -85
+        },
+        {
+          "name": "_2610_/D:rise",
+          "early_ps": 4168,
+          "late_ps": 12634,
+          "setup_ps": 468,
+          "hold_ps": -296
+        },
+        {
+          "name": "_2610_/D:fall",
+          "early_ps": 3738,
+          "late_ps": 12048,
+          "setup_ps": 618,
+          "hold_ps": -50
+        },
+        {
+          "name": "_2611_/D:rise",
+          "early_ps": 4696,
+          "late_ps": 12407,
+          "setup_ps": 228,
+          "hold_ps": -77
+        },
+        {
+          "name": "_2611_/D:fall",
+          "early_ps": 4358,
+          "late_ps": 11980,
+          "setup_ps": 715,
+          "hold_ps": -159
+        },
+        {
+          "name": "_2612_/D:rise",
+          "early_ps": 3725,
+          "late_ps": 10818,
+          "setup_ps": 78,
+          "hold_ps": 61
+        },
+        {
+          "name": "_2612_/D:fall",
+          "early_ps": 3981,
+          "late_ps": 11446,
+          "setup_ps": 603,
+          "hold_ps": -50
+        },
+        {
+          "name": "_2613_/D:rise",
+          "early_ps": 4369,
+          "late_ps": 12264,
+          "setup_ps": 200,
+          "hold_ps": 58
+        },
+        {
+          "name": "_2613_/D:fall",
+          "early_ps": 4201,
+          "late_ps": 12095,
+          "setup_ps": 566,
+          "hold_ps": -14
+        },
+        {
+          "name": "_2614_/D:rise",
+          "early_ps": 3362,
+          "late_ps": 12864,
+          "setup_ps": 274,
+          "hold_ps": 34
+        },
+        {
+          "name": "_2614_/D:fall",
+          "early_ps": 3082,
+          "late_ps": 12672,
+          "setup_ps": 583,
+          "hold_ps": -29
+        },
+        {
+          "name": "_2615_/D:rise",
+          "early_ps": 3468,
+          "late_ps": 13237,
+          "setup_ps": 132,
+          "hold_ps": 12
+        },
+        {
+          "name": "_2615_/D:fall",
+          "early_ps": 2606,
+          "late_ps": 10591,
+          "setup_ps": 606,
+          "hold_ps": -52
+        },
+        {
+          "name": "_2616_/D:rise",
+          "early_ps": 3663,
+          "late_ps": 9177,
+          "setup_ps": 227,
+          "hold_ps": -55
+        },
+        {
+          "name": "_2616_/D:fall",
+          "early_ps": 3673,
+          "late_ps": 9105,
+          "setup_ps": 637,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2617_/D:rise",
+          "early_ps": 4236,
+          "late_ps": 10427,
+          "setup_ps": 282,
+          "hold_ps": 28
+        },
+        {
+          "name": "_2617_/D:fall",
+          "early_ps": 4010,
+          "late_ps": 10140,
+          "setup_ps": 617,
+          "hold_ps": -36
+        },
+        {
+          "name": "_2618_/D:rise",
+          "early_ps": 3187,
+          "late_ps": 10941,
+          "setup_ps": 335,
+          "hold_ps": 11
+        },
+        {
+          "name": "_2618_/D:fall",
+          "early_ps": 2872,
+          "late_ps": 10578,
+          "setup_ps": 632,
+          "hold_ps": -47
+        },
+        {
+          "name": "_2619_/D:rise",
+          "early_ps": 3712,
+          "late_ps": 10507,
+          "setup_ps": 139,
+          "hold_ps": 1
+        },
+        {
+          "name": "_2619_/D:fall",
+          "early_ps": 3150,
+          "late_ps": 11105,
+          "setup_ps": 625,
+          "hold_ps": -73
+        },
+        {
+          "name": "_2620_/D:rise",
+          "early_ps": 3754,
+          "late_ps": 9600,
+          "setup_ps": 182,
+          "hold_ps": -13
+        },
+        {
+          "name": "_2620_/D:fall",
+          "early_ps": 3781,
+          "late_ps": 9713,
+          "setup_ps": 624,
+          "hold_ps": -26
+        },
+        {
+          "name": "_2621_/D:rise",
+          "early_ps": 3896,
+          "late_ps": 10151,
+          "setup_ps": 71,
+          "hold_ps": 64
+        },
+        {
+          "name": "_2621_/D:fall",
+          "early_ps": 4001,
+          "late_ps": 10121,
+          "setup_ps": 547,
+          "hold_ps": -1
+        },
+        {
+          "name": "_2622_/D:rise",
+          "early_ps": 3581,
+          "late_ps": 10360,
+          "setup_ps": 118,
+          "hold_ps": 22
+        },
+        {
+          "name": "_2622_/D:fall",
+          "early_ps": 3462,
+          "late_ps": 10369,
+          "setup_ps": 546,
+          "hold_ps": 26
+        },
+        {
+          "name": "_2623_/D:rise",
+          "early_ps": 3664,
+          "late_ps": 10523,
+          "setup_ps": 57,
+          "hold_ps": 78
+        },
+        {
+          "name": "_2623_/D:fall",
+          "early_ps": 4055,
+          "late_ps": 11681,
+          "setup_ps": 627,
+          "hold_ps": -78
+        }
+      ]
+    }
+  ]
+}

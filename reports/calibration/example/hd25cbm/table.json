@@ -1,0 +1,151 @@
+{
+  "feasible": true,
+  "errors": [],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [
+    {
+      "lo": 0,
+      "hi": 0,
+      "clk_code": 3,
+      "tag": "ss",
+      "corner": "ss_n40C_1v40",
+      "period_ps": 3300,
+      "reference_margin_ps": 998
+    },
+    {
+      "lo": 1,
+      "hi": 1,
+      "clk_code": 2,
+      "tag": "tt",
+      "corner": "tt_025C_1v80",
+      "period_ps": 900,
+      "reference_margin_ps": 1824
+    },
+    {
+      "lo": 3,
+      "hi": 3,
+      "clk_code": 1,
+      "tag": "ff",
+      "corner": "ff_n40C_1v95",
+      "period_ps": 500,
+      "reference_margin_ps": 1909
+    }
+  ],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 734,
+      "max_period_ps": 967,
+      "pulse_min_period_ps": 659,
+      "directional_min_period_ps": 630,
+      "rejected_by": null,
+      "candidates": 2,
+      "point": {
+        "period_ps": 900,
+        "short_ps": 894,
+        "long_ps": 906,
+        "short_half_ps": 444,
+        "period_margin_ps": 61,
+        "checks": {
+          "setup": {
+            "corner": "tt_025C_1v80",
+            "node": "_36_/D:fall",
+            "slack_ps": 321
+          },
+          "hold": {
+            "corner": "tt_025C_1v80",
+            "node": "_38_/D:rise",
+            "slack_ps": 61
+          },
+          "internal": {
+            "corner": "tt_025C_1v80",
+            "node": "wp_delay_4_0/X",
+            "slack_ps": 505
+          }
+        }
+      }
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 462,
+      "max_period_ps": 587,
+      "pulse_min_period_ps": 409,
+      "directional_min_period_ps": 406,
+      "rejected_by": null,
+      "candidates": 1,
+      "point": {
+        "period_ps": 500,
+        "short_ps": 494,
+        "long_ps": 506,
+        "short_half_ps": 244,
+        "period_margin_ps": 32,
+        "checks": {
+          "setup": {
+            "corner": "ff_n40C_1v95",
+            "node": "_36_/D:fall",
+            "slack_ps": 65
+          },
+          "hold": {
+            "corner": "ff_n40C_1v95",
+            "node": "_38_/D:rise",
+            "slack_ps": 81
+          },
+          "internal": {
+            "corner": "ff_n40C_1v95",
+            "node": "wp_delay_4_0/X",
+            "slack_ps": 233
+          }
+        }
+      }
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 3259,
+      "max_period_ps": 3347,
+      "pulse_min_period_ps": 2735,
+      "directional_min_period_ps": 3163,
+      "rejected_by": null,
+      "candidates": 1,
+      "point": {
+        "period_ps": 3300,
+        "short_ps": 3291,
+        "long_ps": 3309,
+        "short_half_ps": 1643,
+        "period_margin_ps": 32,
+        "checks": {
+          "setup": {
+            "corner": "ss_n40C_1v40",
+            "node": "_36_/D:fall",
+            "slack_ps": 65
+          },
+          "hold": {
+            "corner": "ss_n40C_1v40",
+            "node": "_38_/D:rise",
+            "slack_ps": 38
+          },
+          "internal": {
+            "corner": "ss_n40C_1v40",
+            "node": "wp_delay_4_0/X",
+            "slack_ps": 1011
+          }
+        }
+      }
+    }
+  },
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "26e5f00ff295e2f5a6aa21e7634c19862a7fa48631b70378af4183ceff9202c0",
+    "summary.json": "c15e801a153cd29f6302320d87fb741aa0e1ceef92e43dcf54f71f5054584529",
+    "routed.v": "a2953d1aa79d5e299c87fd19c0aac441891d04bb5070e42ec003fe964418a3ab",
+    "directional.json": "2100112c8760dff32643e89dd1ed82e48d95b1712eb6e3abb2c10cae4462ca97",
+    "tt.sdf": "a60215f054f5d1e8628bb011f863576b34f9d69e4b89f757cb6adb65b803418f",
+    "ff.sdf": "b766a2622394f1de7bacea8eb4a4e14409b54d210082b2c9909c8de64f650940",
+    "ss.sdf": "d369897e1d066f74897addc2d9827eed77976453f5d76d3ab9384a17da3838b9",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b"
+  }
+}

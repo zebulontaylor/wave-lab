@@ -1,0 +1,102 @@
+{
+  "feasible": false,
+  "errors": [
+    "ss: directional_pulse"
+  ],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 3092,
+      "max_period_ps": 3666,
+      "pulse_min_period_ps": 1186,
+      "directional_min_period_ps": 2960,
+      "rejected_by": null,
+      "candidates": 5,
+      "point": {
+        "period_ps": 3400,
+        "short_ps": 3391,
+        "long_ps": 3409,
+        "short_half_ps": 1693,
+        "period_margin_ps": 257,
+        "checks": {
+          "setup": {
+            "corner": "tt_025C_1v80",
+            "node": "d01_510_/D:fall",
+            "slack_ps": 599
+          },
+          "hold": {
+            "corner": "tt_025C_1v80",
+            "node": "d01_509_/D:rise",
+            "slack_ps": 257
+          },
+          "internal": {
+            "corner": "tt_025C_1v80",
+            "node": "wp_delay_160_1/X",
+            "slack_ps": 945
+          }
+        }
+      }
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 1980,
+      "max_period_ps": 2358,
+      "pulse_min_period_ps": 835,
+      "directional_min_period_ps": 1876,
+      "rejected_by": null,
+      "candidates": 4,
+      "point": {
+        "period_ps": 2200,
+        "short_ps": 2192,
+        "long_ps": 2208,
+        "short_half_ps": 1093,
+        "period_margin_ps": 150,
+        "checks": {
+          "setup": {
+            "corner": "ff_n40C_1v95",
+            "node": "d01_511_/D:rise",
+            "slack_ps": 425
+          },
+          "hold": {
+            "corner": "ff_n40C_1v95",
+            "node": "d10_510_/D:fall",
+            "slack_ps": 150
+          },
+          "internal": {
+            "corner": "ff_n40C_1v95",
+            "node": "wp_delay_161_2/X",
+            "slack_ps": 653
+          }
+        }
+      }
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 14192,
+      "max_period_ps": 13302,
+      "pulse_min_period_ps": 5792,
+      "directional_min_period_ps": 14192,
+      "rejected_by": "directional_pulse",
+      "candidates": 0,
+      "point": null
+    }
+  },
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "8420b97e8024c3cb13365685e9556e1a76fe55dfed15b1427ce488302d3f8c75",
+    "summary.json": "c091742863c4584e5fb0a8b39c014f9121a6210bfaf535ed3e5cbdbc8e0e99e4",
+    "routed.v": "0f038b94e81f721cbcc910fb7cc0fa65a14967bbf5c8b489ced6b5b6a9b4468a",
+    "directional.json": "6cbc39d9b1168e3e5e304eba660a533064e16cc8e4026c5ceb2551b1a6e15c9f",
+    "tt.sdf": "8ca45f232f3fb7d41ee07e395bbdbbee00b0b47d632b223ed745400f14834049",
+    "ff.sdf": "14f899f1fe4ffc6844d20d34c8b6f512c10ab9aba69f1be528d7fb8758a1c70d",
+    "ss.sdf": "ffbe1c9d34a0172e818d79e9d056e90cfa8037eb8ca32b614ce87d1724500a83",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b"
+  }
+}

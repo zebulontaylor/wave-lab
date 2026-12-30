@@ -1,0 +1,212 @@
+{
+  "ss_12900": {
+    "period_ps": 12900,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 6438739,
+        "wire_fs": 67,
+        "setup_slack_fs": 12222522,
+        "hold_slack_fs": -672
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 6549080,
+        "wire_fs": 416,
+        "setup_slack_fs": 12901813,
+        "hold_slack_fs": -211231
+      }
+    },
+    "passed": false,
+    "corner": "ss",
+    "raw_sdf_sha256": "504e2b8f1400a32482881b3fe3006a702180e870bb54ef4f89936f87542b57ef",
+    "sdf_sha256": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f"
+  },
+  "tt_3300": {
+    "period_ps": 3300,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 1612726,
+        "wire_fs": 72,
+        "setup_slack_fs": 3152085,
+        "hold_slack_fs": 29409
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 1641663,
+        "wire_fs": 431,
+        "setup_slack_fs": 3226286,
+        "hold_slack_fs": -10014
+      }
+    },
+    "passed": false,
+    "corner": "tt",
+    "raw_sdf_sha256": "a36413931f7c5612d0bdef17973a40b8a69419a5a757bd6880fac95c75c4ad00",
+    "sdf_sha256": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613"
+  },
+  "ff_2100": {
+    "period_ps": 2100,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 1060393,
+        "wire_fs": 74,
+        "setup_slack_fs": 2022066,
+        "hold_slack_fs": -17319
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 1081559,
+        "wire_fs": 431,
+        "setup_slack_fs": 2072292,
+        "hold_slack_fs": -44936
+      }
+    },
+    "passed": false,
+    "corner": "ff",
+    "raw_sdf_sha256": "b3f8ee61d692722193fbae5f60a7a06985de4af5c6fd5d9bde24b3916ae82f00",
+    "sdf_sha256": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650"
+  },
+  "ff_2220": {
+    "period_ps": 2220,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 1060393,
+        "wire_fs": 74,
+        "setup_slack_fs": 2082066,
+        "hold_slack_fs": 42681
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 1081559,
+        "wire_fs": 431,
+        "setup_slack_fs": 2132292,
+        "hold_slack_fs": 15064
+      }
+    },
+    "passed": true,
+    "corner": "ff",
+    "raw_sdf_sha256": "b3f8ee61d692722193fbae5f60a7a06985de4af5c6fd5d9bde24b3916ae82f00",
+    "sdf_sha256": "33611789049a4a365e613127beb790d5fca8629c24490200881e0c8e38957650"
+  },
+  "ss_13330": {
+    "period_ps": 13330,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 6438739,
+        "wire_fs": 67,
+        "setup_slack_fs": 12436522,
+        "hold_slack_fs": 214328
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 6549080,
+        "wire_fs": 416,
+        "setup_slack_fs": 13115813,
+        "hold_slack_fs": 3769
+      }
+    },
+    "passed": true,
+    "corner": "ss",
+    "raw_sdf_sha256": "504e2b8f1400a32482881b3fe3006a702180e870bb54ef4f89936f87542b57ef",
+    "sdf_sha256": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f"
+  },
+  "tt_3500": {
+    "period_ps": 3500,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 1612726,
+        "wire_fs": 72,
+        "setup_slack_fs": 3252085,
+        "hold_slack_fs": 129409
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 1641663,
+        "wire_fs": 431,
+        "setup_slack_fs": 3326286,
+        "hold_slack_fs": 89986
+      }
+    },
+    "passed": true,
+    "corner": "tt",
+    "raw_sdf_sha256": "a36413931f7c5612d0bdef17973a40b8a69419a5a757bd6880fac95c75c4ad00",
+    "sdf_sha256": "997972aa2b0ef483b6ed4ab60ec557477061f60457bc43c8bedc2ccbb6bba613"
+  },
+  "ss_13300": {
+    "period_ps": 13300,
+    "launch_bits": 64,
+    "checked_edges": 128,
+    "uncertainty_ps": 20,
+    "jitter_ps": 5,
+    "drift_ppm": 1000,
+    "worst": {
+      "setup": {
+        "pin": "d00_153_/D",
+        "edge": "negedge",
+        "skew_fs": 6438739,
+        "wire_fs": 67,
+        "setup_slack_fs": 12421522,
+        "hold_slack_fs": 199328
+      },
+      "hold": {
+        "pin": "d00_67_/D",
+        "edge": "posedge",
+        "skew_fs": 6549080,
+        "wire_fs": 416,
+        "setup_slack_fs": 13100813,
+        "hold_slack_fs": -11231
+      }
+    },
+    "passed": false,
+    "corner": "ss",
+    "raw_sdf_sha256": "504e2b8f1400a32482881b3fe3006a702180e870bb54ef4f89936f87542b57ef",
+    "sdf_sha256": "12bb07b6605562654d53c7048530ecc618ac81a569d4ca6f79e918dfe1312f5f"
+  }
+}

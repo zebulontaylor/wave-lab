@@ -1,0 +1,58 @@
+{
+  "feasible": false,
+  "errors": [
+    "tt: directional_pulse",
+    "ff: timing",
+    "ss: timing"
+  ],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 649,
+      "max_period_ps": 612,
+      "pulse_min_period_ps": 673,
+      "directional_min_period_ps": 649,
+      "rejected_by": "directional_pulse",
+      "candidates": 0,
+      "point": null
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 388,
+      "max_period_ps": 373,
+      "pulse_min_period_ps": 419,
+      "directional_min_period_ps": 388,
+      "rejected_by": "timing",
+      "candidates": 0,
+      "point": null
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 3305,
+      "max_period_ps": 2279,
+      "pulse_min_period_ps": 2807,
+      "directional_min_period_ps": 3305,
+      "rejected_by": "timing",
+      "candidates": 0,
+      "point": null
+    }
+  },
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "0ad8f1f3b145e3ed11efd6f6edc04fac47b4617677d2a161a0ee553dac98f91c",
+    "summary.json": "4c5faf4baa01176f9322de22ee72ca01c3e6952583f99d76bf768ff16611b197",
+    "routed.v": "000862eac96346b0d4f5a37fd9f168567da9cad91cff985dc3bd003f3f0b9e1f",
+    "directional.json": "525e2096bf27c9719739b18b764004d2381bf90b586c8984f7506f34ac12e679",
+    "tt.sdf": "70c96a3255294e6cab1878414afd042e46b8cd8793af13b5dc7bdc63ea9bb8e9",
+    "ff.sdf": "85f6221352ca304c7ec1a3f67a869ff4867fa1307eb82044876c0ffb0d580785",
+    "ss.sdf": "e481abd590f5bf58ac3d4aae190e6b563dd48875d6e78f930af709429c27b230",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "top": "dot4compact_wave",
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "output": "sum",
+  "words": 10000,
+  "middles": [],
+  "check_launch_clocks": true,
+  "seed": "0xd1b54a32d192ed03",
+  "launches": [
+    "_173_",
+    "_169_",
+    "_165_",
+    "_161_",
+    "_157_",
+    "_153_",
+    "_149_",
+    "_145_",
+    "_141_",
+    "_137_",
+    "_134_",
+    "_130_",
+    "_126_",
+    "_122_",
+    "_118_",
+    "_114_",
+    "_110_",
+    "_106_",
+    "_102_",
+    "_98_",
+    "_94_",
+    "_90_",
+    "_87_",
+    "_83_",
+    "_79_",
+    "_75_",
+    "_71_",
+    "_67_",
+    "_63_",
+    "_59_",
+    "_55_",
+    "_51_"
+  ],
+  "captures": [
+    "_212_",
+    "_208_",
+    "_204_",
+    "_200_",
+    "_196_",
+    "_192_",
+    "_188_",
+    "_184_",
+    "_180_",
+    "_176_"
+  ],
+  "route": "build/trials/compact_mix1/route/dot4compact_wave",
+  "annotation": {
+    "tt": {
+      "cell_arcs": 937,
+      "conditional_arcs": 456,
+      "wires": 752,
+      "flops": 42,
+      "sdf_sha256": "bd21497c99174a218ee6e7131b0a42866d70ecba91f0517b0641e2014756b279",
+      "raw_sdf_sha256": "15a15dc5658f01bd211817b5ba191702f07df9f6f0fb5f9f788fa1865986f70c"
+    },
+    "ff": {
+      "cell_arcs": 937,
+      "conditional_arcs": 456,
+      "wires": 752,
+      "flops": 42,
+      "sdf_sha256": "a2f5c6783fcead94cc1046d6041130201a34fca3838819caab64c39f7fe05690",
+      "raw_sdf_sha256": "122eb115b71629c1ef6a556e7a6d378833427d679375b3ad3ab325b4ec1536f3"
+    },
+    "ss": {
+      "cell_arcs": 937,
+      "conditional_arcs": 456,
+      "wires": 752,
+      "flops": 42,
+      "sdf_sha256": "c5c35a6c8a676c2c677dfe822c2e67a8d3b44f3cf073537119b8dff5d8dfc64c",
+      "raw_sdf_sha256": "363234f39313a047e5aec915082f45bfa9c81020cd8305a41f9d419ce3b1c306"
+    }
+  },
+  "source_sha256": {
+    "routed.v": "b46e3e00cd3715e31f9c0780cd9339504a454330c62789d8021c75e030e9061a",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "8bc2cce576eb466c0e2ba2b55a74a80197c58649fe34a439f4d630946c898168",
+    "routed.spef": "fdc4cf325fb80f4442a55183b6380ef519ec74b4bbf9e495ade3ea346b6b32df",
+    "timing.json": "25266c60241d77ca709032fa48305cdf92a4af83e14ca80edcddc952ff417183"
+  },
+  "sha256": {
+    "routed.v": "b46e3e00cd3715e31f9c0780cd9339504a454330c62789d8021c75e030e9061a",
+    "cells.v": "e1af3b851e80e52aaa4389c03c5f8cd51a6083cf8bb7c02ea5030412479e4b37",
+    "gate_tb.sv": "92ee88aad38aadae862cc85099175d6b93832f6a676ff2bc18e26bda4a34abc6",
+    "timing.json": "25266c60241d77ca709032fa48305cdf92a4af83e14ca80edcddc952ff417183",
+    "directional.json": "4d02dcb87c49dbfa61c82ec5d8e40037c9c00b6c79a38a09443521d20df8a44b",
+    "table.json": "e5ae5b035c073a47d0d479c0196882cfc4079413ad9776fe7548770f2c016935"
+  }
+}

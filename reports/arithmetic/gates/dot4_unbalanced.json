@@ -1,0 +1,64 @@
+{
+  "layout": "original",
+  "compiler": "Y-2026.03_Full64",
+  "inputs": {
+    "cells.v": "9a70063c659a71eef94c978c29ca981daf2555e6eb05cc8b3e3e4c20df6cee47",
+    "routed.v": "7898049e38d6167f1570e7a2d447ee618289e80585ed8802f85c03c9d4204bd0",
+    "gate_tb.sv": "4a02949002ee84d1734b8ebad07311fa38c1464e35d2a7eab12abf8c4a7b5208",
+    "cases.json": "485f6cdc3e05fa90c1e314665a1535b6ca7e9c75c9fd6563bc3b899541a425cc",
+    "tt.sdf": "8355158b8016eb140b483c43f2338152437eaf444f3952b33b2655c1107749a1",
+    "manifest.json": "7a39252ee3483a636b73497d2b32db816b299aeb7d1c1de8bc2a220f2f88c6ab",
+    "timing.json": "90e8e465f42a42185b71574ce26c455f3b14ff659da69bcb3ce33ae97bb98381"
+  },
+  "evidence": {
+    "summary.log": "28035d41a99fe514af3527ba73d880ccac8557b1d38b7ab9bd3cd27e3e67e4f5",
+    "pin_checks.json": "6f49706984a0a3af3849c0fedb87def9de09f0ed9e27ef1a2844809a86c68187",
+    "version.log": "db22b8aeaaf3daac88d4d259f4e10bc034c65533d1e2a1271ecc35723dc86226",
+    "tt_3963.log": "7b00cf010d9c9df583ca2291ef61451fe412c75142530b690bd80f3d4fd92db9",
+    "tt_3963_bit0_events.log": "1aee058dc901ba676529cbc745d0a8c7e3ab8eaf4cf665fd1d321b1766d9f1e4",
+    "tt_3963_bit1_events.log": "8995e87358d405b09ec04b4e8db9a8766a5b92e69067f9d24743ad0747833db1",
+    "tt_3963_bit2_events.log": "caf5b632bd2b64526577c46dd309dfb459627d1ef07710490f4fe403871602ec",
+    "tt_3963_bit3_events.log": "98a8f5282e3a4f6b51c10814a388a20b190eea9ebc7a71110e760f03aa998244",
+    "tt_3963_bit4_events.log": "052ad8a6d44945c8691f9e82fbc6dc2034babfaa45d9101f217a73c825efb1d4",
+    "tt_3963_bit5_events.log": "31a29437e515e141cc653f31a242883f92dfffe41c2303e7e73e4cd13b3bf73e",
+    "tt_3963_bit6_events.log": "9ceca30b4b83e4fcb9369f3df98c78cbdb3e65f6ca89c8ebb925860b7af8b956",
+    "tt_3963_bit7_events.log": "dc218a6a1eba6fa4d785c465cf8de46422f8a54394043c3e2f86e0beb4387b05",
+    "tt_3963_bit8_events.log": "63ec1159a1b438a2a8223fc86d3d54314f63bc218162f30d3b94d2741ec0d826",
+    "tt_3963_bit9_events.log": "5ee8b9ead7149560ef23674b8eb87e73a100b388b8aaf121e8129161aab2c9de",
+    "tt_3963_stimulus.log": "55f8b43e1bdb9a7cca7ffdfd9c83e2b8d1f63f90220f75932939a696d9056e31",
+    "compile_tt.log": "7958fc4dc3becabc2bbb295226cbccbd5a4f000d78abc6e624a6014fe8b03721"
+  },
+  "cases": {
+    "tt_3963": {
+      "launch": null,
+      "top": "dot4_wave",
+      "expected_latency": 2,
+      "seed": "0xd1b54a32d192ed03",
+      "words": 10000,
+      "sha256": {
+        "manifest.json": "7a39252ee3483a636b73497d2b32db816b299aeb7d1c1de8bc2a220f2f88c6ab",
+        "cases.json": "485f6cdc3e05fa90c1e314665a1535b6ca7e9c75c9fd6563bc3b899541a425cc",
+        "timing.json": "90e8e465f42a42185b71574ce26c455f3b14ff659da69bcb3ce33ae97bb98381"
+      },
+      "passed": false,
+      "first_bad_launch": {
+        "index": 0,
+        "pin": "_554_",
+        "reason": "launch 0: Launch 0 output 2 Q=1 expected=0 on edge 2 at 58339994 fs"
+      },
+      "pins": {},
+      "annotation": {
+        "cell_arcs": 964,
+        "conditional_arcs": 426,
+        "wires": 793,
+        "flops": 42,
+        "sdf_sha256": "8355158b8016eb140b483c43f2338152437eaf444f3952b33b2655c1107749a1"
+      },
+      "errors": [
+        "_554_: launch 0: Launch 0 output 2 Q=1 expected=0 on edge 2 at 58339994 fs",
+        "expected 10000 launches, got 4"
+      ]
+    }
+  },
+  "skipped": []
+}
