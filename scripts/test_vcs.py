@@ -769,7 +769,7 @@ class GateInputsTest(unittest.TestCase):
     def test_trial_stays_in_gate_directory(self):
         script = Path(__file__).with_name("vcs.py")
         for project in ("wave-gate", "wave-elastic", "wave-closedloop", "wave-pvt",
-                        "wave-fec-gate", "wave-int8-gate", "wave-autoclock", "wave-oscillator"):
+                        "wave-fec-gate", "wave-int8-gate", "wave-autoclock", "wave-oscillator", "wave-strobe"):
             for trial in ("../trial", ".", "ss/trial", "/absolute", "'"):
                 with self.subTest(project=project, trial=trial):
                     result = subprocess.run(["python3", script, project, trial, "--sources"],
@@ -880,6 +880,26 @@ class GateVectorsTest(unittest.TestCase):
 
 
 class CalibratedGateTest(unittest.TestCase):
+    def test_strobe_requires_both_macro_annotations_and_the_sensor(self):
+        top = "wave_strobe_tb"
+        log = "".join(f'SDF file: "../gate/trial/{file}"\nAnnotation scope: {top}.{scope}\n'
+                      'MTM selection: "MAXIMUM"\nTotal errors: 0\nTotal warnings: 0\n'
+                      for file, scope in (("tt.sdf", "dut.strobe"), ("tt.sdf", "sweep"),
+                                          ("sensor_tt.sdf", "sensor")))
+        with tempfile.TemporaryDirectory() as root, redirect_stdout(io.StringIO()), \
+                redirect_stderr(io.StringIO()), patch("vcs.run") as runner:
+            folder = Path(root)
+            args = (folder, ["vcs"], top, Path("build/gate/trial"), [("tt", None, None)], False)
+            (folder / "tt_events.log").write_text("events")
+            runner.side_effect = [log, "PASS wave_strobe_tb"]
+            run_gates(*args)
+            self.assertIn("+trace=tt_events.log", runner.call_args.args)
+            for altered in (log.replace("sweep", "dut.strobe"), log.replace("sensor_tt", "sensor_ff"),
+                            log.replace("warnings: 0", "warnings: 1", 1)):
+                runner.side_effect = [altered]
+                with self.assertRaises(SystemExit):
+                    run_gates(*args)
+
     def test_elastic_requires_full_stream_and_annotated_tile(self):
         log = ('SDF file: "../gate/stream/tt.sdf"\nAnnotation scope: elastic_gate_tb.dut\n'
                'MTM selection: "MAXIMUM"\nTotal errors: 0\nTotal warnings: 0\n')

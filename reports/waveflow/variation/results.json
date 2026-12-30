@@ -1,0 +1,623 @@
+{
+  "top": "dot4compact_wave",
+  "plan_sha256": "ee596a6dd1881b66816f4b760c34035d00da63e2264684d38152cb8d7e3aa69a",
+  "programs": {
+    "control": {
+      "settings_sha256": "629f880cd14ba60ab51e95005efd51740720ae6685940ebf50f8d088223abe68",
+      "routed_sha256": "9156a93e891d1d91107353883b8f127602dd66da4e6cf337eb4e6408ebcc1e74",
+      "spef_sha256": "74fc0837f21777a5ce96821d85422c4c888352642ae1a9c01562456f9ec950c9",
+      "area_um2": 3400.0,
+      "delay_cells": 91,
+      "checked_ppm": 0,
+      "reserve_ps": 0,
+      "corners": {
+        "tt": {
+          "period_ps": 2000,
+          "code": 4,
+          "margin_fs": 12993,
+          "sdf_sha256": "4f3e07e87d1d60c49c3b775b279f42bfddfa2773851eafc8e46f40fbbe3abcb0",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              6,
+              55
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              18,
+              102
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              158,
+              662
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              8
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ff": {
+          "period_ps": 1300,
+          "code": 3,
+          "margin_fs": 974,
+          "sdf_sha256": "21ac83d7464873944540fec92067c3823a28747a1cecf2fc3118b651f07c7c53",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              123,
+              378
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              210,
+              938
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              884,
+              1972
+            ],
+            "strobe_hold": [
+              5,
+              5
+            ],
+            "slow_rise": [
+              120,
+              218
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              1
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ss": {
+          "period_ps": 8600,
+          "code": 2,
+          "margin_fs": 25176,
+          "sdf_sha256": "780c90438d034177bcdfe683ac554989ddc8cc485dbcdfb6ebc755e79e128486",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              12,
+              78
+            ],
+            "fast": [
+              18,
+              18
+            ],
+            "setup": [
+              14,
+              93
+            ],
+            "hold": [
+              23,
+              23
+            ],
+            "strobe_setup": [
+              56,
+              333
+            ],
+            "strobe_hold": [
+              158,
+              158
+            ],
+            "slow_rise": [
+              10,
+              37
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "fast": {
+      "settings_sha256": "24e57451196bda0f8684b54cc3660499e8c8459889fdcc056613c6283a26863c",
+      "routed_sha256": "bf02a632f891ff9c76e75a7e12e4b3187f741778120ba3cdc1132d070fbe11d5",
+      "spef_sha256": "b2322bdac49871cb24a78d96c67c3e3929a70a6f54fcf853841275456de99286",
+      "area_um2": 3531.0,
+      "delay_cells": 99,
+      "checked_ppm": 50000,
+      "reserve_ps": 25,
+      "corners": {
+        "tt": {
+          "period_ps": 2440,
+          "code": 4,
+          "margin_fs": 31550,
+          "sdf_sha256": "b3dd72760902fc209855b7b2a9691f5042e7ed76272a7fbfcedfb0aa32b32b0c",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ff": {
+          "period_ps": 1670,
+          "code": 1,
+          "margin_fs": 40210,
+          "sdf_sha256": "f43afce4c2c3c05803f580222aa2c62e71f92a6e4467ab16333d0cf3b06f69ce",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ss": {
+          "period_ps": 10540,
+          "code": 0,
+          "margin_fs": 40112,
+          "sdf_sha256": "dd5be9a3de76ef7de55f9f732b2584ebe5d647c87abd0126b2bd55b075233172",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "reserve": {
+      "settings_sha256": "2aa0ea72d1621d73d77f94c25b0919a392dafea8307f3b81b6d9581005556038",
+      "routed_sha256": "bf02a632f891ff9c76e75a7e12e4b3187f741778120ba3cdc1132d070fbe11d5",
+      "spef_sha256": "b2322bdac49871cb24a78d96c67c3e3929a70a6f54fcf853841275456de99286",
+      "area_um2": 3531.0,
+      "delay_cells": 99,
+      "checked_ppm": 50000,
+      "reserve_ps": 50,
+      "corners": {
+        "tt": {
+          "period_ps": 2450,
+          "code": 4,
+          "margin_fs": 51550,
+          "sdf_sha256": "b3dd72760902fc209855b7b2a9691f5042e7ed76272a7fbfcedfb0aa32b32b0c",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ff": {
+          "period_ps": 1710,
+          "code": 0,
+          "margin_fs": 54638,
+          "sdf_sha256": "b2704c78b0ae86f8a4a6b59e041d3f4ea0a400dc6c8ba8678838cee3c21f6a4b",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        },
+        "ss": {
+          "period_ps": 10550,
+          "code": 0,
+          "margin_fs": 60112,
+          "sdf_sha256": "dd5be9a3de76ef7de55f9f732b2584ebe5d647c87abd0126b2bd55b075233172",
+          "vectors_sha256": "b8dce08404b1f4fc7f47e6974bbc78f18432fc15efaa3f2949db7b7487e98257",
+          "words": 10000,
+          "vcs_passed": true,
+          "stress": {
+            "nominal": [
+              0,
+              0
+            ],
+            "slow": [
+              0,
+              0
+            ],
+            "fast": [
+              0,
+              0
+            ],
+            "setup": [
+              0,
+              0
+            ],
+            "hold": [
+              0,
+              0
+            ],
+            "strobe_setup": [
+              0,
+              0
+            ],
+            "strobe_hold": [
+              0,
+              0
+            ],
+            "slow_rise": [
+              0,
+              0
+            ],
+            "slow_fall": [
+              0,
+              0
+            ],
+            "sample_0": [
+              0,
+              0
+            ],
+            "sample_1": [
+              0,
+              0
+            ],
+            "sample_2": [
+              0,
+              0
+            ],
+            "sample_3": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "control_at_50000_ppm": {
+    "ff": {
+      "original_margin_fs": -183564,
+      "best_margin_fs": -23973,
+      "fastest_ps": null
+    },
+    "tt": {
+      "original_margin_fs": -254990,
+      "best_margin_fs": 41591,
+      "fastest_ps": 2350
+    },
+    "ss": {
+      "original_margin_fs": -1208831,
+      "best_margin_fs": -353541,
+      "fastest_ps": null
+    }
+  }
+}

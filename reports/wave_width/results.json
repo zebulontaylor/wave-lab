@@ -1,0 +1,246 @@
+{
+  "csa_tt": {
+    "ngspice": {
+      "transitions": 323,
+      "changed": 129,
+      "early_fs": 902500,
+      "late_fs": 2839916,
+      "pooled_fs": 1937416,
+      "top_two": [
+        {
+          "launch": 1,
+          "width_fs": 1839905
+        },
+        {
+          "launch": 16,
+          "width_fs": 1668923
+        }
+      ]
+    },
+    "pulse_differences": {
+      "ngspice_only": 5,
+      "sdf_only": 15,
+      "bit0_launch24_fs": {
+        "ngspice": [
+          [
+            902500,
+            0
+          ],
+          [
+            1045715,
+            1
+          ]
+        ],
+        "sdf": []
+      }
+    },
+    "sdf": {
+      "transitions": 387,
+      "changed": 129,
+      "early_fs": 1254789,
+      "late_fs": 3722192,
+      "pooled_fs": 2467403,
+      "top_two": [
+        {
+          "launch": 16,
+          "width_fs": 2431800
+        },
+        {
+          "launch": 1,
+          "width_fs": 2208253
+        }
+      ],
+      "bound_fs": 3582190,
+      "early_launch": 16,
+      "late_launch": 18,
+      "full_stream_errors": 0
+    }
+  },
+  "stopped_ss": {
+    "vcs": {
+      "run": "run.tNaRdnPL",
+      "period_ps": 8300,
+      "code": 2,
+      "next_change": {
+        "gap_fs": 12137,
+        "launch": 71,
+        "bit": 3
+      },
+      "transitions": 672,
+      "captures": 760,
+      "errors": [
+        {
+          "launch": 189,
+          "bit": 3,
+          "edge_fs": 1638647428,
+          "last_change_fs": 1638591471
+        }
+      ]
+    },
+    "sdf": {
+      "transitions": 32601,
+      "changed": 20029,
+      "early_fs": 11590471,
+      "late_fs": 18987858,
+      "pooled_fs": 7397387,
+      "top_two": [
+        {
+          "launch": 5003,
+          "width_fs": 6635209
+        },
+        {
+          "launch": 6604,
+          "width_fs": 6635209
+        }
+      ],
+      "bound_fs": 8470020,
+      "early_launch": 190,
+      "late_launch": 208,
+      "full_stream_errors": 39
+    }
+  },
+  "retuned_ff": {
+    "vcs": {
+      "run": "run.xwoUijiL",
+      "period_ps": 1100,
+      "code": 6,
+      "next_change": {
+        "gap_fs": 120045,
+        "launch": 321,
+        "bit": 3
+      },
+      "transitions": 28259,
+      "captures": 40000,
+      "errors": []
+    },
+    "search": {
+      "extra_pairs": 16384,
+      "answers": [
+        8,
+        10
+      ],
+      "from_hex": "16d2d",
+      "to_hex": "541c4",
+      "width_fs": 779919,
+      "transitions": 5,
+      "glitches": 4
+    },
+    "sdf": {
+      "transitions": 28255,
+      "changed": 20029,
+      "early_fs": 2109140,
+      "late_fs": 2892995,
+      "pooled_fs": 783855,
+      "top_two": [
+        {
+          "launch": 6709,
+          "width_fs": 713863
+        },
+        {
+          "launch": 3547,
+          "width_fs": 706852
+        }
+      ],
+      "bound_fs": 1017299,
+      "early_launch": 322,
+      "late_launch": 6339,
+      "full_stream_errors": 0
+    }
+  },
+  "retuned_tt": {
+    "vcs": {
+      "run": "run.xwoUijiL",
+      "period_ps": 1700,
+      "code": 7,
+      "next_change": {
+        "gap_fs": 59188,
+        "launch": 150,
+        "bit": 3
+      },
+      "transitions": 28935,
+      "captures": 40000,
+      "errors": []
+    },
+    "search": {
+      "extra_pairs": 16384,
+      "answers": [
+        8,
+        6
+      ],
+      "from_hex": "2ac0c",
+      "to_hex": "1e7b6",
+      "width_fs": 1403618,
+      "transitions": 7,
+      "glitches": 4
+    },
+    "sdf": {
+      "transitions": 28931,
+      "changed": 20029,
+      "early_fs": 3238052,
+      "late_fs": 4641670,
+      "pooled_fs": 1403618,
+      "top_two": [
+        {
+          "launch": 6709,
+          "width_fs": 1295576
+        },
+        {
+          "launch": 8811,
+          "width_fs": 1253556
+        }
+      ],
+      "bound_fs": 1591366,
+      "early_launch": 151,
+      "late_launch": 817,
+      "full_stream_errors": 0
+    }
+  },
+  "retuned_ss": {
+    "vcs": {
+      "run": "run.xwoUijiL",
+      "period_ps": 8600,
+      "code": 1,
+      "next_change": {
+        "gap_fs": 246402,
+        "launch": 189,
+        "bit": 3
+      },
+      "transitions": 32605,
+      "captures": 40000,
+      "errors": []
+    },
+    "search": {
+      "extra_pairs": 16384,
+      "answers": [
+        8,
+        8
+      ],
+      "from_hex": "38cc6",
+      "to_hex": "35114",
+      "width_fs": 7397387,
+      "transitions": 10,
+      "glitches": 10
+    },
+    "sdf": {
+      "transitions": 32601,
+      "changed": 20029,
+      "early_fs": 11590471,
+      "late_fs": 18987858,
+      "pooled_fs": 7397387,
+      "top_two": [
+        {
+          "launch": 5003,
+          "width_fs": 6635209
+        },
+        {
+          "launch": 6604,
+          "width_fs": 6635209
+        }
+      ],
+      "bound_fs": 8470020,
+      "early_launch": 190,
+      "late_launch": 208,
+      "full_stream_errors": 0
+    }
+  }
+}

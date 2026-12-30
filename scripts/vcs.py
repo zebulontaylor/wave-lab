@@ -16,9 +16,9 @@ CLOCK_PROBES = {
     "wave-autoclock": ("autoclock_tb", ("cells.v", "sensor.v", "controller.sv", "autoclock_tb.sv")),
     "wave-oscillator": ("oscillator_tb", ("cells.v", "routed.v", "oscillator_tb.sv")),
 }
-CLOCK_LOGS = {"autoclock_tb": "clock.log", "oscillator_tb": "events.log"}
+CLOCK_LOGS = {"autoclock_tb": "clock.log", "oscillator_tb": "events.log", "wave_strobe_tb": "events.log"}
 GATE_PROJECTS = ("wave-gate", "wave-elastic", "wave-closedloop", "wave-pvt", "wave-pareto",
-                 "wave-fec-gate", "wave-int8-gate")
+                 "wave-fec-gate", "wave-int8-gate", "wave-strobe")
 # (dot latency, scalar PEs per group edge). A zero group selects a scheduled dot.
 WS4 = {"pipe1": (1, 0), "pipe2": (2, 0), "pipe4": (4, 0),
        "group1": (7, 1), "group2": (3, 2), "group4": (1, 4)}
@@ -214,6 +214,9 @@ TESTS = {
         "build/surfing/single_rail_dot/gates.v", "build/surfing/single_rail_dot/mapped.v",
         "build/surfing/single_rail_dot/collapsed.v", "rtl/dot4.sv", "surfing/single_rail/dot_tb.sv")),
     "wave-clock": ("wave_clock_tb", ("calibration/wave_clock.sv", "calibration/wave_clock_tb.sv")),
+    "wave-strobe-control": ("wave_strobe_control_tb", ("calibration/wave_clock.sv",
+                            "calibration/strobe/wave_strobe_control.sv",
+                            "calibration/strobe/wave_strobe_control_tb.sv")),
     "wave-small": ("small_hd_tb", ("rtl/small_hd.sv", "tb/small_hd_tb.sv")),
     "wave-fixtures": ("replay_tb", ("gate/fixtures/replay_tb.sv",)),
     "wave-rv32": ("rv32_tb", ("rtl/sll.sv", "rtl/rv32_core.sv", "tb/rv32_tb.sv")),
@@ -383,12 +386,12 @@ def check_annotation(log, expected):
         raise ValueError("SDF annotation diagnostics")
 
 
-def check_int8_inputs(trial, names):
-    """Check the generated power bench and its inputs before staging and on CAE."""
+def check_gate_inputs(trial, names):
+    """Check generated gate inputs before staging and on CAE."""
     files = [trial / name for name in names]
     manifest = trial / "manifest.json"
     if any(path.resolve() != path for path in [manifest, *files]):
-        raise ValueError("linked int8 gate inputs")
+        raise ValueError("linked gate inputs")
     data = json.loads(manifest.read_text())
     if not isinstance(data, dict) or not isinstance(data.get("sha256"), dict):
         raise ValueError("expected sha256 entries in manifest.json")
@@ -427,6 +430,8 @@ def gate_run(folder, binary, top, corner, period, latency):
     print(f"Simulating {name}", flush=True)
     if top in CLOCK_LOGS:
         marker = rf"^PASS {top}$"
+        if top == "wave_strobe_tb":
+            args.append(f"+trace={name}_events.log")
     else:
         args.append(f"+trace={name}_events.log")
         if latency == 0:
@@ -463,6 +468,10 @@ def run_gates(folder, shared, top, gate_dir, cases, calibrated, control=False):
                     expected[str(path / ("sensor_" + corner + ".sdf"))] = top + ".sensor"
                 if control:
                     expected[str(path / ("control_" + corner + ".sdf"))] = top + ".control"
+                if top == "wave_strobe_tb":
+                    sdf = str(path / (corner + ".sdf"))
+                    expected = [(sdf, top + ".dut.strobe"), (sdf, top + ".sweep"),
+                                (str(path / ("sensor_" + corner + ".sdf")), top + ".sensor")]
                 check_annotation(log, expected)
                 compiled.add(corner)
             gate_run(folder, binary, top, corner, period, latency)
@@ -543,6 +552,20 @@ def main():
         top, names = CLOCK_PROBES[args.project]
         sources = [gate_dir / name for name in names]
         cases = [(tag, None, None) for tag in CORNERS]
+    elif args.project == "wave-strobe":
+        design = root.parent / "wave-physical" if args.sources else root
+        top = "wave_strobe_tb"
+        hdl = ("cells.v", "routed.v", "sensor.v", "wave_clock.sv", "wave_strobe_control.sv",
+               "wave_strobe_presets.sv", "wave_strobe_tb.sv")
+        data = ("table.json", "strobe.json", "sensor.json", "sdf.json",
+                *(f"sensor_{tag}.sdf" for tag in CORNERS), *(f"raw_{tag}.sdf" for tag in CORNERS))
+        try:
+            check_gate_inputs(design / gate_dir, (*hdl, *data, *(tag + ".sdf" for tag in CORNERS)))
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+        sources = [gate_dir / name for name in hdl]
+        extra = [gate_dir / name for name in (*data, "manifest.json")]
+        cases = [(tag, None, None) for tag in CORNERS]
     elif args.project == "wave-int8-gate":
         top = "power_tb"
         hdl = ("cells.v", "routed.v", "power_tb.sv")
@@ -551,7 +574,7 @@ def main():
         extra = [gate_dir / name for name in (*data, "manifest.json")]
         design = root.parent / "wave-physical" if args.sources else root
         try:
-            check_int8_inputs(design / gate_dir, (*hdl, *data))
+            check_gate_inputs(design / gate_dir, (*hdl, *data))
         except (ValueError, OSError) as error:
             parser.error(str(error))
     elif args.project in GATE_PROJECTS:

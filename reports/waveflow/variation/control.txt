@@ -1,0 +1,14 @@
+linux-2015
+Run synopsys-run to enter the container and then start your software.
+VCS Y-2026.03_Full64  top gate_tb
+Simulating ff_1300
+PASS gate_tb period_ps=1300 expect_cycles=2 checked=10000 other_epoch_mismatches=9964
+Simulating tt_2000
+PASS gate_tb period_ps=2000 expect_cycles=2 checked=10000 other_epoch_mismatches=9964
+Simulating ss_8600
+PASS gate_tb period_ps=8600 expect_cycles=2 checked=10000 other_epoch_mismatches=9964
+Regression exit code 0
+PASS ff_1300 10 pins × 10000 captures
+PASS tt_2000 10 pins × 10000 captures
+PASS ss_8600 10 pins × 10000 captures
+Log transfer exit code 0, validation exit code 0

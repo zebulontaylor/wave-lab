@@ -396,3 +396,24 @@ ws4-vcs:
 	@set -e; for variant in group1 group2 group4 pipe1 pipe2 pipe4; do \
 		./scripts/cae.sh wave-ws4 $$variant; \
 	done
+
+.PHONY: waveflow-check
+waveflow-check: export PYTHONPATH := $(CURDIR)/build/waveflow-deps:$(PYTHONPATH)
+waveflow-check:
+	python3 -B -m unittest discover -s scripts -p 'test_wave*.py'
+	python3 -B -m unittest discover -s scripts -p 'test_vcs.py'
+	cd ../wave-eda && python3 -B -m unittest discover -s balance
+	cd ../wave-eda && python3 -B -m unittest discover -s calibration
+	cd ../wave-eda && python3 -B -m unittest discover -s variation
+	cd ../wave-physical && python3 -B -m unittest discover -s scripts
+	cd ../wave-physical && python3 -B -m unittest discover -s gate
+	cd ../wave-physical && python3 -B -m unittest strobe.test_strobe strobe.integrate.test_integrate
+	python3 -B reports/waveflow/check.py
+	python3 -B reports/waveflow/variation/check.py
+	$(MAKE) wave-width-check
+
+.PHONY: wave-width-check
+wave-width-check:
+	$(MAKE) -C ../wave-eda/replay cpu
+	cd ../wave-eda && python3 -B -m unittest discover -s width -t .
+	python3 -B reports/wave_width/check.py

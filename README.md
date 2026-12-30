@@ -1,5 +1,15 @@
 # WavePipe lab
 
+Run `python3 -B scripts/waveflow.py --rtl examples/binary_dot/binary_dot.sv`
+to balance a registered region, route its clock options and verify the
+selected implementation on CAE. The [Waveflow guide](reports/waveflow/README.md)
+covers installation, custom inputs and the routed comparisons.
+Add `--robust` for ±5% local variation across TT, FF and SS. The
+[compact dot benchmark](reports/waveflow/variation/README.md) includes
+a replayable 2.45 ns TT layout with 50 ps of reserve.
+Use `--prepare-only` for a local [wave-width screen](reports/waveflow/README.md#screen-wave-width-locally)
+with input pairs for ngspice.
+
 The [4×4 weight-stationary array](reports/ws4/README.md) compares registers at every PE, at 2×2 and 4×4 group boundaries, and inside pipelined column dots.
 
 The [signed INT8 systolic array](reports/int8/fast24/README.md) compares registered and single-rail multipliers in 2×2 arrays with 24-bit sums. Two lanes accept independent matrix streams at 1.6 ns between launches. Run `make int8-check` to verify the RTL and saved comparisons offline.

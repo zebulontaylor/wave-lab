@@ -12,8 +12,8 @@ case "$project" in
     wave-fec-gate|wave-int8-gate) repo=wave-physical ;;
     wave-fec*|wave-generic|wave-int8|wave-int8-mapped|wave-ws4|wave-m2-fast) repo=wave-array ;;
     wave-int8-sliced|wave-int8-sliced-mapped|wave-int8-fast|wave-int8-fast-mapped) repo=wave-array ;;
-    wave-small|wave-array-elastic|wave-tiled|wave-clock|wave-surfing|wave-surfing-optimized|wave-surfing-single-rail|wave-surfing-single-rail-dot) repo=wave-array ;;
-    wave-fixtures|wave-gate|wave-elastic|wave-closedloop|wave-pvt|wave-pareto) repo=wave-physical ;;
+    wave-small|wave-array-elastic|wave-tiled|wave-clock|wave-strobe-control|wave-surfing|wave-surfing-optimized|wave-surfing-single-rail|wave-surfing-single-rail-dot) repo=wave-array ;;
+    wave-fixtures|wave-gate|wave-elastic|wave-closedloop|wave-pvt|wave-pareto|wave-strobe) repo=wave-physical ;;
     wave-autoclock|wave-oscillator) repo=wave-lab ;;
     *)
         echo "Usage: $0 PROJECT [OPTION]" >&2
@@ -22,7 +22,7 @@ case "$project" in
         exit 2 ;;
 esac
 if [[ $project == wave-gate || $project == wave-elastic || $project == wave-closedloop ||
-      $project == wave-pvt || $project == wave-pareto || $project == wave-fec-gate ||
+      $project == wave-pvt || $project == wave-pareto || $project == wave-fec-gate || $project == wave-strobe ||
       $project == wave-int8-gate || $repo == wave-lab ]]; then
     [[ $# == 2 && $2 =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ ]] || {
         echo "Expected $project TRIAL, with a single directory name" >&2
@@ -174,7 +174,7 @@ case "$project" in
     wave-autoclock)
         trial="build/autoclock/$2"
         checks=("$trial/manifest.json") ;;
-    wave-int8-gate)
+    wave-int8-gate|wave-strobe)
         trial="build/gate/$2" ;;
     wave-gate|wave-elastic|wave-closedloop|wave-pvt|wave-pareto|wave-fec-gate)
         trial="build/gate/$2"
@@ -476,6 +476,7 @@ postcheck() {
         wave-autoclock) (cd "$lab" && python3 -B reports/surfing/autoclock/check.py "$trial" "$logs") || return ;;
         wave-pvt) python3 -B "$design/pvt/gate/check.py" "$design/$trial" "$logs" || return ;;
         wave-closedloop) python3 -B "$design/closedloop/check_run.py" "$design/$trial" "$logs" || return ;;
+        wave-strobe) python3 -B "$lab/../wave-array/calibration/strobe/check.py" "$design/$trial" "$logs" || return ;;
         wave-elastic) python3 -B "$design/gate/elastic/check.py" "$design/$trial" "$logs" || return ;;
         wave-pareto) python3 -B "$design/pareto/gate/check_depth.py" "$design/$trial" "$logs" || return ;;
         wave-gate) python3 -B "$design/gate/check.py" "$design/$trial" "$logs" || return ;;
