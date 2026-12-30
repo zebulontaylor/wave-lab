@@ -1,0 +1,47 @@
+{
+  "annotation": {
+    "boundary_area_um2": 1077.2832,
+    "cell_area_um2": 3925.0144,
+    "cells": 187,
+    "clock": {
+      "cap_ff": 10,
+      "pin_names": [
+        "pin_xcaproot0_a",
+        "pin_xcaproot1_a",
+        "pin_xlc0_a",
+        "pin_xlc1_a",
+        "pin_xsp0_0_a"
+      ],
+      "sinks": 5
+    },
+    "core_cell_area_um2": 2847.7312,
+    "coupled": false,
+    "ideal": false,
+    "mode": "estimated",
+    "output_load_ff": 6
+  },
+  "corner": "tt",
+  "schedule": {
+    "cycles": 2,
+    "period_ps": 685,
+    "phase_ps": -215,
+    "read_delay_ps": 856
+  },
+  "training": {
+    "cycles": 2,
+    "deck_sha256": "d72ecbff634e5f9c05b012d1e88925a755f9a11d177887b2c4341459ae0e59bf",
+    "errors": {},
+    "graph_sha256": "d85b6970015201a074d8722caa3190733b447502cdef35d048c1967ac9c982f5",
+    "launch_slack_ps": 49.425,
+    "passed": true,
+    "path": "trial-1",
+    "period_ps": 685,
+    "phase_ps": -215,
+    "qualified": true,
+    "read_delay_ps": 856,
+    "read_ps": 2226,
+    "reserve_ps": 10,
+    "results_sha256": "7e0332038ee85adcc59463689796b5145e6b9a00e388ad685fdf4ca16a8397c0",
+    "samples_sha256": "9623b2eae5ac284ba53c85cdf6e3042676e95e911dc5659d1ce69316e3ba408a"
+  }
+}

@@ -1,0 +1,1961 @@
+{
+  "cases": [
+    {
+      "training": "tile640_coupled",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "policies": {
+        "middle": {
+          "code": 191,
+          "checks": {
+            "tile640_coupled": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": -9.5,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 192,
+          "checks": {
+            "tile640_coupled": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": 0.5,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 193,
+          "released": null
+        },
+        "late": {
+          "code": 192,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 194,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            192,
+            194
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            192,
+            193
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "tile650_coupled",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 650,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "policies": {
+        "middle": {
+          "code": 189,
+          "checks": {
+            "tile650_coupled": {
+              "delay_ps": 1919.53125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 0.03125,
+              "safe_on_burst": true
+            },
+            "tile650_extremes": {
+              "delay_ps": 1919.53125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -4.96875,
+              "safe_on_burst": false
+            },
+            "tile650_neighbor": {
+              "delay_ps": 1919.53125,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": 30.96875,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 190,
+          "checks": {
+            "tile650_coupled": {
+              "delay_ps": 1929.6875,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 10.1875,
+              "safe_on_burst": true
+            },
+            "tile650_extremes": {
+              "delay_ps": 1929.6875,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 5.1875,
+              "safe_on_burst": true
+            },
+            "tile650_neighbor": {
+              "delay_ps": 1929.6875,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": 20.8125,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 191,
+          "released": null
+        },
+        "late": {
+          "code": 189,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 192,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            190,
+            192
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            189,
+            190,
+            191
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "tile680_coupled",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 680,
+      "complete_codes": 65,
+      "disjoint_bursts": [
+        "tile680_heldout",
+        "tile680_complement",
+        "tile680_extremes"
+      ],
+      "passing": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "policies": {
+        "middle": {
+          "code": 182,
+          "checks": {
+            "tile680_coupled": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 14.25,
+              "safe_on_burst": true
+            },
+            "tile680_heldout": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 9.25,
+              "safe_on_burst": true
+            },
+            "tile680_complement": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 9.25,
+              "safe_on_burst": true
+            },
+            "tile680_extremes": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -0.75,
+              "safe_on_burst": false
+            },
+            "tile680_directed": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 9.25,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 183,
+          "checks": {
+            "tile680_coupled": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 24.875,
+              "safe_on_burst": true
+            },
+            "tile680_heldout": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 19.875,
+              "safe_on_burst": true
+            },
+            "tile680_complement": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 19.875,
+              "safe_on_burst": true
+            },
+            "tile680_extremes": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 9.875,
+              "safe_on_burst": true
+            },
+            "tile680_directed": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 19.875,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [
+        183,
+        184,
+        185
+      ],
+      "release_code": 183,
+      "shifted_training": {
+        "early": {
+          "code": 184,
+          "released": 184
+        },
+        "late": {
+          "code": 182,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 184,
+          "allowed": true
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            182,
+            184
+          ],
+          "accepted": [
+            184
+          ],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            182,
+            183,
+            184
+          ],
+          "accepted": [
+            183,
+            184
+          ],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "split",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 680,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "policies": {
+        "middle": {
+          "code": 183,
+          "checks": {
+            "split": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 14.875,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 184,
+          "checks": {
+            "split": {
+              "delay_ps": 1955.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 20.5,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [
+        183,
+        184,
+        185
+      ],
+      "release_code": 184,
+      "shifted_training": {
+        "early": {
+          "code": 184,
+          "released": 184
+        },
+        "late": {
+          "code": 183,
+          "released": 183
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 184,
+          "allowed": true
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            184
+          ],
+          "accepted": [
+            184
+          ],
+          "can_inhibit": false
+        },
+        "64": {
+          "candidates": [
+            183,
+            184
+          ],
+          "accepted": [
+            183,
+            184
+          ],
+          "can_inhibit": false
+        }
+      }
+    },
+    {
+      "training": "ff_auto",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 450,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188
+      ],
+      "policies": {
+        "middle": {
+          "code": 176,
+          "checks": {
+            "ff_auto": {
+              "delay_ps": 1237.5,
+              "q_match": true,
+              "other_failures": [
+                "solver_warning"
+              ],
+              "reserve_ps": 15.0,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 177,
+          "checks": {
+            "ff_auto": {
+              "delay_ps": 1244.53125,
+              "q_match": true,
+              "other_failures": [
+                "solver_warning"
+              ],
+              "reserve_ps": 22.03125,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 178,
+          "released": null
+        },
+        "late": {
+          "code": 176,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 178,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            176,
+            178
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            176,
+            177,
+            178
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "ff",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 450,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188
+      ],
+      "policies": {
+        "middle": {
+          "code": 176,
+          "checks": {
+            "ff": {
+              "delay_ps": 1237.5,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 15.0,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 177,
+          "checks": {
+            "ff": {
+              "delay_ps": 1244.53125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 22.03125,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 178,
+          "released": null
+        },
+        "late": {
+          "code": 176,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 178,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            176,
+            178
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            176,
+            177,
+            178
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "ss",
+      "width": 40,
+      "route": "cut2_tx2",
+      "period_ps": 2160,
+      "complete_codes": 35,
+      "disjoint_bursts": [],
+      "passing": [
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "policies": {
+        "middle": {
+          "code": 181,
+          "checks": {
+            "ss": {
+              "delay_ps": 6108.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -26.891,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 182,
+          "checks": {
+            "ss": {
+              "delay_ps": 6142.5,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 6.859,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 182,
+          "released": null
+        },
+        "late": {
+          "code": 181,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 182,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            182
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            181,
+            182
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide640_coupled",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [
+        "guide640_heldout",
+        "guide640_complement",
+        "guide640_extremes"
+      ],
+      "passing": [
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "policies": {
+        "middle": {
+          "code": 191,
+          "checks": {
+            "guide640_coupled": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 0.5,
+              "safe_on_burst": true
+            },
+            "guide640_heldout": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -9.5,
+              "safe_on_burst": false
+            },
+            "guide640_complement": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -14.5,
+              "safe_on_burst": false
+            },
+            "guide640_extremes": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": -29.5,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 192,
+          "checks": {
+            "guide640_coupled": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 10.5,
+              "safe_on_burst": true
+            },
+            "guide640_heldout": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 0.5,
+              "safe_on_burst": true
+            },
+            "guide640_complement": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -4.5,
+              "safe_on_burst": false
+            },
+            "guide640_extremes": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [
+                "data_overlap",
+                "sink_overlap"
+              ],
+              "reserve_ps": -19.5,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 193,
+          "released": null
+        },
+        "late": {
+          "code": 192,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 192,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            192,
+            194
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            192,
+            193
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide_split",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "policies": {
+        "middle": {
+          "code": 192,
+          "checks": {
+            "guide_split": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -4.5,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 193,
+          "checks": {
+            "guide_split": {
+              "delay_ps": 1930.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 5.5,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 193,
+          "released": null
+        },
+        "late": {
+          "code": 192,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 194,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            192,
+            194
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            192,
+            193
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide_reverse",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "policies": {
+        "middle": {
+          "code": 191,
+          "checks": {
+            "guide_reverse": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 0.5,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 192,
+          "checks": {
+            "guide_reverse": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 10.5,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 193,
+          "released": null
+        },
+        "late": {
+          "code": 192,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 194,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            194
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            192,
+            193
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide_fast_clock",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "policies": {
+        "middle": {
+          "code": 190,
+          "checks": {
+            "guide_fast_clock": {
+              "delay_ps": 1900.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 0.5,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 191,
+          "checks": {
+            "guide_fast_clock": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 10.5,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 191,
+          "released": null
+        },
+        "late": {
+          "code": 190,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 192,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            190,
+            192
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            190,
+            191
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide660_coupled",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 660,
+      "complete_codes": 65,
+      "disjoint_bursts": [
+        "guide660_extremes"
+      ],
+      "passing": [
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "policies": {
+        "middle": {
+          "code": 186,
+          "checks": {
+            "guide660_coupled": {
+              "delay_ps": 1918.125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 3.625,
+              "safe_on_burst": true
+            },
+            "guide660_extremes": {
+              "delay_ps": 1918.125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -21.375,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 187,
+          "checks": {
+            "guide660_coupled": {
+              "delay_ps": 1928.4375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 13.9375,
+              "safe_on_burst": true
+            },
+            "guide660_extremes": {
+              "delay_ps": 1928.4375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -11.0625,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [
+        189
+      ],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 188,
+          "released": null
+        },
+        "late": {
+          "code": 186,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 188,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            186,
+            188
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            186,
+            187,
+            188
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide_ff",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 430,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "policies": {
+        "middle": {
+          "code": 183,
+          "checks": {
+            "guide_ff": {
+              "delay_ps": 1229.53125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 10.03125,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 184,
+          "checks": {
+            "guide_ff": {
+              "delay_ps": 1236.25,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 16.25,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 185,
+          "released": null
+        },
+        "late": {
+          "code": 183,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 184,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            184,
+            186
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            183,
+            184,
+            185
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "guide_ss",
+      "width": 40,
+      "route": "cut2_guide",
+      "period_ps": 2160,
+      "complete_codes": 35,
+      "disjoint_bursts": [],
+      "passing": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "policies": {
+        "middle": {
+          "code": 180,
+          "checks": {
+            "guide_ss": {
+              "delay_ps": 6075.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": -8.535,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 181,
+          "checks": {
+            "guide_ss": {
+              "delay_ps": 6108.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 25.215,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 181,
+          "released": null
+        },
+        "late": {
+          "code": 181,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": null,
+          "allowed": false
+        },
+        "32": {
+          "code": 182,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            182
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            181
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "routed_tt640",
+      "width": 10,
+      "route": "dot4_folded",
+      "period_ps": 640,
+      "complete_codes": 65,
+      "disjoint_bursts": [],
+      "passing": [
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "policies": {
+        "middle": {
+          "code": 191,
+          "checks": {
+            "routed_tt640": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 50.5,
+              "safe_on_burst": true
+            },
+            "routed_carry640": {
+              "delay_ps": 1910.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 5.5,
+              "safe_on_burst": true
+            }
+          }
+        },
+        "later": {
+          "code": 192,
+          "checks": {
+            "routed_tt640": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 55.5,
+              "safe_on_burst": true
+            },
+            "routed_carry640": {
+              "delay_ps": 1920.0,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 15.5,
+              "safe_on_burst": true
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 193,
+          "released": null
+        },
+        "late": {
+          "code": 191,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": 196,
+          "allowed": false
+        },
+        "32": {
+          "code": 192,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            192,
+            194
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            191,
+            192,
+            193
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "routed_tt680",
+      "width": 10,
+      "route": "dot4_folded",
+      "period_ps": 680,
+      "complete_codes": 65,
+      "disjoint_bursts": [
+        "challenge_distributed"
+      ],
+      "passing": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "policies": {
+        "middle": {
+          "code": 182,
+          "checks": {
+            "routed_tt680": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 74.25,
+              "safe_on_burst": true
+            },
+            "routed_carry680": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 29.25,
+              "safe_on_burst": true
+            },
+            "challenge_distributed": {
+              "delay_ps": 1933.75,
+              "q_match": true,
+              "other_failures": [
+                "data_runt",
+                "sink_runt"
+              ],
+              "reserve_ps": 19.25,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 183,
+          "checks": {
+            "routed_tt680": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 71.125,
+              "safe_on_burst": true
+            },
+            "routed_carry680": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 39.875,
+              "safe_on_burst": true
+            },
+            "challenge_distributed": {
+              "delay_ps": 1944.375,
+              "q_match": true,
+              "other_failures": [
+                "data_runt",
+                "sink_runt"
+              ],
+              "reserve_ps": 29.875,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 183,
+          "released": null
+        },
+        "late": {
+          "code": 182,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": 184,
+          "allowed": false
+        },
+        "32": {
+          "code": 184,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            182,
+            184
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            182,
+            183
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    },
+    {
+      "training": "folded_tt680_flat",
+      "width": 10,
+      "route": "dot4_folded",
+      "period_ps": 680,
+      "complete_codes": 65,
+      "disjoint_bursts": [
+        "challenge_flat"
+      ],
+      "passing": [
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "policies": {
+        "middle": {
+          "code": 188,
+          "checks": {
+            "folded_tt680_flat": {
+              "delay_ps": 1997.5,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 68.0,
+              "safe_on_burst": true
+            },
+            "folded_carry680_flat": {
+              "delay_ps": 1997.5,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 18.0,
+              "safe_on_burst": true
+            },
+            "challenge_flat": {
+              "delay_ps": 1997.5,
+              "q_match": true,
+              "other_failures": [
+                "data_runt",
+                "sink_runt"
+              ],
+              "reserve_ps": 18.0,
+              "safe_on_burst": false
+            }
+          }
+        },
+        "later": {
+          "code": 189,
+          "checks": {
+            "folded_tt680_flat": {
+              "delay_ps": 2008.125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 71.375,
+              "safe_on_burst": true
+            },
+            "folded_carry680_flat": {
+              "delay_ps": 2008.125,
+              "q_match": true,
+              "other_failures": [],
+              "reserve_ps": 27.625,
+              "safe_on_burst": true
+            },
+            "challenge_flat": {
+              "delay_ps": 2008.125,
+              "q_match": true,
+              "other_failures": [
+                "data_runt",
+                "sink_runt"
+              ],
+              "reserve_ps": 27.625,
+              "safe_on_burst": false
+            }
+          }
+        }
+      },
+      "qualified": [],
+      "release_code": null,
+      "shifted_training": {
+        "early": {
+          "code": 189,
+          "released": null
+        },
+        "late": {
+          "code": 188,
+          "released": null
+        }
+      },
+      "coarse": {
+        "16": {
+          "code": 192,
+          "allowed": false
+        },
+        "32": {
+          "code": 190,
+          "allowed": false
+        }
+      },
+      "mixed": {
+        "32": {
+          "candidates": [
+            188,
+            190
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        },
+        "64": {
+          "candidates": [
+            188,
+            189
+          ],
+          "accepted": [],
+          "can_inhibit": true
+        }
+      }
+    }
+  ],
+  "folded_shared_680": [],
+  "inputs": {
+    "challenge_distributed.json": "b99bf6f00476e83fdc40f55fef9041641fa53753217dcd46c849dfe5f195c76b",
+    "challenge_flat.json": "35a89a2be2f21e8d7009054b229d8e18f93849bfb29ce7334ace79ed249298f5",
+    "ff.json": "a4b966546d52ff9c12b2f90534c11bba8db75a9f5ef29c965267cebaac3e6b70",
+    "ff_auto.json": "b09b0c0ce6e41596a0d9b3428c181278fc249a78765ff05ddcca0957018422f7",
+    "folded_carry680_flat.json": "79b76a1866de5729649f0fbcfbecfb92b24bb589e642cbc3e22493cb3ab6d2e4",
+    "folded_tt680_flat.json": "377f92fdc284b0dd5dd0b1a4eee6773d0911da8d4cb41551dd0a416cfa40bbcd",
+    "guide640_complement.json": "44cc275b17e72c46c652f3b49966811cad2203deb0f743fb1a36e37b5289bddd",
+    "guide640_coupled.json": "3a59b49977b86f1dbf7fa9e24b3bbe5e198835f99856da357a876e4aa30d130e",
+    "guide640_extremes.json": "9efc53411d65d82e886a393177762eda66f8b577467a24c4c4fdfce9455415c4",
+    "guide640_heldout.json": "3625cbbbc8e06c840df7bdbce8446207cc3ed86e19fd4177b718a91e508592c1",
+    "guide660_coupled.json": "66ff9f018e39d5fa7241c8b4a506ce30fa6261cf618c1b028421e3d9708612a6",
+    "guide660_extremes.json": "b9b4125b44e144d12df91f1ab5ff98c7dda65b8efb844b9bb1317fed40cfe885",
+    "guide_fast_clock.json": "390e208279cce996429f3492c7005ea42cb62b30e20d8d4f722810a4ec9163d0",
+    "guide_ff.json": "bb982c8bb48cd4199b2f5e3e155000ad1cc57f556820ab6c3cd8548c51851afa",
+    "guide_reverse.json": "095dc802a96dff09a804e871ece7934e9e862824b4866210823848a989825633",
+    "guide_split.json": "4509f720be815e239aa9a085e0b36141a08442d55aa461d138fb0c13157b3696",
+    "guide_ss.json": "27d3967aec6f741d831aaf238239eb5a3e3ff0b88a2f7fff791043fdaca1ca9d",
+    "routed_carry640.json": "b23f5f41eb902d2eec09d330410a8c99d53dc7139b27682b05ced41f95b8cd4f",
+    "routed_carry680.json": "ea115bbfdc4cf727642208bc5c4e85f6b675d46e3dfc9550ba01db433ab0f4fc",
+    "routed_tt640.json": "198aec0bbbadf6deb51eeb0e28166369161baae1bb22ecb42696f642ab5c97a2",
+    "routed_tt680.json": "164aad6916e6e633a54453350c049e5a029889089c67211b8e866105c1c032e5",
+    "split.json": "373feac493f5fc8c8a4ca84350916301e6d4f2f3919c8cd0a709124598031778",
+    "ss.json": "e871a173a68f929940862a40f29062891b280025fbc960232218c5e9c2101104",
+    "tile640_coupled.json": "90aad213e8b24a8acaff09072b06cd273ad98d7777ed77e660659ea30f819573",
+    "tile650_coupled.json": "72346e22d175706595ceae9996d23d6543cddf18c7df79ad0b992d90e13a3a3c",
+    "tile650_extremes.json": "0a662226909b07dcadbe6fb3f67ed32b115cd62756b619e8065580795bd67854",
+    "tile650_neighbor.json": "98862fe6b125cce5ccfe74e94a3765832633269ba87c2db395587347649627a9",
+    "tile680_complement.json": "ce9dc1c1a36bf86098afa9dc1787c740b150338bbf1455fa84793d1818a42ed2",
+    "tile680_coupled.json": "5c586d456f572666e4097f647fc2cf2a4faa082fd426db92a68272e14818cad3",
+    "tile680_directed.json": "1fe19c7629bb69a6e1a0bfc90c04cd5f162e571f329b5ee934cf30783756b61e",
+    "tile680_extremes.json": "45b753610af006094dfb639ff673a1d647853db0c1c44dc90ae2a14abfc2c6c0",
+    "tile680_heldout.json": "de0c2d10d19f39cf44cbcc3253e072696c9971936969d55507be47ac486dd2f4"
+  }
+}

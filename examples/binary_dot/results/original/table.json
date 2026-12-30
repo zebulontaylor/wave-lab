@@ -1,0 +1,63 @@
+{
+  "feasible": false,
+  "errors": [
+    "tt: timing",
+    "ff: timing",
+    "ss: timing"
+  ],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 2451,
+      "max_period_ps": 605,
+      "pulse_min_period_ps": 734,
+      "directional_min_period_ps": 2138,
+      "rejected_by": "timing",
+      "candidates": 0,
+      "point": null
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 1487,
+      "max_period_ps": 380,
+      "pulse_min_period_ps": 480,
+      "directional_min_period_ps": 1275,
+      "rejected_by": "timing",
+      "candidates": 0,
+      "point": null
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 11600,
+      "max_period_ps": 2241,
+      "pulse_min_period_ps": 2915,
+      "directional_min_period_ps": 10338,
+      "rejected_by": "timing",
+      "candidates": 0,
+      "point": null
+    }
+  },
+  "launch_aware": true,
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "cba3d7275b13e8d7d60294e5400730ef4b8ca62056a5e1b8f62f39bd508dcc07",
+    "summary.json": "c3dc7272f30c18b50479700cb3447011530bb3df55f7cb4d167e4a9efbef5cd3",
+    "routed.v": "bd9fe3cf974e93199b9b6501a38526cb33acc726227442331bf0fb4a6199a137",
+    "directional.json": "b61f8b32187e7368b9b77c8e810ba47c74691d221e7e27a33e125595f89ba763",
+    "tt.sdf": "7824c4be22626dbd830abf8a98eb3509b7c3cd3215c822a812b9cf061c1bce72",
+    "ff.sdf": "584f37f72293c3820428ae370e077a5c6d2154784e3c7e7a1e66e7a6a2a48ce5",
+    "ss.sdf": "fb24930309d7d5717cdf0b7af6d21c5ee087cce68060a4cb73d68dcf1817dda4",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+    "ff/raw.sdf": "738d42eef8752ec419f4cc69575c95cee9808fca7cb8d202706965e506967a76",
+    "tt/raw.sdf": "23d5b7e91a6f3ce1dc74bf3b51bd3d1c3e35ff6b7233c53658d290f9ac410c22",
+    "ss/raw.sdf": "f839baf5a3cfd9a812ed93259b927f75cec0e59e738b95f230f8259593b3584f",
+    "launch_inputs.json": "4c5be7c2c5a7d8e743aa813485bad522b0a25e626a564a45821a807f3fd1ecf3"
+  }
+}

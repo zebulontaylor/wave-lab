@@ -1,0 +1,484 @@
+{
+  "snapshot_sha256": "1e820e52e665e7a5e332fe7425ae117e1aacf030a7e2871e0bafd0d108b3c65e",
+  "inputs_sha256": "e6ea8a8e610cdaff8de2b8f02954b97fd38d8559a2d26fa65ab1c9627e280a84",
+  "policy_sha256": {
+    "auto": "c3ebaa935de876f63d87b09ade7bfd2a5c9d9ff6de578ac282e0d94ecab9753d",
+    "explore": "8ce58d5f79ff2f4d4d88a4cb0e2fa48ba97e6caf870d5e94046bde8ab824dc0b"
+  },
+  "versions": {
+    "python": "3.10.13",
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "g++": "g++ (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)",
+    "ngspice": "ngspice-45.2 : Circuit level simulation program"
+  },
+  "cases": {
+    "interlock": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 10.2267,
+          "cpu_s": 6.3227,
+          "peak_mib": 129.24
+        },
+        "status": "pass",
+        "graph_sha256": "6b35e2468a59200e2c2523264ade5b94857ec8f236f1f3d57152c80bc397d0f5",
+        "selected": "generic.carry.relay",
+        "proof": "RTL SAT",
+        "depth": 12,
+        "physical_cells": 256,
+        "cell_area_um2": 5840.6016,
+        "relays": 82,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1590.898,
+            2215.347
+          ],
+          "min_width_ps": 267.448
+        },
+        "nominal_fj": 37364.148506,
+        "placed_fj": 38939.777304
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 33.968,
+          "cpu_s": 22.5645,
+          "peak_mib": 128.95
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "outside_budget"
+          },
+          "energy": {
+            "status": "proved"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $eq"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $eq"
+          },
+          "prefix_product_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $eq"
+          }
+        },
+        "trials": {
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "19866de467f9ffb6995805555f54e0140d20a6fb4030ce53d9384b451dee6e97",
+            "area_um2": 5315.0976,
+            "first_output_ps": 732.787,
+            "active_capture_lead": 2,
+            "depth": 11,
+            "physical_cells": 226,
+            "nominal_fj": 32758.526985,
+            "placement_sha256": "2a7e504799e331edf78a92d4874e4baa31bb05e60bafe0344fb1af624174940b"
+          },
+          "energy": {
+            "status": "pass",
+            "graph_sha256": "43291dc2a30547c57ebfe8cf32df0b8a2edaef31c95cdae6282ae459d4c88a5b",
+            "area_um2": 5405.184,
+            "first_output_ps": 887.673,
+            "active_capture_lead": 0,
+            "depth": 11,
+            "physical_cells": 230,
+            "nominal_fj": 33532.610509,
+            "placement_sha256": "248513e3c0a6239edbf5f63c0fcd90e70f18d5ae992c1ad9eb8000eb4f302a3a"
+          }
+        },
+        "winner": "energy_lead",
+        "graph_sha256": "19866de467f9ffb6995805555f54e0140d20a6fb4030ce53d9384b451dee6e97",
+        "selected": "generic.carry.relay",
+        "proof": "RTL SAT and launch equivalence",
+        "depth": 11,
+        "physical_cells": 226,
+        "cell_area_um2": 5315.0976,
+        "relays": 60,
+        "dual_transmitters": 10,
+        "capture_lead": 2,
+        "screen": {
+          "prediction": "unsupported TX2"
+        },
+        "nominal_fj": 32758.526985,
+        "placed_fj": 34512.405236
+      }
+    },
+    "gain": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 7.1925,
+          "cpu_s": 5.6114,
+          "peak_mib": 129.27
+        },
+        "status": "pass",
+        "graph_sha256": "6d4267cea2e589ae0a6ae98e079ce3b8461b8cc23fc2fe081b1e4ddd2045d8e7",
+        "selected": "arithmetic.word.balanced",
+        "proof": "weighted arithmetic and cell SAT",
+        "depth": 9,
+        "physical_cells": 187,
+        "cell_area_um2": 4404.224,
+        "relays": 59,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1432.777,
+            1959.581
+          ],
+          "min_width_ps": 270.445
+        },
+        "nominal_fj": 26912.652875,
+        "placed_fj": 27984.151781
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 25.1467,
+          "cpu_s": 19.3748,
+          "peak_mib": 129.1
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "outside_budget"
+          },
+          "energy": {
+            "status": "proved"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix requires a sum or difference"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix requires a sum or difference"
+          },
+          "prefix_product_lead": {
+            "status": "outside_budget"
+          }
+        },
+        "trials": {
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "8d8c151aa455a8e7c3b76a2d834d127d1a20a83c2b5bc15e0072e8e633fa2d69",
+            "area_um2": 3723.5712,
+            "first_output_ps": 498.449,
+            "active_capture_lead": 2,
+            "depth": 8,
+            "physical_cells": 152,
+            "nominal_fj": 21095.613124,
+            "placement_sha256": "03e4a00bcbc1a6b05c6a63711aab138c0acdab4aa4e4139ae6bc3fefe56beb92"
+          },
+          "energy": {
+            "status": "pass",
+            "graph_sha256": "c7ef193dad599fecc62664e1d75b112f0f07a5e9846a9b4d2d2de11f0747e7be",
+            "area_um2": 3971.3088,
+            "first_output_ps": 653.335,
+            "active_capture_lead": 0,
+            "depth": 8,
+            "physical_cells": 163,
+            "nominal_fj": 23224.342817,
+            "placement_sha256": "0959d990228b2be7009f2d775ed51277d193ae6486fee572b9a62276bb6b10c9"
+          }
+        },
+        "winner": "energy_lead",
+        "graph_sha256": "8d8c151aa455a8e7c3b76a2d834d127d1a20a83c2b5bc15e0072e8e633fa2d69",
+        "selected": "arithmetic.word.balanced",
+        "proof": "weighted arithmetic and cell SAT and launch equivalence",
+        "depth": 8,
+        "physical_cells": 152,
+        "cell_area_um2": 3723.5712,
+        "relays": 30,
+        "dual_transmitters": 7,
+        "capture_lead": 2,
+        "screen": {
+          "prediction": "unsupported TX2"
+        },
+        "nominal_fj": 21095.613124,
+        "placed_fj": 22066.18976
+      }
+    },
+    "distance": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 6.7642,
+          "cpu_s": 5.5091,
+          "peak_mib": 128.68
+        },
+        "status": "pass",
+        "graph_sha256": "97cea8f8b986e4f5e873241caebf09c4c08f8b363f3195f3992e68b95c0d565e",
+        "selected": "generic.carry.relay",
+        "proof": "RTL SAT",
+        "depth": 12,
+        "physical_cells": 248,
+        "cell_area_um2": 5435.2128,
+        "relays": 110,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1666.077,
+            2220.531
+          ],
+          "min_width_ps": 270.666
+        },
+        "nominal_fj": 37426.074577,
+        "placed_fj": 38587.857913
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 24.0411,
+          "cpu_s": 21.1727,
+          "peak_mib": 128.97
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "outside_budget"
+          },
+          "energy": {
+            "status": "proved"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $lt"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $lt"
+          },
+          "prefix_product_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $lt"
+          }
+        },
+        "trials": {
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "8dcd823b425f08c1a91f43f9c17062a60b556954764ec91316053022153a36d5",
+            "area_um2": 4974.7712,
+            "first_output_ps": 841.22,
+            "active_capture_lead": 2,
+            "depth": 11,
+            "physical_cells": 224,
+            "nominal_fj": 33499.801964,
+            "placement_sha256": "394835dc2a5a1073532385ed9c2f126437570b3d973705eb695106912b54e982"
+          },
+          "energy": {
+            "status": "pass",
+            "graph_sha256": "618042eee2f420d3dcf6ac0a4d729ef34e5c02f2cc6fd75458b74d8bc93c3087",
+            "area_um2": 5077.3696,
+            "first_output_ps": 986.503,
+            "active_capture_lead": 0,
+            "depth": 11,
+            "physical_cells": 229,
+            "nominal_fj": 34428.546257,
+            "placement_sha256": "31818bf1e698c0d8e1b800e478080084ad36e1bc326c484db2c1813b1ab6427f"
+          }
+        },
+        "winner": "energy_lead",
+        "graph_sha256": "8dcd823b425f08c1a91f43f9c17062a60b556954764ec91316053022153a36d5",
+        "selected": "generic.carry.relay",
+        "proof": "RTL SAT and launch equivalence",
+        "depth": 11,
+        "physical_cells": 224,
+        "cell_area_um2": 4974.7712,
+        "relays": 93,
+        "dual_transmitters": 2,
+        "capture_lead": 2,
+        "screen": {
+          "prediction": "unsupported TX2"
+        },
+        "nominal_fj": 33499.801964,
+        "placed_fj": 34926.388883
+      }
+    },
+    "rotate": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 7.3478,
+          "cpu_s": 6.2891,
+          "peak_mib": 129.22
+        },
+        "status": "pass",
+        "graph_sha256": "c0a5101fe29d8d53ca6793d84b7cc7efe652ae64905dac00aad8db747380a6f3",
+        "selected": "generic.carry.balanced",
+        "proof": "RTL SAT",
+        "depth": 9,
+        "physical_cells": 235,
+        "cell_area_um2": 5447.7248,
+        "relays": 72,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1389.174,
+            1984.268
+          ],
+          "min_width_ps": 270.536
+        },
+        "nominal_fj": 36188.030733,
+        "placed_fj": 37509.094341
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 24.3067,
+          "cpu_s": 22.7264,
+          "peak_mib": 129.27
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "outside_budget"
+          },
+          "energy": {
+            "status": "proved"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $shr"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $shr"
+          },
+          "prefix_product_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR unsupported word-level cell $shr"
+          }
+        },
+        "trials": {
+          "energy": {
+            "status": "pass",
+            "graph_sha256": "8987770edcad809cf1831e620a4738c4c3e5c6e306d09115fa4f3318ded72288",
+            "area_um2": 4754.56,
+            "first_output_ps": 573.83,
+            "active_capture_lead": 0,
+            "depth": 7,
+            "physical_cells": 198,
+            "nominal_fj": 30161.862658,
+            "placement_sha256": "cc0607852c4b2c7ed1d9f223ba8550e8507eee98e4ebf735de0220b212ea594f"
+          },
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "9dc437cd8e7909aa3661fdd703fcac27b3312a39aa84b57f5218e2e2b4da677d",
+            "area_um2": 4754.56,
+            "first_output_ps": 573.83,
+            "active_capture_lead": 0,
+            "depth": 7,
+            "physical_cells": 198,
+            "nominal_fj": 30161.862658,
+            "placement_sha256": "cc0607852c4b2c7ed1d9f223ba8550e8507eee98e4ebf735de0220b212ea594f"
+          }
+        },
+        "winner": "energy",
+        "graph_sha256": "8987770edcad809cf1831e620a4738c4c3e5c6e306d09115fa4f3318ded72288",
+        "selected": "generic.carry.balanced",
+        "proof": "RTL SAT and launch equivalence",
+        "depth": 7,
+        "physical_cells": 198,
+        "cell_area_um2": 4754.56,
+        "relays": 46,
+        "dual_transmitters": 2,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "unsupported TX2"
+        },
+        "nominal_fj": 30161.862658,
+        "placed_fj": 31542.980871
+      }
+    },
+    "blend": {
+      "auto": {
+        "process": {
+          "exit": 1,
+          "wall_s": 0.6145,
+          "cpu_s": 0.5976,
+          "peak_mib": 23.29
+        },
+        "status": "fail",
+        "failed_stage": "graph",
+        "error": "ERROR out[0]: direct register bypass from x[0]"
+      },
+      "explore": {
+        "process": {
+          "exit": 1,
+          "wall_s": 1.2468,
+          "cpu_s": 1.1102,
+          "peak_mib": 24.03
+        },
+        "status": "fail",
+        "recipes": {},
+        "trials": {},
+        "failed_stage": "region",
+        "error": "ERROR out[0]: direct register bypass from x[0]"
+      }
+    }
+  }
+}

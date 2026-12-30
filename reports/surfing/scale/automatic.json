@@ -1,0 +1,659 @@
+{
+  "suite_sha256": "304da49c7edb2e5191eb5e0856a12a10bebb5fc39676a786c49f643329f72cd5",
+  "versions": {
+    "python": "3.10.13",
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "g++": "g++ (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
+  },
+  "options": [
+    "--mapper",
+    "auto",
+    "--scheduler",
+    "auto"
+  ],
+  "place_options": [
+    "--optimize"
+  ],
+  "map_only": false,
+  "rows": [
+    {
+      "case": "adc4",
+      "launch": 9,
+      "capture": 5,
+      "map": {
+        "exit": 0,
+        "wall_s": 1.0101,
+        "cpu_s": 0.663,
+        "peak_mib": 24.65
+      },
+      "selected": "arithmetic.word.balanced",
+      "proof": "weighted arithmetic and cell SAT",
+      "score": "area",
+      "levels": 4,
+      "peak_level": 8,
+      "cells": 26,
+      "relays": 18,
+      "counts": {
+        "sxor3": 4,
+        "smaj": 4,
+        "sbuf": 18
+      },
+      "graph_sha256": "db7ad10805f04d4208d8267db88c098c7fac1cda04de8896f2865e66baa08015",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.5289,
+        "cpu_s": 2.8065,
+        "peak_mib": 128.64
+      },
+      "relay_um2": 405.3888,
+      "cell_um2": 1696.6272,
+      "row_um2": 3128.0,
+      "utilization": 0.5424,
+      "physical_cells": 75,
+      "spines": 1,
+      "peak_data_span_um": 23.3,
+      "peak_data_ff": 5.1655,
+      "wire_estimate": {
+        "peak_ff": 17.1923,
+        "max_res_ohm": 38.6256,
+        "max_pair_delta_ff": 1.0491
+      },
+      "placement_sha256": "65047bf1f71554d508c40232dbffa7a5ab40ef4ff36ae44d5523ab0b7076fb00",
+      "status": "placed"
+    },
+    {
+      "case": "adc8",
+      "launch": 17,
+      "capture": 9,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.8607,
+        "cpu_s": 0.7536,
+        "peak_mib": 24.9
+      },
+      "selected": "arithmetic.word.balanced",
+      "proof": "weighted arithmetic and cell SAT",
+      "score": "area",
+      "levels": 8,
+      "peak_level": 16,
+      "cells": 100,
+      "relays": 84,
+      "counts": {
+        "sxor3": 8,
+        "smaj": 8,
+        "sbuf": 84
+      },
+      "graph_sha256": "bf110d20fd78a66dddde31ec5350f22cb9bb1b226c9f67b2b164745d6a191634",
+      "place": {
+        "exit": 0,
+        "wall_s": 4.7423,
+        "cpu_s": 3.9176,
+        "peak_mib": 128.44
+      },
+      "relay_um2": 1891.8144,
+      "cell_um2": 4361.6832,
+      "row_um2": 7967.6416,
+      "utilization": 0.5474246,
+      "physical_cells": 192,
+      "spines": 1,
+      "peak_data_span_um": 26.12,
+      "peak_data_ff": 5.7183,
+      "wire_estimate": {
+        "peak_ff": 17.3367,
+        "max_res_ohm": 35.7676,
+        "max_pair_delta_ff": 1.4208
+      },
+      "placement_sha256": "6e814b5f30b019d86e217983625a4c38f451c190fff15eb020441ad82f9dc7d2",
+      "status": "placed"
+    },
+    {
+      "case": "adc16",
+      "launch": 33,
+      "capture": 17,
+      "map": {
+        "exit": 0,
+        "wall_s": 2.3076,
+        "cpu_s": 1.6328,
+        "peak_mib": 25.4
+      },
+      "selected": "prefix.brent_kung.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 9,
+      "peak_level": 45,
+      "cells": 317,
+      "relays": 256,
+      "counts": {
+        "smaj": 33,
+        "sand": 12,
+        "sbuf": 256,
+        "sxor3": 16
+      },
+      "graph_sha256": "3d12c281d785e6e6871886b53599d9e81e3a6e2752c70f0ea5458039755c3c73",
+      "place": {
+        "exit": 0,
+        "wall_s": 9.459,
+        "cpu_s": 7.094,
+        "peak_mib": 129.0
+      },
+      "relay_um2": 5765.5296,
+      "cell_um2": 11941.4528,
+      "row_um2": 21823.4304,
+      "utilization": 0.547185,
+      "physical_cells": 520,
+      "spines": 2,
+      "peak_data_span_um": 41.68,
+      "peak_data_ff": 9.2914,
+      "wire_estimate": {
+        "peak_ff": 39.0157,
+        "max_res_ohm": 65.0789,
+        "max_pair_delta_ff": 1.5525
+      },
+      "placement_sha256": "bc6243ddaac758265d575dd246da6008b5d467d04dd271aacd43b193e9bc9789",
+      "status": "placed"
+    },
+    {
+      "case": "adc32",
+      "launch": 65,
+      "capture": 33,
+      "map": {
+        "exit": 0,
+        "wall_s": 4.9395,
+        "cpu_s": 3.6994,
+        "peak_mib": 33.09
+      },
+      "selected": "prefix.brent_kung.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 11,
+      "peak_level": 93,
+      "cells": 821,
+      "relays": 684,
+      "counts": {
+        "smaj": 77,
+        "sand": 28,
+        "sbuf": 684,
+        "sxor3": 32
+      },
+      "graph_sha256": "432f732deba7d4623307764f2a7b70ddd3b89121216ea024e3b3d95730385fcc",
+      "place": {
+        "exit": 0,
+        "wall_s": 18.8945,
+        "cpu_s": 14.9121,
+        "peak_mib": 128.54
+      },
+      "relay_um2": 15404.7744,
+      "cell_um2": 28202.048,
+      "row_um2": 52445.2992,
+      "utilization": 0.5377422,
+      "physical_cells": 1222,
+      "spines": 3,
+      "peak_data_span_um": 44.24,
+      "peak_data_ff": 9.8653,
+      "wire_estimate": {
+        "peak_ff": 62.9932,
+        "max_res_ohm": 82.1856,
+        "max_pair_delta_ff": 2.0559
+      },
+      "placement_sha256": "22fc8ff678ae01cf126daaebb9ff2184a693364a726432ed70ecf1e600b884e5",
+      "status": "placed"
+    },
+    {
+      "case": "adc64",
+      "launch": 129,
+      "capture": 65,
+      "map": {
+        "exit": 0,
+        "wall_s": 16.4547,
+        "cpu_s": 10.9589,
+        "peak_mib": 63.61
+      },
+      "selected": "prefix.brent_kung.relay",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 13,
+      "peak_level": 181,
+      "cells": 1998,
+      "relays": 1705,
+      "counts": {
+        "sand": 60,
+        "sbuf": 1705,
+        "smaj": 169,
+        "sxor3": 64
+      },
+      "graph_sha256": "37a31b8072ce9ad7703dd743b1ee4a9394b90a4a7c75e00c261dc5a2a6c11bbd",
+      "place": {
+        "exit": 0,
+        "wall_s": 49.2243,
+        "cpu_s": 38.0287,
+        "peak_mib": 128.92
+      },
+      "relay_um2": 38399.328,
+      "cell_um2": 65585.4016,
+      "row_um2": 119499.6096,
+      "utilization": 0.5488336,
+      "physical_cells": 2873,
+      "spines": 5,
+      "peak_data_span_um": 58.36,
+      "peak_data_ff": 12.9915,
+      "wire_estimate": {
+        "peak_ff": 101.4117,
+        "max_res_ohm": 129.2974,
+        "max_pair_delta_ff": 2.0559
+      },
+      "placement_sha256": "1b15ffa584c00289a47fb324a29d7bdaddc385a95bcefacf551d759b2094d166",
+      "status": "placed"
+    },
+    {
+      "case": "mask4",
+      "launch": 12,
+      "capture": 4,
+      "map": {
+        "exit": 0,
+        "wall_s": 1.7618,
+        "cpu_s": 0.636,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 2,
+      "peak_level": 8,
+      "cells": 12,
+      "relays": 4,
+      "counts": {
+        "sand": 4,
+        "sbuf": 4,
+        "sxor": 4
+      },
+      "graph_sha256": "df9ab4b9ffb9dd05b17f0c1dab147b0addc6f7fecd9e4d1bb7f1b65bc2d92b84",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.7524,
+        "cpu_s": 2.9653,
+        "peak_mib": 128.75
+      },
+      "relay_um2": 90.0864,
+      "cell_um2": 1268.7168,
+      "row_um2": 3027.904,
+      "utilization": 0.4190083,
+      "physical_cells": 53,
+      "spines": 1,
+      "peak_data_span_um": 13.62,
+      "peak_data_ff": 2.978,
+      "wire_estimate": {
+        "peak_ff": 19.6324,
+        "max_res_ohm": 39.6463,
+        "max_pair_delta_ff": 0.9033
+      },
+      "placement_sha256": "e98fba1f89782008a68812425b67414b8fab1c00bc45702e5c001b12aaebefc7",
+      "status": "placed"
+    },
+    {
+      "case": "mask8",
+      "launch": 24,
+      "capture": 8,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.843,
+        "cpu_s": 0.5918,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 2,
+      "peak_level": 16,
+      "cells": 24,
+      "relays": 8,
+      "counts": {
+        "sand": 8,
+        "sbuf": 8,
+        "sxor": 8
+      },
+      "graph_sha256": "825aaf7ec07dbfc9c88673e07f98618962b83c3142e33104383554b845130b59",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.8019,
+        "cpu_s": 2.9563,
+        "peak_mib": 129.08
+      },
+      "relay_um2": 180.1728,
+      "cell_um2": 2292.1984,
+      "row_um2": 4354.176,
+      "utilization": 0.5264368,
+      "physical_cells": 86,
+      "spines": 1,
+      "peak_data_span_um": 23.14,
+      "peak_data_ff": 5.0526,
+      "wire_estimate": {
+        "peak_ff": 28.9166,
+        "max_res_ohm": 62.4432,
+        "max_pair_delta_ff": 1.9383
+      },
+      "placement_sha256": "09fbd3547a8733aea8d8f06646d83693e268fe0acdcbaf005f224e73ba8f146c",
+      "status": "placed"
+    },
+    {
+      "case": "mask16",
+      "launch": 48,
+      "capture": 16,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.623,
+        "cpu_s": 0.5806,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 2,
+      "peak_level": 32,
+      "cells": 48,
+      "relays": 16,
+      "counts": {
+        "sand": 16,
+        "sbuf": 16,
+        "sxor": 16
+      },
+      "graph_sha256": "930509c9b4aebcae5b5bb6b6f3e72ba86d252118284a051da8a83c0f1acd76f1",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.4818,
+        "cpu_s": 3.359,
+        "peak_mib": 128.89
+      },
+      "relay_um2": 360.3456,
+      "cell_um2": 4584.3968,
+      "row_um2": 8678.3232,
+      "utilization": 0.5282584,
+      "physical_cells": 172,
+      "spines": 2,
+      "peak_data_span_um": 27.9,
+      "peak_data_ff": 6.09,
+      "wire_estimate": {
+        "peak_ff": 55.9863,
+        "max_res_ohm": 90.0973,
+        "max_pair_delta_ff": 1.3761
+      },
+      "placement_sha256": "7a5518fbebd6bfe6e903bffc922beebdf53806a384247770f71c091ffbf5f4ff",
+      "status": "placed"
+    },
+    {
+      "case": "mask32",
+      "launch": 96,
+      "capture": 32,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.8106,
+        "cpu_s": 0.7465,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 2,
+      "peak_level": 64,
+      "cells": 96,
+      "relays": 32,
+      "counts": {
+        "sand": 32,
+        "sbuf": 32,
+        "sxor": 32
+      },
+      "graph_sha256": "02d814f3fbddf6815f45ebfa34698e9f59021103a2a2837c8c11ebb37ef03cc8",
+      "place": {
+        "exit": 0,
+        "wall_s": 5.5832,
+        "cpu_s": 4.9446,
+        "peak_mib": 128.76
+      },
+      "relay_um2": 720.6912,
+      "cell_um2": 8948.5824,
+      "row_um2": 16345.6768,
+      "utilization": 0.5474587,
+      "physical_cells": 326,
+      "spines": 3,
+      "peak_data_span_um": 40.82,
+      "peak_data_ff": 8.9056,
+      "wire_estimate": {
+        "peak_ff": 81.5449,
+        "max_res_ohm": 92.4238,
+        "max_pair_delta_ff": 1.9383
+      },
+      "placement_sha256": "26b0baaae69155ac4765655873dc847ab2800f7273533ff7c8b328fd4f25b7ed",
+      "status": "placed"
+    },
+    {
+      "case": "mask64",
+      "launch": 192,
+      "capture": 64,
+      "map": {
+        "exit": 0,
+        "wall_s": 1.1051,
+        "cpu_s": 1.0111,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 2,
+      "peak_level": 128,
+      "cells": 192,
+      "relays": 64,
+      "counts": {
+        "sand": 64,
+        "sbuf": 64,
+        "sxor": 64
+      },
+      "graph_sha256": "9279cf134e71a2edcd27d39e0566bcdf7bc6650098d25a2d91f982af4e205577",
+      "place": {
+        "exit": 0,
+        "wall_s": 8.7834,
+        "cpu_s": 8.5565,
+        "peak_mib": 129.32
+      },
+      "relay_um2": 1441.3824,
+      "cell_um2": 17897.1648,
+      "row_um2": 32618.784,
+      "utilization": 0.5486766,
+      "physical_cells": 652,
+      "spines": 6,
+      "peak_data_span_um": 46.72,
+      "peak_data_ff": 10.1947,
+      "wire_estimate": {
+        "peak_ff": 135.3427,
+        "max_res_ohm": 171.1195,
+        "max_pair_delta_ff": 1.9383
+      },
+      "placement_sha256": "9998edc3f73857d6931bfae409752b985f35ff637f6687a83cbee35e83cc3bc6",
+      "status": "placed"
+    },
+    {
+      "case": "mul3x5",
+      "launch": 8,
+      "capture": 8,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.4574,
+        "cpu_s": 0.4507,
+        "peak_mib": 38.29
+      },
+      "selected": "arithmetic.word.relay",
+      "proof": "weighted arithmetic and cell SAT",
+      "score": "area",
+      "levels": 8,
+      "peak_level": 14,
+      "cells": 88,
+      "relays": 53,
+      "counts": {
+        "sand": 18,
+        "sbuf": 53,
+        "sxor": 3,
+        "sxor3": 7,
+        "smaj": 7
+      },
+      "graph_sha256": "212e129c66c70a371ad867b13a84e36db422d32fb868be13d5e45ba20a4cc63d",
+      "place": {
+        "exit": 0,
+        "wall_s": 2.3046,
+        "cpu_s": 2.2786,
+        "peak_mib": 130.03
+      },
+      "relay_um2": 1193.6448,
+      "cell_um2": 3791.136,
+      "row_um2": 6906.624,
+      "utilization": 0.548913,
+      "physical_cells": 165,
+      "spines": 1,
+      "peak_data_span_um": 40.32,
+      "peak_data_ff": 8.8845,
+      "wire_estimate": {
+        "peak_ff": 16.9767,
+        "max_res_ohm": 42.1398,
+        "max_pair_delta_ff": 1.3902
+      },
+      "placement_sha256": "55e2c62ceaa560b8bb39b9a79e2ea2e6935236dabfa9bcdd6d9ab277622c7e52",
+      "status": "placed"
+    },
+    {
+      "case": "mul5x7",
+      "launch": 12,
+      "capture": 12,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.7076,
+        "cpu_s": 0.6984,
+        "peak_mib": 38.29
+      },
+      "selected": "arithmetic.word.relay",
+      "proof": "weighted arithmetic and cell SAT",
+      "score": "area",
+      "levels": 12,
+      "peak_level": 28,
+      "cells": 240,
+      "relays": 149,
+      "counts": {
+        "sbuf": 149,
+        "sand": 40,
+        "sxor": 5,
+        "sxor3": 23,
+        "smaj": 23
+      },
+      "graph_sha256": "8806a75cfc4313740aacc62bdc8da416ccdda789bd1f0392e70edfc3f06a2c4f",
+      "place": {
+        "exit": 0,
+        "wall_s": 4.1253,
+        "cpu_s": 4.0801,
+        "peak_mib": 128.71
+      },
+      "relay_um2": 3355.7184,
+      "cell_um2": 8718.3616,
+      "row_um2": 16000.3456,
+      "utilization": 0.5448858,
+      "physical_cells": 362,
+      "spines": 1,
+      "peak_data_span_um": 42.06,
+      "peak_data_ff": 9.3384,
+      "wire_estimate": {
+        "peak_ff": 24.9634,
+        "max_res_ohm": 45.3295,
+        "max_pair_delta_ff": 1.8206
+      },
+      "placement_sha256": "071abfa4188f542f6248b9ead9e194f946fb7ecc57fd7d522c847e9cabe47f58",
+      "status": "placed"
+    },
+    {
+      "case": "split",
+      "launch": 27,
+      "capture": 11,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.6149,
+        "cpu_s": 0.6061,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.carry.relay",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 8,
+      "peak_level": 19,
+      "cells": 122,
+      "relays": 89,
+      "counts": {
+        "sand": 13,
+        "sxor": 7,
+        "sxor3": 9,
+        "sbuf": 89,
+        "smaj": 4
+      },
+      "graph_sha256": "5da667a12bf4cc8db46032d0d83ada7e3eb864675dd5c094dd8f170586030989",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.0101,
+        "cpu_s": 2.9758,
+        "peak_mib": 128.46
+      },
+      "relay_um2": 2004.4224,
+      "cell_um2": 5492.768,
+      "row_um2": 10044.6336,
+      "utilization": 0.5468361,
+      "physical_cells": 230,
+      "spines": 1,
+      "peak_data_span_um": 36.96,
+      "peak_data_ff": 8.2823,
+      "wire_estimate": {
+        "peak_ff": 24.0344,
+        "max_res_ohm": 40.1289,
+        "max_pair_delta_ff": 1.3902
+      },
+      "placement_sha256": "6543d2fbc7e0df440e0d18b9e2a226d307e8659a123927fcacf3c157ab1b297f",
+      "status": "placed"
+    },
+    {
+      "case": "broadcast31",
+      "launch": 32,
+      "capture": 32,
+      "map": {
+        "exit": 0,
+        "wall_s": 0.6515,
+        "cpu_s": 0.6427,
+        "peak_mib": 38.29
+      },
+      "selected": "generic.parity.relay",
+      "proof": "RTL SAT",
+      "score": "area",
+      "levels": 5,
+      "peak_level": 49,
+      "cells": 199,
+      "relays": 153,
+      "counts": {
+        "sbuf": 153,
+        "sxor3": 15,
+        "sxor": 31
+      },
+      "graph_sha256": "978e9370c8585e8986a31d841137bd46e1b538ef03d4eff791d64235772d2b09",
+      "place": {
+        "exit": 0,
+        "wall_s": 3.9316,
+        "cpu_s": 3.8886,
+        "peak_mib": 128.64
+      },
+      "relay_um2": 3445.8048,
+      "cell_um2": 8488.1408,
+      "row_um2": 15712.5696,
+      "utilization": 0.5402134,
+      "physical_cells": 335,
+      "spines": 1,
+      "peak_data_span_um": 38.34,
+      "peak_data_ff": 8.5928,
+      "wire_estimate": {
+        "peak_ff": 61.7455,
+        "max_res_ohm": 86.2531,
+        "max_pair_delta_ff": 1.4796
+      },
+      "placement_sha256": "0ebcf117bd1b5b6599ff9a11b004527464cd43da1750e1ece30ef1f9435afc21",
+      "status": "placed"
+    }
+  ]
+}

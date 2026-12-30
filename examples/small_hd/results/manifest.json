@@ -1,0 +1,114 @@
+{
+  "top": "small_hd_wave",
+  "inputs": [
+    "a",
+    "b"
+  ],
+  "output": [
+    "result"
+  ],
+  "words": 10000,
+  "middles": [],
+  "check_launch_clocks": true,
+  "seed": null,
+  "launches": [
+    "_40_",
+    "_41_",
+    "_42_",
+    "_43_",
+    "_44_",
+    "_45_",
+    "_46_",
+    "_47_",
+    "_48_",
+    "_49_",
+    "_50_",
+    "_51_",
+    "_52_",
+    "_53_",
+    "_54_",
+    "_55_",
+    "_56_",
+    "_57_",
+    "_58_",
+    "_59_",
+    "_60_",
+    "_61_",
+    "_62_",
+    "_63_"
+  ],
+  "captures": [
+    "_32_",
+    "_33_",
+    "_34_",
+    "_35_",
+    "_36_",
+    "_37_",
+    "_38_",
+    "_39_"
+  ],
+  "custom": {
+    "manifest_sha256": "d7c7d6bb54e2540f6a812fa8fb27628091f88f80bf3a21d94ce34cb3ac51a4a6",
+    "vectors_sha256": "8e60ad6e8b9dfafcca345a138b4b41d96657fc5abc4aa4f5dda766a8450952e4",
+    "launch": [
+      [
+        "a",
+        12
+      ],
+      [
+        "b",
+        12
+      ]
+    ],
+    "capture": [
+      [
+        "result",
+        8
+      ]
+    ]
+  },
+  "route": "build/trials/custom_xzgtphkp_repaired/route/small_hd_wave",
+  "annotation": {
+    "tt": {
+      "cell_arcs": 140,
+      "conditional_arcs": 72,
+      "wires": 136,
+      "flops": 32,
+      "sdf_sha256": "8ab4948074d9d5573c26ac4b4e8954cc2e66c7a74b8b7c205f38b6332393e767",
+      "raw_sdf_sha256": "599b6c6ceef940dfa2b2a3fc54e98de913ba449d91ac2813a22559a7b62aa52b"
+    },
+    "ff": {
+      "cell_arcs": 140,
+      "conditional_arcs": 72,
+      "wires": 136,
+      "flops": 32,
+      "sdf_sha256": "245fb04268c21ec75a052be1a6fb439271fac7beabb7aace928b41387c634676",
+      "raw_sdf_sha256": "92756767eca93c0a4a9c5eb76f8e87961d6547ccd40ef752fd23729a371608dc"
+    },
+    "ss": {
+      "cell_arcs": 140,
+      "conditional_arcs": 72,
+      "wires": 136,
+      "flops": 32,
+      "sdf_sha256": "1700aa571459fc8e0834b3eb4d8d6da1b18b6f6aa579b2a09959921880fc1082",
+      "raw_sdf_sha256": "56b1cc5e5096167a18d4538d45c216f187e28dd360bf7936fe576a6953d1ca9c"
+    }
+  },
+  "source_sha256": {
+    "routed.v": "ec81fd4bbdbc1d3e39426a69f70cf8aa0e401848e49b8758a61ec03339eeecc9",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "bab0636ccafd5f06cb398b97fba9a2ece85e7eb4362ab581fb151486d8b64bb0",
+    "routed.spef": "54a6ada12ca7afcc6d4060c37c5b2506ec24bcc9d84032410162ba4885ee6ddd",
+    "timing.json": "ae8070803b48537688ead1df7991bcea2b75f5e4bd59bbb50fbeaab360c38b29"
+  },
+  "sha256": {
+    "routed.v": "ec81fd4bbdbc1d3e39426a69f70cf8aa0e401848e49b8758a61ec03339eeecc9",
+    "cells.v": "55a57258e39c1eec3fb45912ccad77d04e8addd5b5e88a039e05f20135c452e8",
+    "gate_tb.sv": "a1678f112d6e970f1f27cd74f7143e8c2640ead61dc5046b15e7bbf94e02cb66",
+    "timing.json": "ae8070803b48537688ead1df7991bcea2b75f5e4bd59bbb50fbeaab360c38b29",
+    "vectors.hex": "5afb538addec5fc670a87c32d8327ab03a1517a6329cebef0f47da22dc8f7de9",
+    "directional.json": "073757e10e56f76b4143f94edf4c041dbbe46b33381ed15b9da77d629630627f"
+  }
+}

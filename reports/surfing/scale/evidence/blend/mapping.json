@@ -1,0 +1,441 @@
+{
+  "bypasses": {
+    "out[0]": {
+      "input": 0,
+      "launch": "x[0]",
+      "relays": [
+        25,
+        35,
+        44,
+        52
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "cells": 139,
+      "components_fj": {
+        "assist": 14043.415707,
+        "logic": 3412.106638,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1672.105745
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 17
+      },
+      "depth": 11,
+      "estimated_fj": 36338.084229,
+      "graph_sha256": "b0c3b62d5874cc9d5e6d189b08e5ce2456c39771dc5ca2f9d567709f0c36e16a",
+      "key": "generic.original.balanced",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36338.084229,
+        11,
+        139
+      ],
+      "reason": "higher rank",
+      "scheduler": "balanced",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "original",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 139,
+      "components_fj": {
+        "assist": 14043.415707,
+        "logic": 3412.106638,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1672.105745
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 17
+      },
+      "depth": 11,
+      "estimated_fj": 36338.084229,
+      "graph_sha256": "7565b878a19d988067880d191b7a27ca8d679cf973f99ea853977c7786810836",
+      "key": "generic.original.relay",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36338.084229,
+        11,
+        139
+      ],
+      "reason": "higher rank",
+      "scheduler": "relay",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "original",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 138,
+      "components_fj": {
+        "assist": 13919.64144,
+        "logic": 3346.028858,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1664.451796
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 15,
+        "sxor3": 1
+      },
+      "depth": 11,
+      "estimated_fj": 36140.578232,
+      "graph_sha256": "90b3c215e2fa2aadca9004cdfb44fc40c36fcdce605952cfa73e8e4e09c0c2d0",
+      "key": "generic.parity.balanced",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36140.578232,
+        11,
+        138
+      ],
+      "reason": "higher rank",
+      "scheduler": "balanced",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "parity",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 138,
+      "components_fj": {
+        "assist": 13919.64144,
+        "logic": 3346.028858,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1664.451796
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 15,
+        "sxor3": 1
+      },
+      "depth": 11,
+      "estimated_fj": 36140.578232,
+      "graph_sha256": "12cb7c7b9b72f5574519b52169459738c027c7fb1b34ab2d6495feafca790798",
+      "key": "generic.parity.relay",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36140.578232,
+        11,
+        138
+      ],
+      "reason": "higher rank",
+      "scheduler": "relay",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "parity",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 78,
+      "components_fj": {
+        "assist": 7748.647331,
+        "logic": 1864.376226,
+        "relays": 4898.008791,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 4724.169403,
+        "wire": 1046.351164
+      },
+      "counts": {
+        "sand": 3,
+        "sbuf": 58,
+        "smaj": 7,
+        "sxor": 3,
+        "sxor3": 7
+      },
+      "depth": 7,
+      "estimated_fj": 21802.595323,
+      "graph_sha256": "6b49663f64742757152d6a68f4784dc922c25c9ff36a3c499694055cb16956bd",
+      "key": "generic.carry.balanced",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        21802.595323,
+        7,
+        78
+      ],
+      "reason": "higher rank",
+      "scheduler": "balanced",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "carry",
+      "two_load_pairs": 27
+    },
+    {
+      "cells": 78,
+      "components_fj": {
+        "assist": 7748.647331,
+        "logic": 1864.376226,
+        "relays": 4898.008791,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 4724.169403,
+        "wire": 1046.351164
+      },
+      "counts": {
+        "sand": 3,
+        "sbuf": 58,
+        "smaj": 7,
+        "sxor": 3,
+        "sxor3": 7
+      },
+      "depth": 7,
+      "estimated_fj": 21802.595323,
+      "graph_sha256": "6b49663f64742757152d6a68f4784dc922c25c9ff36a3c499694055cb16956bd",
+      "key": "generic.carry.relay",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        21802.595323,
+        7,
+        78
+      ],
+      "reason": "higher rank",
+      "scheduler": "relay",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "carry",
+      "two_load_pairs": 27
+    },
+    {
+      "cells": 138,
+      "components_fj": {
+        "assist": 13919.64144,
+        "logic": 3346.028858,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1664.451796
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 15,
+        "sxor3": 1
+      },
+      "depth": 11,
+      "estimated_fj": 36140.578232,
+      "graph_sha256": "abb8d867ecc849a0e85875dcb8e01f73e11cf35ccde90a5ebcf7206561f77051",
+      "key": "generic.packed.balanced",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36140.578232,
+        11,
+        138
+      ],
+      "reason": "higher rank",
+      "scheduler": "balanced",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "packed",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 138,
+      "components_fj": {
+        "assist": 13919.64144,
+        "logic": 3346.028858,
+        "relays": 8444.842744,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 7244.570988,
+        "wire": 1664.451796
+      },
+      "counts": {
+        "sand": 15,
+        "sbuf": 100,
+        "smaj": 7,
+        "sxor": 15,
+        "sxor3": 1
+      },
+      "depth": 11,
+      "estimated_fj": 36140.578232,
+      "graph_sha256": "9e974ee834c7545c7107a87dd926647c85a725b5525f03ee679b095201e22659",
+      "key": "generic.packed.relay",
+      "mapper": "generic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        36140.578232,
+        11,
+        138
+      ],
+      "reason": "higher rank",
+      "scheduler": "relay",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "packed",
+      "two_load_pairs": 39
+    },
+    {
+      "cells": 57,
+      "components_fj": {
+        "assist": 5618.858737,
+        "logic": 1864.376226,
+        "relays": 3124.591815,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 4165.400207,
+        "wire": 851.901494
+      },
+      "counts": {
+        "sand": 3,
+        "sbuf": 37,
+        "smaj": 7,
+        "sxor": 3,
+        "sxor3": 7
+      },
+      "depth": 6,
+      "estimated_fj": 17146.170887,
+      "graph_sha256": "a1ee79cad69e990867deef1eee09e7f3cbe282378703d8733b5ddfa3f628e57c",
+      "key": "arithmetic.word.balanced",
+      "mapper": "arithmetic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        17146.170887,
+        6,
+        57
+      ],
+      "reason": "lowest rank, first in generation order on ties",
+      "scheduler": "balanced",
+      "spines": 1,
+      "status": "selected",
+      "strategy": "word",
+      "two_load_pairs": 27
+    },
+    {
+      "cells": 57,
+      "components_fj": {
+        "assist": 5618.858737,
+        "logic": 1864.376226,
+        "relays": 3124.591815,
+        "surf_rx": 441.587166,
+        "surf_tx": 1079.455241,
+        "timing": 4165.400207,
+        "wire": 851.901494
+      },
+      "counts": {
+        "sand": 3,
+        "sbuf": 37,
+        "smaj": 7,
+        "sxor": 3,
+        "sxor3": 7
+      },
+      "depth": 6,
+      "estimated_fj": 17146.170887,
+      "graph_sha256": "a1ee79cad69e990867deef1eee09e7f3cbe282378703d8733b5ddfa3f628e57c",
+      "key": "arithmetic.word.relay",
+      "mapper": "arithmetic",
+      "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+      "rank": [
+        17146.170887,
+        6,
+        57
+      ],
+      "reason": "tie in generation order",
+      "scheduler": "relay",
+      "spines": 1,
+      "status": "unselected",
+      "strategy": "word",
+      "two_load_pairs": 27
+    },
+    {
+      "mapper": "prefix",
+      "reason": "operand requires a bit-level proof",
+      "status": "unsupported"
+    }
+  ],
+  "duplication": {
+    "before_sha256": "a1ee79cad69e990867deef1eee09e7f3cbe282378703d8733b5ddfa3f628e57c",
+    "capture_lead": 2,
+    "capture_lead_limit": 2,
+    "cells_after": 46,
+    "cells_before": 57,
+    "components_fj": {
+      "assist": 4503.255187,
+      "logic": 1864.376226,
+      "relays": 2195.659113,
+      "surf_rx": 441.587166,
+      "surf_tx": 1079.455241,
+      "timing": 4165.400207,
+      "wire": 767.708053
+    },
+    "counts": {
+      "branch": 7,
+      "leaf": 14,
+      "sand": 3,
+      "sbuf": 26,
+      "smaj": 7,
+      "spine": 22,
+      "surf_rx": 8,
+      "surf_tap_240": 7,
+      "surf_tx": 15,
+      "sxor": 3,
+      "sxor3": 7
+    },
+    "depth_after": 6,
+    "depth_before": 6,
+    "estimated_fj": 15017.441195,
+    "input_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "launch_bits": 15,
+    "model_sha256": "60db7ca6a2ced3c99783e334b7d4132ffdf574a8b440f6922a7240c963f15ecb",
+    "physical_inputs": 15,
+    "score": "energy",
+    "sites_after": 1138,
+    "sites_before": 1237,
+    "spines": 1,
+    "wire_ff": 236.94693
+  },
+  "graph_sha256": "d85b6970015201a074d8722caa3190733b447502cdef35d048c1967ac9c982f5",
+  "name": "blend_wave",
+  "proof": "weighted arithmetic and cell SAT and launch equivalence",
+  "score": "energy",
+  "selected": "arithmetic.word.balanced"
+}

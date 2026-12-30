@@ -1,0 +1,66 @@
+{
+  "ss_trim": {
+    "period_ps": 4800,
+    "high_bias_ps": 120,
+    "sta": {
+      "bridge_width_ps": 794,
+      "bridge_setup_ps": 1655,
+      "bridge_hold_ps": 1477,
+      "gate_setup_ps": 802,
+      "gate_hold_ps": 2509,
+      "gate_low_ps": 1746,
+      "launch_enable": {
+        "arrival_ps": 2539,
+        "slew_ps": 735
+      },
+      "drained": {
+        "arrival_ps": 2482,
+        "slew_ps": 672
+      }
+    },
+    "spice": {
+      "pulses": 8,
+      "delay_ps": [
+        579.58,
+        580.25
+      ],
+      "high_ps": [
+        2557.35,
+        2558.09
+      ],
+      "low_ps": [
+        2242.57,
+        2242.57
+      ],
+      "slew_ps": [
+        143.04,
+        431.35
+      ],
+      "leaves": {
+        "delay_ps": [
+          2710.64,
+          2812.66
+        ],
+        "high_ps": [
+          1876.57,
+          1941.52
+        ],
+        "low_ps": [
+          2859.01,
+          2923.41
+        ],
+        "slew_ps": [
+          174.8,
+          615.69
+        ]
+      },
+      "deck_sha256": "078026f36b380227bff89684239c4dfddc5491ee64e90a92d4f6e414e9bb4ba4",
+      "samples_sha256": "8d0137404187d7ac3925cf2ca4821e527ebd673ee20484abf7a8a2a581f0f6d1",
+      "checked_q_samples": 832,
+      "spine_input_delay_ps": [
+        4025.36,
+        4109.45
+      ]
+    }
+  }
+}

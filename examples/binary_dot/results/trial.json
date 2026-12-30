@@ -1,0 +1,79 @@
+{
+  "top": "binary_dot_wave",
+  "source": "binary_dot.sv",
+  "tools": {
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+    "sta": "OpenSTA 2.7.0 9c9b5659d6"
+  },
+  "core_um": 130,
+  "die_um": 150,
+  "bits": [
+    19,
+    4,
+    0
+  ],
+  "or_seed": -1,
+  "threads": 4,
+  "area_um2": 1167.0,
+  "mapped_area_um2": 1137.3408,
+  "mapped_sequential_um2": 460.4416,
+  "clock_sinks": 23,
+  "launch_clock_stages": 0,
+  "clock_buffers": 3,
+  "clock_dummy_loads": 1,
+  "delay_cells": 36,
+  "delay_cell_counts": {
+    "sky130_fd_sc_hd__dlygate4sd3_1": 36
+  },
+  "delay_area_um2": 360.3456,
+  "sha256": {
+    "routed.v": "b7b2008cd9d0a4e91f0a09d7dd245f83d42d564e5083253006e65e3994ec51a4",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "50e636a26a84a7168afe94f2bce13581795c16bd0faf1e72d7fa77675f19a371",
+    "routed.spef": "b003a9459518c007fed7860bd69e847002a9d5c41c69d7da5c4dd9c5f0c82228",
+    "timing.json": "1ff7c060b07d7afd0b3f061649f7e3e36fd031f8057fd34085225d7734124b76",
+    "binary_dot.sv": "8f0b7cd961031e395b3a03cdcc9d58b924160dd25729fca0242ea7ca00fd7666",
+    "mapped.json": "62a3265a90d5d7b759f310740132ca27801c830163777c96535c5ba85edc4bed",
+    "stats.json": "44768091cc26420a7d02df03b7a92aec2ad87dcd1d1009cc1d27d434f8da7a4f",
+    "openroad.log": "a585ae388a61ba809408f0e33820b4d2f970165af3de751d2d60d498b9e4a9af",
+    "summary.json": "0b69a9152892b02a866cba682f95c6324eafed416eb590a9f472e24b3049cf25",
+    "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+    "plan.json": "12ec979d70c40b48c940674bba3d25991563ac6f60b1a520b62af14d28fd94cc",
+    "base.v": "1a7d71b8153951795f96439c9b5cb09ce84fa65faef9ab553f1adafb2ba141b7",
+    "base.json": "22a6f40842a51600c9e88b8c290a5968ca72a17887cc64026b06d3d9391c65f0",
+    "equivalence.json": "fa07338bbf399c9870ef24367a4cc582f58f537fc40a24ff5bbc29b91608d128"
+  },
+  "windows": {
+    "tt_025C_1v80": {
+      "min_period_ps": 2611,
+      "max_period_ps": 3203,
+      "feasible": true,
+      "pulse_floor_ps": 748,
+      "data_floor_ps": 2611
+    },
+    "ff_n40C_1v95": {
+      "min_period_ps": 1701,
+      "max_period_ps": 2097,
+      "feasible": true,
+      "pulse_floor_ps": 492,
+      "data_floor_ps": 1701
+    },
+    "ss_n40C_1v40": {
+      "min_period_ps": 10909,
+      "max_period_ps": 11727,
+      "feasible": true,
+      "pulse_floor_ps": 3002,
+      "data_floor_ps": 10909
+    },
+    "all": {
+      "min_period_ps": 10909,
+      "max_period_ps": 2097,
+      "feasible": false,
+      "pulse_floor_ps": 3002,
+      "data_floor_ps": 10909
+    }
+  }
+}

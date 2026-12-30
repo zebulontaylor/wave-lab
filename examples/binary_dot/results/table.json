@@ -1,0 +1,240 @@
+{
+  "feasible": true,
+  "errors": [],
+  "reference_ps": 10000,
+  "sensor_bits": 2,
+  "step_ps": 100,
+  "jitter_ps": 5,
+  "drift_ppm": 1000,
+  "entries": [
+    {
+      "lo": 0,
+      "hi": 0,
+      "clk_code": 3,
+      "tag": "ss",
+      "corner": "ss_n40C_1v40",
+      "period_ps": 11300,
+      "reference_margin_ps": 998
+    },
+    {
+      "lo": 1,
+      "hi": 1,
+      "clk_code": 2,
+      "tag": "tt",
+      "corner": "tt_025C_1v80",
+      "period_ps": 2900,
+      "reference_margin_ps": 1824
+    },
+    {
+      "lo": 3,
+      "hi": 3,
+      "clk_code": 1,
+      "tag": "ff",
+      "corner": "ff_n40C_1v95",
+      "period_ps": 1900,
+      "reference_margin_ps": 1909
+    }
+  ],
+  "scenarios": {
+    "tt": {
+      "corner": "tt_025C_1v80",
+      "min_period_ps": 2611,
+      "max_period_ps": 3203,
+      "pulse_min_period_ps": 748,
+      "directional_min_period_ps": 2253,
+      "rejected_by": null,
+      "candidates": 5,
+      "point": {
+        "period_ps": 2900,
+        "short_ps": 2892,
+        "long_ps": 2908,
+        "short_half_ps": 1443,
+        "period_margin_ps": 281,
+        "combined_margin_fs": 281000,
+        "checks": {
+          "setup": {
+            "corner": "tt_025C_1v80",
+            "node": "_72_/D:rise",
+            "slack_ps": 563
+          },
+          "hold": {
+            "corner": "tt_025C_1v80",
+            "node": "_71_/D:fall",
+            "slack_ps": 295
+          },
+          "internal": {
+            "corner": "tt_025C_1v80",
+            "node": "wp_delay_6_0/X",
+            "slack_ps": 1156
+          }
+        },
+        "launch": {
+          "period_ps": 2900,
+          "launch_bits": 19,
+          "checked_edges": 38,
+          "uncertainty_ps": 20,
+          "jitter_ps": 5,
+          "drift_ppm": 1000,
+          "worst": {
+            "setup": {
+              "pin": "_89_/D",
+              "edge": "negedge",
+              "skew_fs": 44,
+              "wire_fs": 238,
+              "setup_slack_fs": 1345962,
+              "hold_slack_fs": 1436709
+            },
+            "hold": {
+              "pin": "_74_/D",
+              "edge": "posedge",
+              "skew_fs": 4342,
+              "wire_fs": 58,
+              "setup_slack_fs": 1389583,
+              "hold_slack_fs": 1427639
+            }
+          },
+          "passed": true
+        }
+      }
+    },
+    "ff": {
+      "corner": "ff_n40C_1v95",
+      "min_period_ps": 1701,
+      "max_period_ps": 2097,
+      "pulse_min_period_ps": 492,
+      "directional_min_period_ps": 1461,
+      "rejected_by": null,
+      "candidates": 3,
+      "point": {
+        "period_ps": 1900,
+        "short_ps": 1893,
+        "long_ps": 1907,
+        "short_half_ps": 944,
+        "period_margin_ps": 190,
+        "combined_margin_fs": 190000,
+        "checks": {
+          "setup": {
+            "corner": "ff_n40C_1v95",
+            "node": "_72_/D:fall",
+            "slack_ps": 384
+          },
+          "hold": {
+            "corner": "ff_n40C_1v95",
+            "node": "_71_/D:fall",
+            "slack_ps": 190
+          },
+          "internal": {
+            "corner": "ff_n40C_1v95",
+            "node": "wp_delay_6_4/X",
+            "slack_ps": 770
+          }
+        },
+        "launch": {
+          "period_ps": 1900,
+          "launch_bits": 19,
+          "checked_edges": 38,
+          "uncertainty_ps": 20,
+          "jitter_ps": 5,
+          "drift_ppm": 1000,
+          "worst": {
+            "setup": {
+              "pin": "_89_/D",
+              "edge": "negedge",
+              "skew_fs": 45,
+              "wire_fs": 243,
+              "setup_slack_fs": 865214,
+              "hold_slack_fs": 944198
+            },
+            "hold": {
+              "pin": "_74_/D",
+              "edge": "posedge",
+              "skew_fs": 3570,
+              "wire_fs": 59,
+              "setup_slack_fs": 896597,
+              "hold_slack_fs": 933748
+            }
+          },
+          "passed": true
+        }
+      }
+    },
+    "ss": {
+      "corner": "ss_n40C_1v40",
+      "min_period_ps": 10909,
+      "max_period_ps": 11727,
+      "pulse_min_period_ps": 3002,
+      "directional_min_period_ps": 10335,
+      "rejected_by": null,
+      "candidates": 8,
+      "point": {
+        "period_ps": 11300,
+        "short_ps": 11283,
+        "long_ps": 11317,
+        "short_half_ps": 5639,
+        "period_margin_ps": 374,
+        "combined_margin_fs": 374000,
+        "checks": {
+          "setup": {
+            "corner": "ss_n40C_1v40",
+            "node": "_70_/D:fall",
+            "slack_ps": 749
+          },
+          "hold": {
+            "corner": "ss_n40C_1v40",
+            "node": "_71_/D:rise",
+            "slack_ps": 410
+          },
+          "internal": {
+            "corner": "ss_n40C_1v40",
+            "node": "wp_delay_5_3/X",
+            "slack_ps": 2849
+          }
+        },
+        "launch": {
+          "period_ps": 11300,
+          "launch_bits": 19,
+          "checked_edges": 38,
+          "uncertainty_ps": 20,
+          "jitter_ps": 5,
+          "drift_ppm": 1000,
+          "worst": {
+            "setup": {
+              "pin": "_89_/D",
+              "edge": "negedge",
+              "skew_fs": 40,
+              "wire_fs": 221,
+              "setup_slack_fs": 5031641,
+              "hold_slack_fs": 5637090
+            },
+            "hold": {
+              "pin": "_74_/D",
+              "edge": "posedge",
+              "skew_fs": 12898,
+              "wire_fs": 53,
+              "setup_slack_fs": 5560195,
+              "hold_slack_fs": 5533476
+            }
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "launch_aware": true,
+  "hold_cycles": 8,
+  "sha256": {
+    "timing.json": "1ff7c060b07d7afd0b3f061649f7e3e36fd031f8057fd34085225d7734124b76",
+    "summary.json": "0b69a9152892b02a866cba682f95c6324eafed416eb590a9f472e24b3049cf25",
+    "routed.v": "b7b2008cd9d0a4e91f0a09d7dd245f83d42d564e5083253006e65e3994ec51a4",
+    "directional.json": "871e710e1b4c875feac522811004b50e7ac1e8404cd468fa252968a778da6a89",
+    "tt.sdf": "4845ab4a7e9fbdc1104d2a4fd40b4a44fcf832237f14488c247751b02e602e66",
+    "ff.sdf": "7f85d67a57f980d3044dc762c01783aa26f41c096575ace4be7c2ce785615a89",
+    "ss.sdf": "d64b5ff4a6b9d2f570a46c908fdb1412d157fc89bed39c2c6edf963ca79ce0c0",
+    "sensor.json": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "sensor_routed.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+    "ff/raw.sdf": "e8da752d12d541c0c0fc97173a5dfbfe3b27e4ec574db21ef9f4c25f0bcf9fd9",
+    "tt/raw.sdf": "d68bbe8df345c04784f0cc898258488be660e6dcd856e0cec29562de78aba528",
+    "ss/raw.sdf": "bf25d8af6b68922d8d5ea9216cf84898a823a4c90e3aef67bbdf87f48e9f3982",
+    "launch_inputs.json": "c7bedb1afcc80fb5d125e41094e40c4162a5ce422b70c13407abb184c10b6a9e"
+  }
+}

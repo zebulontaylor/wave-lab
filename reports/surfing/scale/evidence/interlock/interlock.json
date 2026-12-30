@@ -1,0 +1,211 @@
+{
+  "snapshot_sha256": "1e820e52e665e7a5e332fe7425ae117e1aacf030a7e2871e0bafd0d108b3c65e",
+  "inputs_sha256": "e6ea8a8e610cdaff8de2b8f02954b97fd38d8559a2d26fa65ab1c9627e280a84",
+  "candidates": {
+    "energy_lead": "19866de467f9ffb6995805555f54e0140d20a6fb4030ce53d9384b451dee6e97",
+    "energy": "43291dc2a30547c57ebfe8cf32df0b8a2edaef31c95cdae6282ae459d4c88a5b"
+  },
+  "policy_sha256": "f1d002b635bf6b6165b1a55fd93f1adffa8802b0edd081431601334bc2c8d460",
+  "versions": {
+    "python": "3.10.13",
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "g++": "g++ (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)",
+    "ngspice": "ngspice-45.2 : Circuit level simulation program",
+    "openroad": "v2.0-27801-ge06ca0f5f2"
+  },
+  "status": "pass",
+  "process": {
+    "exit": 0,
+    "wall_s": 384.326,
+    "cpu_s": 308.4368,
+    "peak_mib": 656.52
+  },
+  "training": {
+    "energy_lead": {
+      "status": "rejected",
+      "stage": "route",
+      "reason": "__main__.py: error: OpenRCX skipped a segment of a wire loop",
+      "solver_seconds": 79.3406
+    },
+    "energy": {
+      "status": "pass",
+      "solver_seconds": 110.3141,
+      "spef_sha256": "ea2250f4c3a35578537b6a86d77f17ab8777a6d7864e42b840e223d7a1afb2a3",
+      "violations": 0,
+      "nets": 416,
+      "sinks": 624,
+      "attempts": [
+        {
+          "period_ps": 640,
+          "high_ps": 320,
+          "offset_ps": 70,
+          "status": "selected"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "top": "interlock_wave",
+    "depth": 11,
+    "inputs": 25,
+    "launch_rail_pairs": 35,
+    "capture_lead": 0,
+    "outputs": 3,
+    "logic_cells": 119,
+    "relays": 64,
+    "profile": "folded",
+    "physical_cells": 230,
+    "cell_area_um2": 5405.184,
+    "occupied_um2": {
+      "io": 1133.5872,
+      "logic": 3193.0624,
+      "timing": 1078.5344
+    },
+    "placed_core_area_um2": 9864.4608,
+    "transmitters": 25,
+    "dual_transmitters": 10,
+    "policy_sha256": "e6682d73acf4a2d642baa32c93db720cb7308faf628686c12e143b4abe4f6138",
+    "graph_sha256": "43291dc2a30547c57ebfe8cf32df0b8a2edaef31c95cdae6282ae459d4c88a5b",
+    "spef_sha256": "ea2250f4c3a35578537b6a86d77f17ab8777a6d7864e42b840e223d7a1afb2a3",
+    "corner": "tt",
+    "wiring": "coupled SPEF",
+    "energy_interval": "VDD from startup through drain",
+    "period_ps": 640,
+    "high_ps": 320,
+    "offset_ps": 70,
+    "read_ps": 1830.0,
+    "release_code": 183,
+    "reserve_ps": [
+      235.5,
+      205.5
+    ],
+    "training": {
+      "folder": "training_640_320_70",
+      "launches": 6,
+      "stop_ps": 7240,
+      "measured_width_ps": {
+        "taps": [
+          241.433,
+          313.1
+        ],
+        "timing": [
+          243.248,
+          311.973
+        ],
+        "transmitters": [
+          275.614,
+          304.527
+        ],
+        "gates": [
+          351.08,
+          561.748
+        ],
+        "logic_inputs": [
+          275.614,
+          558.069
+        ],
+        "receiver_inputs": [
+          402.829,
+          561.748
+        ]
+      },
+      "burst_energy_pj": 208.297949,
+      "pj_per_launch": 34.716325,
+      "full_overlap_pairs": 5,
+      "partial_overlap_pairs": 0,
+      "min_peak_margin_v": 0.17812,
+      "min_reset_margin_v": 0.00656,
+      "gate_input_margins": {
+        "overlap": {
+          "gate": 39,
+          "launch": 5,
+          "ps": 230.909
+        },
+        "gap": {
+          "gate": 147,
+          "launch": 5,
+          "ps": 77.039
+        }
+      },
+      "samples_sha256": "248cfad556cbad81126fc4dcdff4f88a1e012ac4a235c686fbe5ea8c2760d506",
+      "results_sha256": "d778d24adfe341213c59e9a0b31c3829571535e2d22daa6fe72839ed369fd569"
+    },
+    "holdout": {
+      "folder": "holdout",
+      "launches": 6,
+      "stop_ps": 7240,
+      "measured_width_ps": {
+        "taps": [
+          241.322,
+          311.097
+        ],
+        "timing": [
+          243.517,
+          310.713
+        ],
+        "transmitters": [
+          277.572,
+          305.502
+        ],
+        "gates": [
+          358.692,
+          555.603
+        ],
+        "logic_inputs": [
+          277.572,
+          555.607
+        ],
+        "receiver_inputs": [
+          395.744,
+          530.143
+        ]
+      },
+      "burst_energy_pj": 207.691951,
+      "pj_per_launch": 34.615325,
+      "full_overlap_pairs": 5,
+      "partial_overlap_pairs": 0,
+      "min_peak_margin_v": 0.17775,
+      "min_reset_margin_v": 0.05069,
+      "gate_input_margins": {
+        "overlap": {
+          "gate": 39,
+          "launch": 5,
+          "ps": 231.362
+        },
+        "gap": {
+          "gate": 147,
+          "launch": 4,
+          "ps": 82.031
+        }
+      },
+      "samples_sha256": "9aa9986d712e940ff7ab8a8334d31ee7d8d8827bd4dcf3200d2bd7e82f859888",
+      "results_sha256": "61a92ec6a08eed1cd516848beaecbd255bb9cc1653a4a814d28f38870c41300f"
+    },
+    "exploration_policy_sha256": "f1d002b635bf6b6165b1a55fd93f1adffa8802b0edd081431601334bc2c8d460",
+    "winner": "energy"
+  },
+  "first_output_lead_ps": {
+    "training": [
+      147.661,
+      252.011,
+      267.734,
+      174.866,
+      268.915
+    ],
+    "holdout": [
+      274.666,
+      204.929,
+      271.639,
+      268.427,
+      172.822
+    ]
+  },
+  "sha256": {
+    "selection.json": "5b5bc24d1465ec96a715973fb777309b9efe0a13ba2ad88d7925da3b06ba42b1",
+    "plan.json": "7a167c58ec948d0d7dc91869ba79b99d92a689b791fd91f124ced60bc28eb853",
+    "audit.json": "59772521d276f63c2f98832cd51bd4f3db8500a7bb45ca3c6a3c03640920cc95",
+    "route.json": "67ee27a5afc86c5dda0461f5e9c76c73a765b16458cc3c261ed9a3b039308d3e",
+    "training.json": "d778d24adfe341213c59e9a0b31c3829571535e2d22daa6fe72839ed369fd569",
+    "holdout.json": "61a92ec6a08eed1cd516848beaecbd255bb9cc1653a4a814d28f38870c41300f"
+  }
+}

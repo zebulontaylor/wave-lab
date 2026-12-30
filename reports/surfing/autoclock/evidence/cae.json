@@ -1,0 +1,571 @@
+{
+  "manifest": {
+    "name": "pilot",
+    "sha256": {
+      "tt.sdf": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+      "ff.sdf": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+      "ss.sdf": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+      "cells.v": "e5a0814d98c3940202a3e6e274f307f8fdfd9f83e74b5269b9da7513c2b97af6",
+      "sensor.v": "f27b241731bd44cbcc8d55237a578def86e45f9faa9a0fc26b721ab02db8e40b",
+      "controller.sv": "e56451f34a61e257c293a73f0b237c7dea7cf3958cd1cbe5095a81db554e9646",
+      "autoclock_tb.sv": "9b2acb10c8c7ce8d74d61b1421bdad1cafaa54428eb60daea64f34405fd7b086"
+    },
+    "reference_ps": 10000,
+    "hold_cycles": 8,
+    "sensor_sha256": "e595d82680bc795f43a0b149c00b5864717bd9d232f7052a66445fb2f865e17a",
+    "entries": [
+      {
+        "lo": 3,
+        "hi": 3,
+        "clk_code": 1,
+        "period_ps": 800,
+        "high_ps": 400
+      },
+      {
+        "lo": 1,
+        "hi": 1,
+        "clk_code": 2,
+        "period_ps": 1200,
+        "high_ps": 600
+      },
+      {
+        "lo": 0,
+        "hi": 0,
+        "clk_code": 3,
+        "period_ps": 4800,
+        "high_ps": 2520
+      }
+    ]
+  },
+  "cases": {
+    "tt": {
+      "bursts": [
+        {
+          "request_fs": 285000000,
+          "lock_fs": 325137000,
+          "run_fs": 365000000,
+          "retune_fs": 370000000,
+          "pause_fs": 395000000,
+          "drain_fs": 400137000,
+          "stop_fs": 425000000,
+          "unlock_fs": 425338000,
+          "clk_code": 2,
+          "period_ps": 1200,
+          "high_ps": 600,
+          "first_raw_fs": 325737000,
+          "raw_count": 83,
+          "bridge_changes": [
+            [
+              366537000,
+              1,
+              1
+            ],
+            [
+              367737000,
+              1,
+              0
+            ],
+            [
+              396537000,
+              0,
+              0
+            ],
+            [
+              400137000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 367737000,
+          "launches": 25
+        },
+        {
+          "request_fs": 685000000,
+          "lock_fs": 725137000,
+          "run_fs": 765000000,
+          "retune_fs": 770000000,
+          "pause_fs": 795000000,
+          "drain_fs": 800137000,
+          "stop_fs": 825000000,
+          "unlock_fs": 825338000,
+          "clk_code": 2,
+          "period_ps": 1200,
+          "high_ps": 600,
+          "first_raw_fs": 725737000,
+          "raw_count": 83,
+          "bridge_changes": [
+            [
+              766537000,
+              1,
+              1
+            ],
+            [
+              767737000,
+              1,
+              0
+            ],
+            [
+              796537000,
+              0,
+              0
+            ],
+            [
+              800137000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 767737000,
+          "launches": 25
+        }
+      ],
+      "taps": [
+        {
+          "level": 1,
+          "launch_fs": 135266789,
+          "observation_fs": 155000000,
+          "edge_fs": [
+            145266787,
+            145267679
+          ],
+          "taps": 1,
+          "normalized": 1
+        },
+        {
+          "level": 0,
+          "launch_fs": 215266789,
+          "observation_fs": 235000000,
+          "edge_fs": [
+            225266787,
+            225267679
+          ],
+          "taps": 2,
+          "normalized": 1
+        },
+        {
+          "level": 1,
+          "launch_fs": 535266789,
+          "observation_fs": 555000000,
+          "edge_fs": [
+            545266787,
+            545267679
+          ],
+          "taps": 1,
+          "normalized": 1
+        },
+        {
+          "level": 0,
+          "launch_fs": 615266789,
+          "observation_fs": 635000000,
+          "edge_fs": [
+            625266787,
+            625267679
+          ],
+          "taps": 2,
+          "normalized": 1
+        }
+      ],
+      "sensor_pins": {
+        "sample0": {
+          "captures": 70,
+          "changes": 5,
+          "first_capture_fs": 125266787,
+          "last_capture_fs": 815266787,
+          "margins_fs": {
+            "0": [
+              127000,
+              0
+            ],
+            "1": [
+              78000,
+              0
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 70,
+          "changes": 5,
+          "first_capture_fs": 125267679,
+          "last_capture_fs": 815267679,
+          "margins_fs": {
+            "0": [
+              124000,
+              0
+            ],
+            "1": [
+              73000,
+              0
+            ]
+          }
+        }
+      },
+      "insertions_fs": {
+        "launch": 266789,
+        "sample0": 266787,
+        "sample1": 267679
+      },
+      "log_sha256": "d8e260c90397c1243bb95900f392f5dd675d5a2887feb7a356c2fa09bd65ab92",
+      "annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "d13ff39f5f113c6443904ffec76ffba166e134102a0d9efb6abd9c538998bbd6",
+        "raw_sdf_sha256": "72a347d520bff84210afb16c484209c5a40094a9dec9e56430346698fa3dd874"
+      }
+    },
+    "ff": {
+      "bursts": [
+        {
+          "request_fs": 285000000,
+          "lock_fs": 325137000,
+          "run_fs": 365000000,
+          "retune_fs": 370000000,
+          "pause_fs": 395000000,
+          "drain_fs": 398337000,
+          "stop_fs": 425000000,
+          "unlock_fs": 425138000,
+          "clk_code": 1,
+          "period_ps": 800,
+          "high_ps": 400,
+          "first_raw_fs": 325537000,
+          "raw_count": 125,
+          "bridge_changes": [
+            [
+              366337000,
+              1,
+              1
+            ],
+            [
+              367137000,
+              1,
+              0
+            ],
+            [
+              395937000,
+              0,
+              0
+            ],
+            [
+              398337000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 367137000,
+          "launches": 37
+        },
+        {
+          "request_fs": 685000000,
+          "lock_fs": 725137000,
+          "run_fs": 765000000,
+          "retune_fs": 770000000,
+          "pause_fs": 795000000,
+          "drain_fs": 798337000,
+          "stop_fs": 825000000,
+          "unlock_fs": 825138000,
+          "clk_code": 1,
+          "period_ps": 800,
+          "high_ps": 400,
+          "first_raw_fs": 725537000,
+          "raw_count": 125,
+          "bridge_changes": [
+            [
+              766337000,
+              1,
+              1
+            ],
+            [
+              767137000,
+              1,
+              0
+            ],
+            [
+              795937000,
+              0,
+              0
+            ],
+            [
+              798337000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 767137000,
+          "launches": 37
+        }
+      ],
+      "taps": [
+        {
+          "level": 1,
+          "launch_fs": 135182572,
+          "observation_fs": 155000000,
+          "edge_fs": [
+            145182571,
+            145183188
+          ],
+          "taps": 3,
+          "normalized": 3
+        },
+        {
+          "level": 0,
+          "launch_fs": 215182572,
+          "observation_fs": 235000000,
+          "edge_fs": [
+            225182571,
+            225183188
+          ],
+          "taps": 0,
+          "normalized": 3
+        },
+        {
+          "level": 1,
+          "launch_fs": 535182572,
+          "observation_fs": 555000000,
+          "edge_fs": [
+            545182571,
+            545183188
+          ],
+          "taps": 3,
+          "normalized": 3
+        },
+        {
+          "level": 0,
+          "launch_fs": 615182572,
+          "observation_fs": 635000000,
+          "edge_fs": [
+            625182571,
+            625183188
+          ],
+          "taps": 0,
+          "normalized": 3
+        }
+      ],
+      "sensor_pins": {
+        "sample0": {
+          "captures": 70,
+          "changes": 5,
+          "first_capture_fs": 125182571,
+          "last_capture_fs": 815182571,
+          "margins_fs": {
+            "0": [
+              88000,
+              0
+            ],
+            "1": [
+              50000,
+              2000
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 70,
+          "changes": 5,
+          "first_capture_fs": 125183188,
+          "last_capture_fs": 815183188,
+          "margins_fs": {
+            "0": [
+              86000,
+              0
+            ],
+            "1": [
+              49000,
+              3000
+            ]
+          }
+        }
+      },
+      "insertions_fs": {
+        "launch": 182572,
+        "sample0": 182571,
+        "sample1": 183188
+      },
+      "log_sha256": "15309003fcebf2f022b25c6b4171afec1e4c17b6c73c26a5c4e2c632fa24ef88",
+      "annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "45abd64b8d287e96fcd926649c4b795d0868b380a43ba5f6dead819486eb803a",
+        "raw_sdf_sha256": "a838d27c8da5623868ec756b69cbcdf89467bdb6e256d6e5f54c5046994bcd29"
+      }
+    },
+    "ss": {
+      "bursts": [
+        {
+          "request_fs": 285000000,
+          "lock_fs": 325137000,
+          "run_fs": 365000000,
+          "retune_fs": 370000000,
+          "pause_fs": 405000000,
+          "drain_fs": 428217000,
+          "stop_fs": 455000000,
+          "unlock_fs": 457018000,
+          "clk_code": 3,
+          "period_ps": 4800,
+          "high_ps": 2520,
+          "first_raw_fs": 327417000,
+          "raw_count": 27,
+          "bridge_changes": [
+            [
+              370617000,
+              1,
+              1
+            ],
+            [
+              375417000,
+              1,
+              0
+            ],
+            [
+              413817000,
+              0,
+              0
+            ],
+            [
+              428217000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 375417000,
+          "launches": 9
+        },
+        {
+          "request_fs": 715000000,
+          "lock_fs": 755137000,
+          "run_fs": 795000000,
+          "retune_fs": 800000000,
+          "pause_fs": 835000000,
+          "drain_fs": 858217000,
+          "stop_fs": 885000000,
+          "unlock_fs": 887018000,
+          "clk_code": 3,
+          "period_ps": 4800,
+          "high_ps": 2520,
+          "first_raw_fs": 757417000,
+          "raw_count": 27,
+          "bridge_changes": [
+            [
+              800617000,
+              1,
+              1
+            ],
+            [
+              805417000,
+              1,
+              0
+            ],
+            [
+              843817000,
+              0,
+              0
+            ],
+            [
+              858217000,
+              0,
+              1
+            ]
+          ],
+          "first_launch_fs": 805417000,
+          "launches": 9
+        }
+      ],
+      "taps": [
+        {
+          "level": 1,
+          "launch_fs": 135713067,
+          "observation_fs": 155000000,
+          "edge_fs": [
+            145713067,
+            145717040
+          ],
+          "taps": 0,
+          "normalized": 0
+        },
+        {
+          "level": 0,
+          "launch_fs": 215713067,
+          "observation_fs": 235000000,
+          "edge_fs": [
+            225713067,
+            225717040
+          ],
+          "taps": 3,
+          "normalized": 0
+        },
+        {
+          "level": 1,
+          "launch_fs": 565713067,
+          "observation_fs": 585000000,
+          "edge_fs": [
+            575713067,
+            575717040
+          ],
+          "taps": 0,
+          "normalized": 0
+        },
+        {
+          "level": 0,
+          "launch_fs": 645713067,
+          "observation_fs": 665000000,
+          "edge_fs": [
+            655713067,
+            655717040
+          ],
+          "taps": 3,
+          "normalized": 0
+        }
+      ],
+      "sensor_pins": {
+        "sample0": {
+          "captures": 76,
+          "changes": 5,
+          "first_capture_fs": 125713067,
+          "last_capture_fs": 875713067,
+          "margins_fs": {
+            "0": [
+              788000,
+              0
+            ],
+            "1": [
+              254000,
+              0
+            ]
+          }
+        },
+        "sample1": {
+          "captures": 76,
+          "changes": 5,
+          "first_capture_fs": 125717040,
+          "last_capture_fs": 875717040,
+          "margins_fs": {
+            "0": [
+              778000,
+              0
+            ],
+            "1": [
+              231000,
+              0
+            ]
+          }
+        }
+      },
+      "insertions_fs": {
+        "launch": 713067,
+        "sample0": 713067,
+        "sample1": 717040
+      },
+      "log_sha256": "c85de1f4e82184ae4192202a6ac706e057a3e3acafed0aab30567010c4bf2963",
+      "annotation": {
+        "cell_arcs": 32,
+        "conditional_arcs": 0,
+        "wires": 35,
+        "flops": 3,
+        "sdf_sha256": "83998c6745eafcb34cf4f7c90416c4df7ac4dbf542638f0af5e2f1754f850070",
+        "raw_sdf_sha256": "1b9c1668056f307970577e65e7b0c539ca2bd345283ecffb88159837e61a2ff0"
+      }
+    }
+  },
+  "compiler": "Y-2026.03_Full64"
+}

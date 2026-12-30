@@ -1,0 +1,26 @@
+{
+  "tt": {
+    "threshold_fs": 2232686,
+    "uncertainty_ps": 20,
+    "min_period_ps": 2253,
+    "source": "_52_/Y",
+    "sink": "wp_delay_6_0/A",
+    "sdf_sha256": "4845ab4a7e9fbdc1104d2a4fd40b4a44fcf832237f14488c247751b02e602e66"
+  },
+  "ff": {
+    "threshold_fs": 1440742,
+    "uncertainty_ps": 20,
+    "min_period_ps": 1461,
+    "source": "wp_delay_6_3/X",
+    "sink": "wp_delay_6_4/A",
+    "sdf_sha256": "7f85d67a57f980d3044dc762c01783aa26f41c096575ace4be7c2ce785615a89"
+  },
+  "ss": {
+    "threshold_fs": 10314736,
+    "uncertainty_ps": 20,
+    "min_period_ps": 10335,
+    "source": "wp_delay_5_2/X",
+    "sink": "wp_delay_5_3/A",
+    "sdf_sha256": "d64b5ff4a6b9d2f570a46c908fdb1412d157fc89bed39c2c6edf963ca79ce0c0"
+  }
+}

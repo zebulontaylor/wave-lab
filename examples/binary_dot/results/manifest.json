@@ -1,0 +1,110 @@
+{
+  "top": "binary_dot_wave",
+  "inputs": [
+    "a",
+    "b",
+    "bias"
+  ],
+  "output": [
+    "result"
+  ],
+  "words": 10000,
+  "middles": [],
+  "check_launch_clocks": true,
+  "seed": null,
+  "launches": [
+    "_73_",
+    "_74_",
+    "_75_",
+    "_76_",
+    "_77_",
+    "_78_",
+    "_79_",
+    "_80_",
+    "_81_",
+    "_82_",
+    "_83_",
+    "_84_",
+    "_85_",
+    "_86_",
+    "_87_",
+    "_88_",
+    "_89_",
+    "_90_",
+    "_91_"
+  ],
+  "captures": [
+    "_69_",
+    "_70_",
+    "_71_",
+    "_72_"
+  ],
+  "custom": {
+    "manifest_sha256": "cafff6e8554186d74cf210a308197e336025e523f8dd2c4d45a2b54dd341a245",
+    "vectors_sha256": "5d8dfde659016ceb7a1fecb029fcb32f4a0542d0afe59e874b9fcdcf865aded9",
+    "launch": [
+      [
+        "a",
+        8
+      ],
+      [
+        "b",
+        8
+      ],
+      [
+        "bias",
+        3
+      ]
+    ],
+    "capture": [
+      [
+        "result",
+        4
+      ]
+    ]
+  },
+  "route": "build/trials/binary_dot_example_3MhzdBjQ/route/binary_dot_wave",
+  "annotation": {
+    "tt": {
+      "cell_arcs": 189,
+      "conditional_arcs": 84,
+      "wires": 170,
+      "flops": 23,
+      "sdf_sha256": "4845ab4a7e9fbdc1104d2a4fd40b4a44fcf832237f14488c247751b02e602e66",
+      "raw_sdf_sha256": "d68bbe8df345c04784f0cc898258488be660e6dcd856e0cec29562de78aba528"
+    },
+    "ff": {
+      "cell_arcs": 189,
+      "conditional_arcs": 84,
+      "wires": 170,
+      "flops": 23,
+      "sdf_sha256": "7f85d67a57f980d3044dc762c01783aa26f41c096575ace4be7c2ce785615a89",
+      "raw_sdf_sha256": "e8da752d12d541c0c0fc97173a5dfbfe3b27e4ec574db21ef9f4c25f0bcf9fd9"
+    },
+    "ss": {
+      "cell_arcs": 189,
+      "conditional_arcs": 84,
+      "wires": 170,
+      "flops": 23,
+      "sdf_sha256": "d64b5ff4a6b9d2f570a46c908fdb1412d157fc89bed39c2c6edf963ca79ce0c0",
+      "raw_sdf_sha256": "bf25d8af6b68922d8d5ea9216cf84898a823a4c90e3aef67bbdf87f48e9f3982"
+    }
+  },
+  "source_sha256": {
+    "routed.v": "b7b2008cd9d0a4e91f0a09d7dd245f83d42d564e5083253006e65e3994ec51a4",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "50e636a26a84a7168afe94f2bce13581795c16bd0faf1e72d7fa77675f19a371",
+    "routed.spef": "b003a9459518c007fed7860bd69e847002a9d5c41c69d7da5c4dd9c5f0c82228",
+    "timing.json": "1ff7c060b07d7afd0b3f061649f7e3e36fd031f8057fd34085225d7734124b76"
+  },
+  "sha256": {
+    "routed.v": "b7b2008cd9d0a4e91f0a09d7dd245f83d42d564e5083253006e65e3994ec51a4",
+    "cells.v": "28a27ba27298a428b682886d1e0834a027fd15e4874cc1ccdee10379fa22486d",
+    "gate_tb.sv": "8b6356af2e6e5baf94c7318c77828263a5218c5feb7de443bb7dce2b52c55a83",
+    "timing.json": "1ff7c060b07d7afd0b3f061649f7e3e36fd031f8057fd34085225d7734124b76",
+    "vectors.hex": "515030d2d3823e15f7780252a505fcee4d4a9debba9c4d42abc95d1bc16461e7",
+    "directional.json": "871e710e1b4c875feac522811004b50e7ac1e8404cd468fa252968a778da6a89"
+  }
+}

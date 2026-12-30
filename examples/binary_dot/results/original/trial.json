@@ -1,0 +1,74 @@
+{
+  "top": "binary_dot_wave",
+  "source": "binary_dot.sv",
+  "tools": {
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "openroad": "OpenROAD v2.0-27801-ge06ca0f5f2",
+    "sta": "OpenSTA 2.7.0 9c9b5659d6"
+  },
+  "core_um": 130,
+  "die_um": 150,
+  "bits": [
+    19,
+    4,
+    0
+  ],
+  "or_seed": -1,
+  "threads": 4,
+  "area_um2": 805.0,
+  "mapped_area_um2": 776.9952,
+  "mapped_sequential_um2": 460.4416,
+  "clock_sinks": 23,
+  "launch_clock_stages": 0,
+  "clock_buffers": 3,
+  "clock_dummy_loads": 1,
+  "delay_cells": 0,
+  "delay_cell_counts": {},
+  "delay_area_um2": 0,
+  "sha256": {
+    "routed.v": "bd9fe3cf974e93199b9b6501a38526cb33acc726227442331bf0fb4a6199a137",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": "92eb4e93a3d4c2563018ac81cdec2f02fdeaced9b39337ed5c141fa63e0ad8f8",
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": "3924c861014075fd5bcd9807317a895bf39419a86213154e02818d0d629f9336",
+    "sky130_fd_sc_hd__ss_n40C_1v40.lib": "bbc8d07174ef50a2734607df0ea0d1c64236f32d2e0bd4cb55a3a4640204ff46",
+    "mapped.v": "1a7d71b8153951795f96439c9b5cb09ce84fa65faef9ab553f1adafb2ba141b7",
+    "routed.spef": "1a0cae3d35036695d844b228fe31939290eaeed72fb0bc9adc93017aba9e72bb",
+    "timing.json": "cba3d7275b13e8d7d60294e5400730ef4b8ca62056a5e1b8f62f39bd508dcc07",
+    "binary_dot.sv": "8f0b7cd961031e395b3a03cdcc9d58b924160dd25729fca0242ea7ca00fd7666",
+    "mapped.json": "22a6f40842a51600c9e88b8c290a5968ca72a17887cc64026b06d3d9391c65f0",
+    "stats.json": "225174d189a4bd0ea82c49573d74847a70386188c5447794fe694b455b9bc051",
+    "openroad.log": "480387f2d22a2c9486375357fd0ef5367bff573974ca517c11d94b8ffbf04ce3",
+    "summary.json": "c3dc7272f30c18b50479700cb3447011530bb3df55f7cb4d167e4a9efbef5cd3",
+    "route.tcl": "77daf8b71702fbdc4029ac41edfbc768236a60314f80013e6645b1e44b7b21ab",
+    "equivalence.json": "471a030085d579ada5f33f15f7a7bccf75569d187ea4a49204266e452aada512"
+  },
+  "windows": {
+    "tt_025C_1v80": {
+      "min_period_ps": 2451,
+      "max_period_ps": 605,
+      "feasible": false,
+      "pulse_floor_ps": 734,
+      "data_floor_ps": 2451
+    },
+    "ff_n40C_1v95": {
+      "min_period_ps": 1487,
+      "max_period_ps": 380,
+      "feasible": false,
+      "pulse_floor_ps": 480,
+      "data_floor_ps": 1487
+    },
+    "ss_n40C_1v40": {
+      "min_period_ps": 11600,
+      "max_period_ps": 2241,
+      "feasible": false,
+      "pulse_floor_ps": 2915,
+      "data_floor_ps": 11600
+    },
+    "all": {
+      "min_period_ps": 11600,
+      "max_period_ps": 380,
+      "feasible": false,
+      "pulse_floor_ps": 2915,
+      "data_floor_ps": 11600
+    }
+  }
+}

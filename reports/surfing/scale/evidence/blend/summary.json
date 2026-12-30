@@ -1,0 +1,168 @@
+{
+  "top": "blend_wave",
+  "depth": 6,
+  "inputs": 15,
+  "launch_rail_pairs": 15,
+  "capture_lead": 2,
+  "outputs": 8,
+  "logic_cells": 46,
+  "relays": 26,
+  "profile": "folded",
+  "physical_cells": 187,
+  "cell_area_um2": 3925.0144,
+  "occupied_um2": {
+    "boundary": 1077.2832,
+    "io": 883.3472,
+    "logic": 1323.7696,
+    "timing": 640.6144
+  },
+  "placed_core_area_um2": 8007.68,
+  "transmitters": 15,
+  "dual_transmitters": 0,
+  "period_ps": 685,
+  "cycles": 2,
+  "read_delay_ps": 856,
+  "phase_ps": -215,
+  "corner": "tt",
+  "policy_sha256": "29145f865b11b43a8e3691e743698d3f2aef37da792404decae46d2dff6dbccf",
+  "graph_sha256": "d85b6970015201a074d8722caa3190733b447502cdef35d048c1967ac9c982f5",
+  "spef_sha256": null,
+  "wiring": "estimated",
+  "energy_interval": "VDD from startup through clocked drain",
+  "training": {
+    "folder": "trial-1",
+    "launches": 6,
+    "stop_ps": 9105,
+    "measured_width_ps": {
+      "gates": [
+        310.426,
+        464.437
+      ],
+      "logic_inputs": [
+        275.31,
+        463.318
+      ],
+      "receiver_inputs": [
+        310.425,
+        464.435
+      ],
+      "taps": [
+        232.314,
+        319.979
+      ],
+      "timing": [
+        243.064,
+        321.093
+      ],
+      "transmitters": [
+        275.309,
+        283.394
+      ]
+    },
+    "burst_energy_pj": 154.186188,
+    "pj_per_launch": 25.697698,
+    "full_overlap_pairs": 0,
+    "partial_overlap_pairs": 0,
+    "min_peak_margin_v": 0.2168,
+    "min_reset_margin_v": 0.17798,
+    "gate_input_margins": {
+      "gap": {
+        "gate": 59,
+        "launch": 2,
+        "ps": 168.509
+      },
+      "overlap": {
+        "gate": 19,
+        "launch": 2,
+        "ps": 260.991
+      }
+    },
+    "samples_sha256": "9623b2eae5ac284ba53c85cdf6e3042676e95e911dc5659d1ce69316e3ba408a",
+    "results_sha256": "7e0332038ee85adcc59463689796b5145e6b9a00e388ad685fdf4ca16a8397c0",
+    "capture_margin_ps": {
+      "clock_slew": 0.207,
+      "data_slew": 1.091,
+      "high": 130.264,
+      "hold": 11.221,
+      "low": 72.665,
+      "setup": 148.773
+    },
+    "launch_slack_ps": {
+      "ext_post": 321.944,
+      "ext_pre": 108.279,
+      "low": 92.482,
+      "tx_post": 101.297,
+      "tx_pre": 49.425
+    },
+    "drain_clocks": 3
+  },
+  "holdout": {
+    "folder": "holdout",
+    "launches": 6,
+    "stop_ps": 9105,
+    "measured_width_ps": {
+      "gates": [
+        329.898,
+        462.199
+      ],
+      "logic_inputs": [
+        275.399,
+        462.203
+      ],
+      "receiver_inputs": [
+        329.896,
+        461.78
+      ],
+      "taps": [
+        232.321,
+        319.979
+      ],
+      "timing": [
+        242.946,
+        320.92
+      ],
+      "transmitters": [
+        275.396,
+        283.294
+      ]
+    },
+    "burst_energy_pj": 153.078416,
+    "pj_per_launch": 25.513069,
+    "full_overlap_pairs": 0,
+    "partial_overlap_pairs": 0,
+    "min_peak_margin_v": 0.2161,
+    "min_reset_margin_v": 0.17789,
+    "gate_input_margins": {
+      "gap": {
+        "gate": 59,
+        "launch": 1,
+        "ps": 165.767
+      },
+      "overlap": {
+        "gate": 19,
+        "launch": 4,
+        "ps": 261.043
+      }
+    },
+    "samples_sha256": "ab53e1e41db2bd7aebd851ee4a16e8d01f4e6e3dc8d9d2e0dffca6acb8fe5d41",
+    "results_sha256": "a6e61454381140317cbe51155d706cb703af12afb8588ce386ddde68bf4dbfae",
+    "capture_margin_ps": {
+      "clock_slew": 0.218,
+      "data_slew": 1.002,
+      "high": 130.264,
+      "hold": 11.227,
+      "low": 72.666,
+      "setup": 146.773
+    },
+    "launch_slack_ps": {
+      "ext_post": 321.948,
+      "ext_pre": 108.281,
+      "low": 92.485,
+      "tx_post": 101.298,
+      "tx_pre": 48.833
+    },
+    "drain_clocks": 3
+  },
+  "exploration_policy_sha256": "e8846415e8f06fe38ed102ad244c6c3bf6da59d838372bcad28491c6c9a3a24c",
+  "winner": "energy_lead"
+}

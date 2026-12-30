@@ -1,0 +1,238 @@
+{
+  "tt": {
+    "period_ps": 1200,
+    "high_bias_ps": 0,
+    "sta": {
+      "bridge_width_ps": 318,
+      "bridge_setup_ps": 442,
+      "bridge_hold_ps": 355,
+      "gate_setup_ps": 115,
+      "gate_hold_ps": 762,
+      "gate_low_ps": 424,
+      "launch_enable": {
+        "arrival_ps": 711,
+        "slew_ps": 217
+      },
+      "drained": {
+        "arrival_ps": 691,
+        "slew_ps": 194
+      }
+    },
+    "spice": {
+      "pulses": 8,
+      "delay_ps": [
+        168.61,
+        168.95
+      ],
+      "high_ps": [
+        591.89,
+        592.23
+      ],
+      "low_ps": [
+        608.08,
+        608.11
+      ],
+      "slew_ps": [
+        55.36,
+        102.57
+      ],
+      "leaves": {
+        "delay_ps": [
+          674.69,
+          696.01
+        ],
+        "high_ps": [
+          547.65,
+          555.54
+        ],
+        "low_ps": [
+          644.6,
+          652.35
+        ],
+        "slew_ps": [
+          93.52,
+          162.15
+        ]
+      },
+      "deck_sha256": "68b33f30c9e0aacf2fd5dc5066bb2ca2346ace0480886c4e35166c8c2184d3e6",
+      "samples_sha256": "ad950af47c42df692f444f31464aa9e24f18978c229ceadf25eae7bb0aa2c27a"
+    }
+  },
+  "ff": {
+    "period_ps": 800,
+    "high_bias_ps": 0,
+    "sta": {
+      "bridge_width_ps": 240,
+      "bridge_setup_ps": 314,
+      "bridge_hold_ps": 218,
+      "gate_setup_ps": 100,
+      "gate_hold_ps": 487,
+      "gate_low_ps": 219,
+      "launch_enable": {
+        "arrival_ps": 471,
+        "slew_ps": 164
+      },
+      "drained": {
+        "arrival_ps": 456,
+        "slew_ps": 146
+      }
+    },
+    "spice": {
+      "pulses": 8,
+      "delay_ps": [
+        108.36,
+        108.46
+      ],
+      "high_ps": [
+        398.47,
+        398.58
+      ],
+      "low_ps": [
+        401.52,
+        401.53
+      ],
+      "slew_ps": [
+        40.19,
+        72.53
+      ],
+      "leaves": {
+        "delay_ps": [
+          438.87,
+          455.08
+        ],
+        "high_ps": [
+          368.64,
+          375.86
+        ],
+        "low_ps": [
+          424.14,
+          431.36
+        ],
+        "slew_ps": [
+          65.33,
+          118.13
+        ]
+      },
+      "deck_sha256": "2d13f012fdaab353898513d6ac3d2c3509974b5f694593299bbee68bd4c9d623",
+      "samples_sha256": "3d522cdf21b68b572207c4bdb8c74a1d73af84d868b75821a205015fada44590"
+    }
+  },
+  "ss": {
+    "period_ps": 4800,
+    "high_bias_ps": 0,
+    "sta": {
+      "bridge_width_ps": 914,
+      "bridge_setup_ps": 1655,
+      "bridge_hold_ps": 1477,
+      "gate_setup_ps": 802,
+      "gate_hold_ps": 2509,
+      "gate_low_ps": 1866,
+      "launch_enable": {
+        "arrival_ps": 2539,
+        "slew_ps": 735
+      },
+      "drained": {
+        "arrival_ps": 2482,
+        "slew_ps": 672
+      }
+    },
+    "spice": {
+      "pulses": 8,
+      "delay_ps": [
+        579.85,
+        580.54
+      ],
+      "high_ps": [
+        2438.0,
+        2438.71
+      ],
+      "low_ps": [
+        2361.98,
+        2361.99
+      ],
+      "slew_ps": [
+        142.78,
+        431.29
+      ],
+      "leaves": {
+        "delay_ps": [
+          2747.74,
+          2839.21
+        ],
+        "high_ps": [
+          1738.51,
+          1801.6
+        ],
+        "low_ps": [
+          2999.09,
+          3061.43
+        ],
+        "slew_ps": [
+          195.08,
+          647.67
+        ]
+      },
+      "deck_sha256": "398dc53892115cf9072d71ee91d07a095cbebb7c776e7d36ea739dedee67872d",
+      "samples_sha256": "8978018cc42a5aa84ff186369f167ed0a77fd689fb449bf7d02863895a528dbf"
+    }
+  },
+  "ss_trim": {
+    "period_ps": 4800,
+    "high_bias_ps": 120,
+    "sta": {
+      "bridge_width_ps": 794,
+      "bridge_setup_ps": 1655,
+      "bridge_hold_ps": 1477,
+      "gate_setup_ps": 802,
+      "gate_hold_ps": 2509,
+      "gate_low_ps": 1746,
+      "launch_enable": {
+        "arrival_ps": 2539,
+        "slew_ps": 735
+      },
+      "drained": {
+        "arrival_ps": 2482,
+        "slew_ps": 672
+      }
+    },
+    "spice": {
+      "pulses": 8,
+      "delay_ps": [
+        579.85,
+        580.51
+      ],
+      "high_ps": [
+        2557.95,
+        2558.7
+      ],
+      "low_ps": [
+        2241.95,
+        2241.96
+      ],
+      "slew_ps": [
+        142.81,
+        431.3
+      ],
+      "leaves": {
+        "delay_ps": [
+          2747.75,
+          2839.17
+        ],
+        "high_ps": [
+          1862.23,
+          1923.22
+        ],
+        "low_ps": [
+          2877.43,
+          2937.7
+        ],
+        "slew_ps": [
+          195.09,
+          647.64
+        ]
+      },
+      "deck_sha256": "ab00ba3c75d67158286abc575cb7eb4652165b8d59b16c9cfd8f3fc2ff79cc98",
+      "samples_sha256": "2f218a2e5836da829e4bc2486def5163feb2a8bbf5f6ff4759c13003d35d919c"
+    }
+  }
+}

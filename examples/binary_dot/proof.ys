@@ -1,0 +1,25 @@
+read_verilog -sv binary_dot.sv
+read_verilog -sv -formal <<SV
+module compare(input clk, input [7:0] a, b, input [2:0] bias, output ok);
+    wire [3:0] result;
+    reg [3:0] score, first, second;
+
+    binary_dot_wave dut (.clk, .a, .b, .bias, .result);
+
+    // Start at full agreement and subtract one for each different bit.
+    always @* begin
+        score = 4'd8 + bias;
+        for (integer i = 0; i < 8; i++)
+            if (a[i] != b[i]) score = score - 1'b1;
+    end
+
+    always @(posedge clk) begin
+        first <= score;
+        second <= first;
+    end
+    assign ok = result == second;
+endmodule
+SV
+prep -top compare -flatten
+# Two edges overwrite any initial values in the launch and capture banks.
+sat -seq 3 -prove-skip 2 -prove ok 1 -verify -show-inputs -show-outputs

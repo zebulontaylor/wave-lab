@@ -1,0 +1,509 @@
+{
+  "policy_sha256": "21fe72d8a3a82283a54d1ede477e7b802979fa6f6671e8bd4701948d6d8a72fe",
+  "inputs": {
+    "delta5x3": {
+      "region.json": "8ae78b6857d921944d104d86b5aa2e9065102548fdb1a27628ac793b1748dadb",
+      "region.sv": "ab0b2208bd2b468967b9d6d26ac65aa63fcfb8573e4d38e23531d6756d784a8d"
+    },
+    "swap3": {
+      "region.json": "22606d1085444435d8388cfc6e4d112dac485dffacce7d6256c30f6ae5305a7e",
+      "region.sv": "fb51700e0d4da154895f7bf4e90e21f264b14528bc0a3f2719f4a25ac8a2c2d3"
+    }
+  },
+  "results": {
+    "delta5x3": {
+      "process": {
+        "exit": 0,
+        "wall_s": 185.2342,
+        "cpu_s": 130.5191,
+        "peak_mib": 686.43
+      },
+      "status": "pass",
+      "design": {
+        "top": "delta5x3_wave",
+        "depth": 7,
+        "inputs": 8,
+        "outputs": 6,
+        "logic_cells": 59,
+        "relays": 41,
+        "profile": "folded",
+        "physical_cells": 126,
+        "cell_area_um2": 2740.128,
+        "occupied_um2": {
+          "io": 540.5184,
+          "logic": 1516.4544,
+          "timing": 683.1552
+        },
+        "placed_core_area_um2": 5074.8672
+      },
+      "failed_stage": null,
+      "elapsed_s": {
+        "policy": 0.031,
+        "graph": 0.402,
+        "vectors": 0.072,
+        "route": 143.23,
+        "evaluate": 21.68,
+        "train": 0.001,
+        "holdout": 19.646
+      },
+      "selected": "generic.parity.relay",
+      "proof": "RTL SAT",
+      "vectors": {
+        "training": [
+          [
+            198,
+            0
+          ],
+          [
+            230,
+            63
+          ],
+          [
+            33,
+            0
+          ],
+          [
+            94,
+            28
+          ],
+          [
+            197,
+            63
+          ],
+          [
+            36,
+            3
+          ]
+        ],
+        "holdout": [
+          [
+            164,
+            63
+          ],
+          [
+            165,
+            0
+          ],
+          [
+            98,
+            63
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            132,
+            0
+          ],
+          [
+            37,
+            4
+          ]
+        ]
+      },
+      "attempts": [
+        {
+          "period_ps": 640,
+          "high_ps": 320,
+          "offset_ps": 70,
+          "status": "selected"
+        }
+      ],
+      "route": {
+        "nets": 198,
+        "sinks": 320,
+        "attempts": 1,
+        "violations": 0,
+        "peak_ff": 15.8728,
+        "max_res_ohm": 49.8744
+      },
+      "summary": {
+        "top": "delta5x3_wave",
+        "depth": 7,
+        "inputs": 8,
+        "outputs": 6,
+        "logic_cells": 59,
+        "relays": 41,
+        "profile": "folded",
+        "physical_cells": 126,
+        "cell_area_um2": 2740.128,
+        "occupied_um2": {
+          "io": 540.5184,
+          "logic": 1516.4544,
+          "timing": 683.1552
+        },
+        "placed_core_area_um2": 5074.8672,
+        "policy_sha256": "21fe72d8a3a82283a54d1ede477e7b802979fa6f6671e8bd4701948d6d8a72fe",
+        "graph_sha256": "797802545bc3ecdb00bb184f6d68a1c2cabf2d4a3c2b235efcde0e52a259aa90",
+        "spef_sha256": "74fdb37efe461cfd819cc6763d98aefd93f4fa30ab6b83bc7816734d9eccfa43",
+        "corner": "tt",
+        "wiring": "coupled SPEF",
+        "energy_interval": "VDD from startup through drain",
+        "period_ps": 640,
+        "high_ps": 320,
+        "offset_ps": 70,
+        "read_ps": 1450.0,
+        "release_code": 145,
+        "reserve_ps": [
+          175.5,
+          141.5
+        ],
+        "training": {
+          "folder": "training_640_320_70",
+          "launches": 6,
+          "stop_ps": 6600,
+          "measured_width_ps": {
+            "taps": [
+              237.937,
+              307.35
+            ],
+            "timing": [
+              237.561,
+              308.976
+            ],
+            "transmitters": [
+              267.487,
+              276.193
+            ],
+            "gates": [
+              357.377,
+              544.071
+            ],
+            "logic_inputs": [
+              267.487,
+              544.073
+            ],
+            "receiver_inputs": [
+              357.378,
+              507.432
+            ]
+          },
+          "burst_energy_pj": 102.950079,
+          "pj_per_launch": 17.158347,
+          "full_overlap_pairs": 0,
+          "partial_overlap_pairs": 5,
+          "min_peak_margin_v": 0.18489,
+          "min_reset_margin_v": 0.15636,
+          "gate_input_margins": {
+            "overlap": {
+              "gate": 14,
+              "launch": 3,
+              "ps": 267.487
+            },
+            "gap": {
+              "gate": 54,
+              "launch": 1,
+              "ps": 88.367
+            }
+          },
+          "samples_sha256": "007a52bade49d6c47169799a423e78f9153a72a917a3e006510ce34718288d93",
+          "results_sha256": "60b42127a438fcc3d45a9233bbea6e2c6af1faada8f7c23af97656c09476a390"
+        },
+        "holdout": {
+          "folder": "holdout",
+          "launches": 6,
+          "stop_ps": 6600,
+          "measured_width_ps": {
+            "taps": [
+              237.897,
+              307.352
+            ],
+            "timing": [
+              237.19,
+              308.962
+            ],
+            "transmitters": [
+              266.862,
+              275.694
+            ],
+            "gates": [
+              356.118,
+              541.06
+            ],
+            "logic_inputs": [
+              266.862,
+              541.06
+            ],
+            "receiver_inputs": [
+              356.117,
+              507.977
+            ]
+          },
+          "burst_energy_pj": 103.160046,
+          "pj_per_launch": 17.193341,
+          "full_overlap_pairs": 0,
+          "partial_overlap_pairs": 5,
+          "min_peak_margin_v": 0.18976,
+          "min_reset_margin_v": 0.13851,
+          "gate_input_margins": {
+            "overlap": {
+              "gate": 14,
+              "launch": 3,
+              "ps": 266.862
+            },
+            "gap": {
+              "gate": 54,
+              "launch": 1,
+              "ps": 85.147
+            }
+          },
+          "samples_sha256": "75698621b98e624b6bc0b879ebece7bedbc27c2167af2567492ad350988886d0",
+          "results_sha256": "3e322463eb9c0d2a92f511e7dc28296b0a1a0615da5d50b1e27eebbe2a0dc2d4"
+        }
+      },
+      "sha256": {
+        "plan.json": "bf31a43c27cb86f14d5131293fca2304a73ad57ca59c7561c54574f5310c92fd",
+        "selection.json": "308ad4ef7d223f77394d23f2e4d66d8d94923a69ac13b282219fce9de3e74f3b",
+        "audit.json": "2cb2c956c82e4ffa495b5f69f775213a1a7e87eec506c64e622dc71f7cf58007"
+      }
+    },
+    "swap3": {
+      "process": {
+        "exit": 0,
+        "wall_s": 191.609,
+        "cpu_s": 83.5715,
+        "peak_mib": 637.56
+      },
+      "status": "pass",
+      "design": {
+        "top": "swap3_wave",
+        "depth": 5,
+        "inputs": 7,
+        "outputs": 6,
+        "logic_cells": 46,
+        "relays": 28,
+        "profile": "folded",
+        "physical_cells": 101,
+        "cell_area_um2": 2209.6192,
+        "occupied_um2": {
+          "io": 502.9824,
+          "logic": 1171.1232,
+          "timing": 535.5136
+        },
+        "placed_core_area_um2": 4354.176
+      },
+      "failed_stage": null,
+      "elapsed_s": {
+        "policy": 0.048,
+        "graph": 0.531,
+        "vectors": 0.13,
+        "route": 76.389,
+        "evaluate": 52.953,
+        "train": 0.001,
+        "holdout": 61.31
+      },
+      "selected": "generic.original.balanced",
+      "proof": "RTL SAT",
+      "vectors": {
+        "training": [
+          [
+            71,
+            56
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            87,
+            58
+          ],
+          [
+            111,
+            61
+          ],
+          [
+            21,
+            21
+          ]
+        ],
+        "holdout": [
+          [
+            106,
+            21
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            74,
+            17
+          ],
+          [
+            127,
+            63
+          ],
+          [
+            14,
+            14
+          ]
+        ]
+      },
+      "attempts": [
+        {
+          "period_ps": 640,
+          "high_ps": 320,
+          "offset_ps": 70,
+          "status": "selected"
+        }
+      ],
+      "route": {
+        "nets": 158,
+        "sinks": 260,
+        "attempts": 1,
+        "violations": 0,
+        "peak_ff": 19.7151,
+        "max_res_ohm": 69.00679
+      },
+      "summary": {
+        "top": "swap3_wave",
+        "depth": 5,
+        "inputs": 7,
+        "outputs": 6,
+        "logic_cells": 46,
+        "relays": 28,
+        "profile": "folded",
+        "physical_cells": 101,
+        "cell_area_um2": 2209.6192,
+        "occupied_um2": {
+          "io": 502.9824,
+          "logic": 1171.1232,
+          "timing": 535.5136
+        },
+        "placed_core_area_um2": 4354.176,
+        "policy_sha256": "21fe72d8a3a82283a54d1ede477e7b802979fa6f6671e8bd4701948d6d8a72fe",
+        "graph_sha256": "3fb96b8ab7b16d8adedf89957c795e51baf62e36763b909a2fed6c45d419ad2c",
+        "spef_sha256": "39a2bdb0609459399276d627d14c2950fc9186b32ee6e9b645e8701134ac3c90",
+        "corner": "tt",
+        "wiring": "coupled SPEF",
+        "energy_interval": "VDD from startup through drain",
+        "period_ps": 640,
+        "high_ps": 320,
+        "offset_ps": 70,
+        "read_ps": 1260.0,
+        "release_code": 126,
+        "reserve_ps": [
+          210.5,
+          180.5
+        ],
+        "training": {
+          "folder": "training_640_320_70",
+          "launches": 6,
+          "stop_ps": 6600,
+          "measured_width_ps": {
+            "taps": [
+              243.081,
+              312.417
+            ],
+            "timing": [
+              239.316,
+              292.06
+            ],
+            "transmitters": [
+              268.58,
+              284.142
+            ],
+            "gates": [
+              391.65,
+              520.144
+            ],
+            "logic_inputs": [
+              268.58,
+              520.141
+            ],
+            "receiver_inputs": [
+              427.009,
+              472.124
+            ]
+          },
+          "burst_energy_pj": 82.563532,
+          "pj_per_launch": 13.760589,
+          "full_overlap_pairs": 0,
+          "partial_overlap_pairs": 0,
+          "min_peak_margin_v": 0.20011,
+          "min_reset_margin_v": 0.16948,
+          "gate_input_margins": {
+            "overlap": {
+              "gate": 7,
+              "launch": 4,
+              "ps": 268.58
+            },
+            "gap": {
+              "gate": 50,
+              "launch": 1,
+              "ps": 110.796
+            }
+          },
+          "samples_sha256": "ebb6b8b59ba3483abb78265a3dfaa39bdf1337f384b45b3b7f7133d152de4953",
+          "results_sha256": "1df5f39a75855a8858858632e87a34042851dc545c7dcdfd751cf0a1360e7d7e"
+        },
+        "holdout": {
+          "folder": "holdout",
+          "launches": 6,
+          "stop_ps": 6600,
+          "measured_width_ps": {
+            "taps": [
+              243.144,
+              312.15
+            ],
+            "timing": [
+              239.057,
+              291.639
+            ],
+            "transmitters": [
+              268.091,
+              283.382
+            ],
+            "gates": [
+              392.903,
+              522.75
+            ],
+            "logic_inputs": [
+              268.092,
+              522.747
+            ],
+            "receiver_inputs": [
+              426.112,
+              485.961
+            ]
+          },
+          "burst_energy_pj": 82.818449,
+          "pj_per_launch": 13.803075,
+          "full_overlap_pairs": 0,
+          "partial_overlap_pairs": 0,
+          "min_peak_margin_v": 0.20031,
+          "min_reset_margin_v": 0.16968,
+          "gate_input_margins": {
+            "overlap": {
+              "gate": 7,
+              "launch": 3,
+              "ps": 268.092
+            },
+            "gap": {
+              "gate": 50,
+              "launch": 1,
+              "ps": 109.906
+            }
+          },
+          "samples_sha256": "c54a0fdf9ac1a54cfdebfa9a6beaa916e8c66ff55b94a189cbca50a514cc58dc",
+          "results_sha256": "ff0488343ccb841f627bad9da502109b3992e41d46f0adbb0e3afd38039a1636"
+        }
+      },
+      "sha256": {
+        "plan.json": "63afdfb0127069332ab263ef9ee8f6b41606d389e1ddc04853fc1deb1a27b52d",
+        "selection.json": "1a4bc14ca1ce497ae9525d88d117a9d6bcf9a2b90679def5add28824f4caa30e",
+        "audit.json": "a9b078e6eac95ff3af4b6330d5f3f2cb2249804d40715a8bd881c7a9276d3adf"
+      }
+    }
+  }
+}

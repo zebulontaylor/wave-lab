@@ -1,0 +1,77 @@
+`timescale 1ps/1fs
+
+module autoclock_tb;
+    function automatic longint now_fs();
+        return longint'($realtime * 1000.0);
+    endfunction
+
+@CONTROLLER@
+
+    initial begin
+@ANNOTATION@
+        if (!cal_log) $fatal(1, "Cannot open sensor log");
+    end
+
+    // The same external source model and preset table serve all three SDFs.
+    initial begin
+        int period_ps, high_ps;
+        logic [1:0] code;
+        repeat (2) begin
+            #(RefPs / 2) raw_clk = 1;
+            #(RefPs / 2) raw_clk = 0;
+        end
+        forever begin
+            @(posedge clk_req);
+            code = clk_code;
+            case (code)
+@PRESETS@
+                default: $fatal(1, "Invalid clock setting");
+            endcase
+            $fdisplay(cal_log, "REQUEST %0d %0d %0d %0d", now_fs(), code, period_ps, high_ps);
+            #(4*RefPs + 137);
+            if (!clk_req || clk_code !== code) $fatal(1, "Unstable code");
+            locked = 1;
+            $fdisplay(cal_log, "LOCK %0d", now_fs());
+            while (clk_req) begin
+                #(period_ps-high_ps);
+                if (clk_req) begin
+                    if (clk_code !== code) $fatal(1, "Changed code while locked");
+                    raw_clk = 1;
+                    #(high_ps) raw_clk = 0;
+                end
+            end
+            #1 locked = 0;
+            $fdisplay(cal_log, "UNLOCK %0d", now_fs());
+        end
+    end
+
+    // The gate samples its input while raw_clk is low. Record the bridge
+    // pins before each rising edge and again after the RTL registers update.
+    always @(posedge raw_clk) if (!rst) begin
+        $fdisplay(cal_log, "RAW %0d %b %b %b", now_fs(), run, launch_enable, drained);
+        #0.001;
+        $fdisplay(cal_log, "BRIDGE %0d %b %b", now_fs(), launch_enable, drained);
+    end
+    always @(negedge raw_clk) if (!rst) $fdisplay(cal_log, "LOW %0d", now_fs());
+    always @(negedge run) if (!rst) $fdisplay(cal_log, "PAUSE %0d", now_fs());
+
+@MONITORS@
+
+    initial begin
+        repeat (2) begin
+            @(posedge run);
+            @(negedge ref_clk);
+            recalibrate = 1;
+            $fdisplay(cal_log, "RETUNE %0d", now_fs());
+            @(negedge ref_clk);
+            recalibrate = 0;
+            @(negedge locked);
+        end
+        #1000;
+        $fclose(cal_log);
+        $display("PASS autoclock_tb");
+        $finish;
+    end
+
+    initial #2000000 $fatal(1, "Clock handshake timed out");
+endmodule

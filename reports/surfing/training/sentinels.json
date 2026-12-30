@@ -1,0 +1,624 @@
+{
+  "pairs": {
+    "tile680_coupled": {
+      "local_2": [
+        574,
+        332
+      ],
+      "local_4": [
+        574,
+        332,
+        1173,
+        447
+      ],
+      "original_4": [
+        574,
+        332,
+        863,
+        1098
+      ],
+      "transfer_2": [
+        574,
+        332
+      ],
+      "transfer_4": [
+        574,
+        332,
+        1173,
+        447
+      ]
+    },
+    "guide640_coupled": {
+      "local_2": [
+        379,
+        331
+      ],
+      "local_4": [
+        379,
+        863,
+        331,
+        447
+      ],
+      "original_4": [
+        574,
+        332,
+        863,
+        1098
+      ],
+      "transfer_2": [
+        574,
+        331
+      ],
+      "transfer_4": [
+        574,
+        332,
+        331,
+        379
+      ]
+    },
+    "routed_tt680": {
+      "local_2": [
+        92,
+        216
+      ],
+      "local_4": [
+        92,
+        180,
+        216,
+        140
+      ]
+    }
+  },
+  "cases": {
+    "tile640_coupled": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [
+        574
+      ],
+      "all_uv": 221765,
+      "monitored_uv": {
+        "local_2": 221765,
+        "local_4": 221765,
+        "original_4": 221765,
+        "transfer_2": 221765,
+        "transfer_4": 221765
+      },
+      "misses": []
+    },
+    "tile650_coupled": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 176809,
+      "monitored_uv": {
+        "local_2": 176809,
+        "local_4": 176809,
+        "original_4": 176809,
+        "transfer_2": 176809,
+        "transfer_4": 176809
+      },
+      "misses": []
+    },
+    "tile650_extremes": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 177608,
+      "monitored_uv": {
+        "local_2": 177608,
+        "local_4": 177608,
+        "original_4": 177608,
+        "transfer_2": 177608,
+        "transfer_4": 177608
+      },
+      "misses": []
+    },
+    "tile650_neighbor": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [
+        574
+      ],
+      "all_uv": 342811,
+      "monitored_uv": {
+        "local_2": 342811,
+        "local_4": 342811,
+        "original_4": 342811,
+        "transfer_2": 342811,
+        "transfer_4": 342811
+      },
+      "misses": []
+    },
+    "tile680_coupled": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 76269,
+      "monitored_uv": {
+        "local_2": 76269,
+        "local_4": 76269,
+        "original_4": 76269,
+        "transfer_2": 76269,
+        "transfer_4": 76269
+      },
+      "misses": []
+    },
+    "tile680_heldout": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 37600,
+      "monitored_uv": {
+        "local_2": 37600,
+        "local_4": 37600,
+        "original_4": 37600,
+        "transfer_2": 37600,
+        "transfer_4": 37600
+      },
+      "misses": []
+    },
+    "tile680_complement": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 64145,
+      "monitored_uv": {
+        "local_2": 64145,
+        "local_4": 64145,
+        "original_4": 64145,
+        "transfer_2": 64145,
+        "transfer_4": 64145
+      },
+      "misses": []
+    },
+    "tile680_extremes": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 176996,
+      "monitored_uv": {
+        "local_2": 176996,
+        "local_4": 176996,
+        "original_4": 176996,
+        "transfer_2": 176996,
+        "transfer_4": 176996
+      },
+      "misses": []
+    },
+    "tile680_directed": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 37659,
+      "monitored_uv": {
+        "local_2": 37603,
+        "local_4": 37603,
+        "original_4": 37659,
+        "transfer_2": 37603,
+        "transfer_4": 37603
+      },
+      "misses": []
+    },
+    "split": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 62454,
+      "monitored_uv": {
+        "local_2": 62454,
+        "local_4": 62454,
+        "original_4": 62454,
+        "transfer_2": 62454,
+        "transfer_4": 62454
+      },
+      "misses": []
+    },
+    "ff_auto": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 195000,
+      "failures": [],
+      "all_uv": 118527,
+      "monitored_uv": {
+        "local_2": 118527,
+        "local_4": 118527,
+        "original_4": 118527,
+        "transfer_2": 118527,
+        "transfer_4": 118527
+      },
+      "misses": []
+    },
+    "ff": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 195000,
+      "failures": [],
+      "all_uv": 118527,
+      "monitored_uv": {
+        "local_2": 118527,
+        "local_4": 118527,
+        "original_4": 118527,
+        "transfer_2": 118527,
+        "transfer_4": 118527
+      },
+      "misses": []
+    },
+    "ss": {
+      "anchor": "tile680_coupled",
+      "limit_uv": 140000,
+      "failures": [],
+      "all_uv": 10774,
+      "monitored_uv": {
+        "local_2": -326,
+        "local_4": -114,
+        "original_4": 9857,
+        "transfer_2": -326,
+        "transfer_4": -114
+      },
+      "misses": []
+    },
+    "guide640_coupled": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 54775,
+      "monitored_uv": {
+        "local_2": 54775,
+        "local_4": 54775,
+        "original_4": 45475,
+        "transfer_2": 40041,
+        "transfer_4": 54775
+      },
+      "misses": []
+    },
+    "guide640_heldout": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 33651,
+      "monitored_uv": {
+        "local_2": 19061,
+        "local_4": 27622,
+        "original_4": 27622,
+        "transfer_2": 19061,
+        "transfer_4": 19061
+      },
+      "misses": []
+    },
+    "guide640_complement": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 35780,
+      "monitored_uv": {
+        "local_2": 26120,
+        "local_4": 26120,
+        "original_4": 24996,
+        "transfer_2": 26120,
+        "transfer_4": 26120
+      },
+      "misses": []
+    },
+    "guide640_extremes": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [
+        331
+      ],
+      "all_uv": 221703,
+      "monitored_uv": {
+        "local_2": 221703,
+        "local_4": 221703,
+        "original_4": 173906,
+        "transfer_2": 221703,
+        "transfer_4": 221703
+      },
+      "misses": [
+        "original_4"
+      ]
+    },
+    "guide_split": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 53960,
+      "monitored_uv": {
+        "local_2": 45788,
+        "local_4": 53960,
+        "original_4": 53960,
+        "transfer_2": 39548,
+        "transfer_4": 45788
+      },
+      "misses": []
+    },
+    "guide_reverse": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 68019,
+      "monitored_uv": {
+        "local_2": 68019,
+        "local_4": 68019,
+        "original_4": 39127,
+        "transfer_2": 49453,
+        "transfer_4": 68019
+      },
+      "misses": []
+    },
+    "guide_fast_clock": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 33873,
+      "monitored_uv": {
+        "local_2": 33587,
+        "local_4": 33587,
+        "original_4": 31227,
+        "transfer_2": 23731,
+        "transfer_4": 33587
+      },
+      "misses": []
+    },
+    "guide660_coupled": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 38456,
+      "monitored_uv": {
+        "local_2": 38456,
+        "local_4": 38456,
+        "original_4": 34079,
+        "transfer_2": 26806,
+        "transfer_4": 38456
+      },
+      "misses": []
+    },
+    "guide660_extremes": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 132185,
+      "monitored_uv": {
+        "local_2": 132185,
+        "local_4": 132185,
+        "original_4": 80912,
+        "transfer_2": 132185,
+        "transfer_4": 132185
+      },
+      "misses": []
+    },
+    "guide_ff": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 195000,
+      "failures": [],
+      "all_uv": 61314,
+      "monitored_uv": {
+        "local_2": 61314,
+        "local_4": 61314,
+        "original_4": 46018,
+        "transfer_2": 39054,
+        "transfer_4": 61314
+      },
+      "misses": []
+    },
+    "guide_ss": {
+      "anchor": "guide640_coupled",
+      "limit_uv": 140000,
+      "failures": [],
+      "all_uv": 8051,
+      "monitored_uv": {
+        "local_2": 4797,
+        "local_4": 5194,
+        "original_4": 5893,
+        "transfer_2": 5893,
+        "transfer_4": 5893
+      },
+      "misses": []
+    },
+    "routed_tt640": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 95402,
+      "monitored_uv": {
+        "local_2": 95402,
+        "local_4": 95402
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1631030,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1631030,
+          "local_4": 1631030
+        },
+        "misses": []
+      }
+    },
+    "routed_carry640": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 69762,
+      "monitored_uv": {
+        "local_2": 69762,
+        "local_4": 69762
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1625930,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1625930,
+          "local_4": 1625930
+        },
+        "misses": []
+      }
+    },
+    "routed_tt680": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 64848,
+      "monitored_uv": {
+        "local_2": 64848,
+        "local_4": 64848
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1658630,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1658630,
+          "local_4": 1658630
+        },
+        "misses": []
+      }
+    },
+    "routed_carry680": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 53156,
+      "monitored_uv": {
+        "local_2": 53156,
+        "local_4": 53156
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1654010,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1654010,
+          "local_4": 1654010
+        },
+        "misses": []
+      }
+    },
+    "challenge_distributed": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 70115,
+      "monitored_uv": {
+        "local_2": 70115,
+        "local_4": 70115
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1602770,
+        "limit_uv": 1620000,
+        "failures": [
+          216
+        ],
+        "monitored_uv": {
+          "local_2": 1602770,
+          "local_4": 1602770
+        },
+        "misses": []
+      }
+    },
+    "folded_tt680_flat": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 136003,
+      "monitored_uv": {
+        "local_2": 136003,
+        "local_4": 136003
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1652370,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1652370,
+          "local_4": 1652370
+        },
+        "misses": []
+      }
+    },
+    "folded_carry680_flat": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 88307,
+      "monitored_uv": {
+        "local_2": 88307,
+        "local_4": 88307
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1672620,
+        "limit_uv": 1620000,
+        "failures": [],
+        "monitored_uv": {
+          "local_2": 1672620,
+          "local_4": 1672620
+        },
+        "misses": []
+      }
+    },
+    "challenge_flat": {
+      "anchor": "routed_tt680",
+      "limit_uv": 180000,
+      "failures": [],
+      "all_uv": 135241,
+      "monitored_uv": {
+        "local_2": 135241,
+        "local_4": 135241
+      },
+      "misses": [],
+      "high": {
+        "all_uv": 1610660,
+        "limit_uv": 1620000,
+        "failures": [
+          216
+        ],
+        "monitored_uv": {
+          "local_2": 1610660,
+          "local_4": 1610660
+        },
+        "misses": []
+      }
+    }
+  },
+  "training_only": {
+    "tile650_coupled": {
+      "training_alarm": true,
+      "failed_bursts": [
+        "tile650_neighbor"
+      ]
+    },
+    "tile680_coupled": {
+      "training_alarm": false,
+      "failed_bursts": []
+    },
+    "guide640_coupled": {
+      "training_alarm": false,
+      "failed_bursts": [
+        "guide640_extremes"
+      ]
+    },
+    "guide660_coupled": {
+      "training_alarm": false,
+      "failed_bursts": []
+    },
+    "routed_tt640": {
+      "training_alarm": true,
+      "failed_bursts": []
+    },
+    "routed_tt680": {
+      "training_alarm": false,
+      "failed_bursts": []
+    },
+    "folded_tt680_flat": {
+      "training_alarm": true,
+      "failed_bursts": []
+    }
+  }
+}

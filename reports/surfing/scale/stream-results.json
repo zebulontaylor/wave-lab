@@ -1,0 +1,278 @@
+{
+  "snapshot_sha256": "07aa966eb177091078752d2f57d6e92ac5f07ccefdde5c330cf09398c2c06cfc",
+  "inputs_sha256": "4b6ecb76e776aad27e202802d3d2bf8695e902565f19911f5bced145ad263795",
+  "policy_sha256": {
+    "auto": "1fa8c6338601ce2829e4850ee0ad3ceb153357eb8bb0dc195c531a0aae95a4aa",
+    "explore": "4e573bd6b2bbf94c322da2c12a310ed2bc08743fa802ad50b71e1a41ab9ff224"
+  },
+  "common_flags": [
+    "--allow-bypass"
+  ],
+  "versions": {
+    "python": "3.10.13",
+    "yosys": "Yosys 0.59+110 (git sha1 8ea51e147, clang++ 18.1.8 -fPIC -O3)",
+    "g++": "g++ (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)",
+    "ngspice": "ngspice-45.2 : Circuit level simulation program"
+  },
+  "cases": {
+    "fir3": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 8.6212,
+          "cpu_s": 5.1464,
+          "peak_mib": 128.02
+        },
+        "status": "pass",
+        "graph_sha256": "108e33a0832238aa1fcaef68880032bd21ea1544c99ece3f36504666d2e2c621",
+        "selected": "arithmetic.word.balanced",
+        "proof": "weighted arithmetic and cell SAT",
+        "depth": 7,
+        "physical_cells": 161,
+        "cell_area_um2": 3831.1744,
+        "relays": 52,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1333.182,
+            1781.485
+          ],
+          "min_width_ps": 270.577
+        },
+        "nominal_fj": 22081.512774,
+        "placed_fj": 22721.203932
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 25.5745,
+          "cpu_s": 19.0547,
+          "peak_mib": 129.78
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "proved"
+          },
+          "energy": {
+            "status": "duplicate",
+            "same_as": "baseline"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix needs two rows and an optional carry-in"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix needs two rows and an optional carry-in"
+          },
+          "prefix_product_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix product requires variable partial products"
+          }
+        },
+        "trials": {
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "862d57ad44d10c599b7caebeebeb138c1bea2d0b9e446e1ba6c53295aa755b2d",
+            "area_um2": 3570.9248,
+            "first_output_ps": 411.277,
+            "active_capture_lead": 2,
+            "depth": 7,
+            "physical_cells": 149,
+            "nominal_fj": 19798.122313,
+            "placement_sha256": "8a3404c069e1890a453e315635c6c195bf456d5f67d78e19e8ca19e15df22490"
+          },
+          "baseline": {
+            "status": "pass",
+            "graph_sha256": "108e33a0832238aa1fcaef68880032bd21ea1544c99ece3f36504666d2e2c621",
+            "area_um2": 3831.1744,
+            "first_output_ps": 566.163,
+            "active_capture_lead": 0,
+            "depth": 7,
+            "physical_cells": 161,
+            "nominal_fj": 22081.512774,
+            "placement_sha256": "b95393c6a597b08e08fe1103af9f4a88754f5c433c5c752054076823c1474fe1"
+          }
+        },
+        "winner": "energy_lead",
+        "graph_sha256": "862d57ad44d10c599b7caebeebeb138c1bea2d0b9e446e1ba6c53295aa755b2d",
+        "selected": "arithmetic.word.balanced",
+        "proof": "weighted arithmetic and cell SAT and launch equivalence",
+        "depth": 7,
+        "physical_cells": 149,
+        "cell_area_um2": 3570.9248,
+        "relays": 41,
+        "dual_transmitters": 0,
+        "capture_lead": 2,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1334.92,
+            1611.194
+          ],
+          "min_width_ps": 237.877
+        },
+        "nominal_fj": 19798.122313,
+        "placed_fj": 20542.038803
+      }
+    },
+    "weighted4": {
+      "auto": {
+        "process": {
+          "exit": 0,
+          "wall_s": 10.8921,
+          "cpu_s": 8.3292,
+          "peak_mib": 128.73
+        },
+        "status": "pass",
+        "graph_sha256": "e4ce41315aa7918fddc0094cae87bbc4501db77f104637fb999d5ca915a87ed7",
+        "selected": "arithmetic.word.relay",
+        "proof": "weighted arithmetic and cell SAT",
+        "depth": 11,
+        "physical_cells": 408,
+        "cell_area_um2": 10625.1904,
+        "relays": 121,
+        "dual_transmitters": 0,
+        "capture_lead": 0,
+        "screen": {
+          "prediction": "pass",
+          "warnings": {
+            "storage": 0,
+            "reset": 0,
+            "width": 0,
+            "input_overlap": 0,
+            "input_gap": 0
+          },
+          "q_ps": [
+            1705.509,
+            2197.735
+          ],
+          "min_width_ps": 263.082
+        },
+        "nominal_fj": 65030.891612,
+        "placed_fj": 69820.977466
+      },
+      "explore": {
+        "process": {
+          "exit": 0,
+          "wall_s": 42.1262,
+          "cpu_s": 31.4104,
+          "peak_mib": 128.94
+        },
+        "status": "pass",
+        "recipes": {
+          "baseline": {
+            "status": "outside_budget"
+          },
+          "energy": {
+            "status": "proved"
+          },
+          "energy_lead": {
+            "status": "proved"
+          },
+          "increment": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix requires a sum or difference"
+          },
+          "increment_lead": {
+            "status": "rejected",
+            "stage": "graph",
+            "reason": "ERROR prefix requires a sum or difference"
+          },
+          "prefix_product_lead": {
+            "status": "outside_budget"
+          }
+        },
+        "trials": {
+          "energy_lead": {
+            "status": "pass",
+            "graph_sha256": "c9fca8653cd3acd9c56d50439f5fe7a88817940eee8ee3219c15b3237bb9bfa8",
+            "area_um2": 9078.7072,
+            "first_output_ps": 665.366,
+            "active_capture_lead": 2,
+            "depth": 10,
+            "physical_cells": 324,
+            "nominal_fj": 51252.935165,
+            "placement_sha256": "80f6b03dad441f86b0a55ef05ecf5be1a436f2095467eed0d886016adce9af7b"
+          },
+          "energy": {
+            "status": "pass",
+            "graph_sha256": "11b0dcfd11df33f5416b4e25b7fe0011c1e1ef613a865f45c430601284a2a937",
+            "area_um2": 9396.512,
+            "first_output_ps": 820.252,
+            "active_capture_lead": 0,
+            "depth": 10,
+            "physical_cells": 339,
+            "nominal_fj": 54078.028158,
+            "placement_sha256": "c5b255b5e5be2f3fa9943af0ccfd7ffef56b6d5493b4418eed540158121dcbab"
+          }
+        },
+        "winner": "energy_lead",
+        "graph_sha256": "c9fca8653cd3acd9c56d50439f5fe7a88817940eee8ee3219c15b3237bb9bfa8",
+        "selected": "arithmetic.word.relay",
+        "proof": "weighted arithmetic and cell SAT and launch equivalence",
+        "depth": 10,
+        "physical_cells": 324,
+        "cell_area_um2": 9078.7072,
+        "relays": 51,
+        "dual_transmitters": 28,
+        "capture_lead": 2,
+        "screen": {
+          "prediction": "unsupported TX2"
+        },
+        "nominal_fj": 51252.935165,
+        "placed_fj": 55971.557588
+      }
+    },
+    "sad4": {
+      "auto": {
+        "process": {
+          "exit": 1,
+          "wall_s": 1.6541,
+          "cpu_s": 0.7091,
+          "peak_mib": 31.5
+        },
+        "status": "fail",
+        "failed_stage": "graph",
+        "error": "ERROR unsupported $_SDFF_PN1_ at ./region.sv:23.5-43.8. Use plain rising-edge registers without reset or enable and combinational logic between them"
+      },
+      "explore": {
+        "process": {
+          "exit": 1,
+          "wall_s": 1.2794,
+          "cpu_s": 1.2103,
+          "peak_mib": 31.46
+        },
+        "status": "fail",
+        "recipes": {},
+        "trials": {},
+        "failed_stage": "region",
+        "error": "ERROR unsupported $_SDFF_PN1_ at ./region.sv:23.5-43.8. Use plain rising-edge registers without reset or enable and combinational logic between them"
+      }
+    }
+  }
+}
