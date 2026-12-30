@@ -1,0 +1,25 @@
+PLAN.md
+  s_9d039c2200d6b0::t_c7c38df00053b7 3-5
+WORKSPACE.md
+  s_9d039c2200d6b0::t_13d5dd48899f79 1-68
+checkpoint.txt
+  s_9d039c2200d6b0::t_9718da9d7d5306 1-4
+scripts/export_checkpoint.sh
+  s_9d039c2200d6b0::t_2a589a1bd9fad6 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "04d6a15d06a3bf85f71157ce5362b7c0c8bd23fd",
+  "prompts": {},
+  "sessions": {
+    "s_9d039c2200d6b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c73c-ddfa-71d1-b85b-fd5bc309fe3b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Zeb Taylor <zceboys@gmail.com>"
+    }
+  }
+}
