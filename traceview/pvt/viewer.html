@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WavePipe · Clock calibration across SKY130 operating points</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f44;--muted:#536b7a;--line:#d7e3e8;--teal:#006957;--rust:#aa410c;--plum:#684092}
+body{margin:0;color:var(--ink);font:14px/1.42 system-ui,sans-serif;background:#f4f7f9;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:22px 28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-1px;line-height:1.2}
+h2{font-size:18px;letter-spacing:-.35px}
+h3{font-size:14px}
+p{margin-top:6px;color:var(--muted)}
+small{font-size:12px;letter-spacing:.07em;font-weight:650;color:var(--teal)}
+button,select{font:inherit;font-weight:550;color:inherit;background:white;border:1px solid #a9bdc8;padding:6px 9px;border-radius:5px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #c16808;outline-offset:2px;position:relative;z-index:2}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin-bottom:16px}
+section,aside,article{border:1px solid var(--line);border-radius:9px;background:white}
+#pair,aside{padding:15px 18px}
+#pair{display:grid;grid-template-columns:minmax(320px,.86fr) minmax(480px,1.45fr);gap:28px;border-top:3px solid var(--teal)}
+#why{color:var(--ink);margin:5px 0 12px}
+#pair select{padding:4px 6px}
+#pairPlot{align-self:center}
+#all{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.39fr);gap:14px;margin-top:14px;align-items:start}
+aside{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+article{overflow:hidden}
+article header{margin:14px 16px 10px}
+#legend{display:flex;align-items:center;gap:7px 15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 16px 12px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.dots{background:repeating-linear-gradient(90deg,#168779 0 3px,transparent 3px 5px);width:18px;height:10px}
+.diamond{width:10px;height:10px;background:currentColor;transform:rotate(45deg);box-shadow:0 0 0 1px white}
+.former{background:#fff;color:#6b7690;border:2px solid}
+.mark.diamond.former{top:50%}
+.ring{border:2px solid #294583;border-radius:50%;width:10px;height:10px;background:white}
+#chart{overflow-x:auto;padding:0 0 6px}
+#body{min-width:646px}
+.fields{display:grid;align-items:center;grid-template-columns:150px 50px 65px minmax(190px,1fr) 91px 82px;gap:8px}
+#body.noVcs .fields{grid-template-columns:150px 50px 65px minmax(180px,1fr) 91px}
+.noVcs .gate{display:none}
+#head{font-size:11.5px;color:var(--muted);padding:0 13px 4px;font-weight:600}
+.group{background:#f1f5f7;font-size:12px;font-weight:650;padding:4px 13px;color:var(--muted);border-block:1px solid #e4ebee}
+.line{width:100%;border:none;box-shadow:none;border-radius:0;font-size:13px;font-weight:500;text-align:left;padding:4px 13px;min-height:29px}
+.line + .line{border-top:1px solid #edf1f3}
+.line:hover{background:#f6fafb}
+.line[aria-pressed=true]{background:#e3f3ef;box-shadow:inset 4px 0 var(--teal)}
+.line:focus-visible{outline-offset:-3px}
+.location{display:flex;align-items:center;gap:6px}
+.location b{width:23px}.location span:nth-child(2){width:44px}.location span:last-child{text-align:right;width:52px}
+.code{font:12px ui-monospace,monospace}
+.track{position:relative;height:16px;margin:0 18px}
+.track::before{position:absolute;content:"";left:0;right:0;top:50%;border-top:1px solid #d3dfe6}
+.mark,.axis span{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.axis{height:20px;font-size:11.5px;color:var(--muted);font-weight:500}
+.axis::before{display:none}
+.axis span{white-space:nowrap}
+.bar{height:11px;background:#168779;min-width:1.25px;max-width:14px;border-radius:1px}
+.mark.diamond{transform:translate(-50%,-50%) rotate(45deg)}
+.mark.ring{top:9%}
+.mark.diamond{top:79%}
+.tick{height:28px;border-left:1px solid #e7edf0}
+.inside{color:var(--teal)}
+.short,.long,.excluded,.empty,.bad{color:var(--rust)}
+.unresolved,.fault,.stopped{color:var(--plum)}
+.bigrow{display:grid;grid-template-columns:146px 1fr 120px;gap:10px;align-items:center;width:100%;padding:9px 6px;font-size:13px;text-align:left;border-color:transparent}
+.bigrow[aria-pressed=true]{background:#ecf7f4}
+.bigrow .bar{height:16px}
+.bigrow .end{text-align:right;font-weight:650}
+.bigrow .axis{height:12px}
+#pairPlot .scale{padding:0 6px;margin-top:5px;color:var(--muted);font-size:12px}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:10px 0 0}
+dt{color:var(--muted)}dd{text-align:right;margin:0;font-weight:600}
+#verdict{font-size:17px;margin-top:5px;font-weight:700}
+aside{font-size:13px}aside h2{margin:3px 0}
+.block{border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
+#source{font:12px ui-monospace,monospace;overflow-wrap:anywhere;color:var(--muted)}
+#back{display:none}
+footer{font-size:13px;color:var(--muted);margin-top:12px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:1140px){
+  .fields{grid-template-columns:143px 45px 56px minmax(175px,1fr) 84px 72px;gap:6px}
+  #all{grid-template-columns:minmax(0,1fr) 297px}
+  main{padding:16px}
+  aside{padding:13px}
+}
+@media(max-width:1000px){
+  #all,#pair{grid-template-columns:minmax(0,1fr)}
+  #pair{gap:14px}
+  aside{position:static;max-height:none}
+  #back{display:block}
+}
+@media(max-width:700px){
+  main{padding:10px}
+  #pair{padding:12px}
+  #body{min-width:0}
+  .fields,#body.noVcs .fields{grid-template-columns:140px 1fr 74px;grid-template-rows:18px 16px;gap:1px 3px;padding:6px 10px;font-size:12px}
+  .fields .location{gap:3px}
+  .fields .code,.fields .gate{display:none}
+  .fields .track{grid-column:1 / -1;grid-row:2}
+  #head{grid-template-rows:20px 22px}
+  .tick{height:16px}
+  .bigrow{grid-template-columns:1fr auto;padding:8px;gap:6px}
+  .bigrow .track{grid-column:1 / -1;grid-row:2}
+  .bigrow.scale>span:not(.track){display:none}
+  .bigrow .end{font-size:12px}
+  #legend{margin:0 10px 10px}
+  article header{margin:12px 10px}
+}
+</style>
+<main>
+<header>
+  <div><small>WAVEPIPE &nbsp; / &nbsp; SKY130 HD</small><h1>Clock calibration across operating points</h1></div>
+  <div class="row">
+    <label>Datapath <select id="design"></select></label>
+    <label>Controller <select id="controller">
+      <option value="two">Two taps · original</option><option value="four">Four taps</option>
+    </select></label>
+  </div>
+</header>
+<section id="pair">
+  <div>
+    <h2 id="pairTitle"></h2>
+    <p id="why"></p>
+    <label>Compare <select id="compare"></select></label>
+  </div>
+  <div id="pairPlot"></div>
+</section>
+<div id="all">
+<article id="points">
+  <header>
+    <div><h2>Clock periods by Liberty point</h2><p id="counts"></p></div>
+    <label>Show <select id="filter"><option value="all">All points</option><option value="match">Same tap reading</option><option value="issues">Outside or uncertain</option></select></label>
+  </header>
+  <div id="legend">
+    <span class="key"><i class="dots"></i>Timing-legal presets</span>
+    <span class="key"><i class="diamond"></i>Table request</span>
+    <span id="former" class="key"><i class="diamond former"></i>Original request</span>
+    <span class="key"><i class="ring"></i>Best local margin</span>
+    <span>All periods in ps</span>
+  </div>
+  <div id="chart"><div id="body"></div></div>
+</article>
+<aside id="detail" tabindex="-1" aria-live="polite">
+  <small>SELECTED LIBERTY POINT</small>
+  <h2 id="point"></h2>
+  <div id="source"></div>
+  <div id="verdict"></div>
+  <p id="reason"></p>
+  <dl id="timing"></dl>
+  <div class="block"><h3>Sensor timing at a 10 ns reference</h3>
+    <dl id="sensor"></dl>
+    <p id="sensing"></p>
+  </div>
+  <div id="runs" class="block"></div>
+  <div id="analog" class="block"></div>
+  <button class="block" id="back">Back to library points</button>
+</aside>
+</div>
+<footer><details><summary>How to read the evidence</summary>
+  <p>Each row uses a discrete process, voltage and temperature from a characterized Liberty file. Rows have no interpolated neighbors. The three original points span −40 to 25 °C and 1.40 to 1.95 V. FF, TT and SS denote fast, typical and slow device models.</p>
+  <p>Green marks are individual 100 ps clock settings that pass the two-cycle static screen with clock and launch margins. The ring marks the setting with the largest local margin in that row. Selecting it requires separate knowledge of the operating point. Two points with identical tap readings share one table entry.</p>
+  <p>The original pair shows the far and near taps after one reference cycle on a rising step and then a falling step. The controller checks that each step settles by the fifth capture. First and fifth margins include 20 ps uncertainty and up to 15 ps per reference period. A negative first margin means the reading is uncertain.</p>
+  <p>For four taps, each count gives the first capture that sees the change, ordered from nearest to farthest. Both directions must agree. The table selects one setting for every group of identical counts. An outline diamond marks the original request where it differs.</p>
+  <p>The tap delay limit scales only sensor delays. It gives the largest symmetric change that preserves that row’s counts under the timing model. The datapath and clock guards stay fixed.</p>
+  <p id="method"></p>
+</details></footer>
+</main>
+<script type="application/json" id="data">/* CASES */</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), all=JSON.parse($("data").textContent);
+const text=(tag,content,cls="")=>{const e=document.createElement(tag);e.className=cls;e.textContent=content;return e};
+const fmt=v=>v.toLocaleString("en-US"), ps=v=>v==null?"—":fmt(v)+" ps";
+const bits=v=>v==null?"??":v.toString(2).padStart(2,"0");
+const code=r=>r.counts?r.counts.join("·"):r.result==="fault"&&r.reason==="rise_settle"?bits(r.rise)+"/—":bits(r.rise)+"/"+bits(r.fall);
+const voltage=r=>r.volts.toFixed(2)+" V", temp=r=>String(r.temp).replace("-","−")+" °C";
+const title=r=>[r.process,voltage(r),temp(r)].join(" · ");
+const legal=r=>!r.grid_ps.length?"None":r.grid_ps.length===1?ps(r.grid_ps[0]):fmt(r.grid_ps[0])+"–"+ps(r.grid_ps.at(-1));
+const verdict={inside:"Fits",short:"Too short",long:"Too long",empty:"No preset",excluded:"Excluded",fault:"Fault",unresolved:"Uncertain",stopped:"No code"};
+const outcomes={pass:"Pass",fault:"Fault",wrong_q:"Wrong Q",pin_violation:"Pin error",stopped:"Stopped"};
+const nominal=r=>r.vcs.find(v=>v.preset==="nominal"||!v.preset);
+const groups=["Original calibration points","Additional points within both spans","Above the original temperature span","Below the original voltage span"];
+let data,rows,selected,matches,hasGate,four;
+function line(r){
+  const loc=text("span","","location");
+  loc.append(text("b",r.process),text("span",voltage(r)),text("span",temp(r)));
+  return loc;
+}
+function plot(r,start,end,n=4){
+  const track=text("span","",r?"track":"track axis");
+  const mark=(v,cls,txt="")=>{
+    const m=text("span",txt,cls);
+    m.style.left=(100*(v-start)/(end-start))+"%";
+    track.append(m);return m;
+  };
+  for(let i=0;i<=n;i++){
+    const t=start+(end-start)*i/n;
+    mark(t,r?"mark tick":"",r?"":fmt(t));
+  }
+  if(r){
+    for(const p of r.grid_ps) mark(p,"mark bar").style.width=(76*data.step/(end-start))+"%";
+    if(r.original!=null && r.original!==r.period_ps)mark(r.original,"mark diamond former");
+    if(r.best!=null) mark(r.best,"mark ring");
+    if(r.period_ps!=null) mark(r.period_ps,"mark diamond "+r.result);
+    track.setAttribute("aria-label","Legal periods "+legal(r)+", best "+ps(r.best));
+  }
+  return track;
+}
+function rowButton(name,cls){
+  const b=text("button","",cls);
+  b.dataset.name=name;
+  b.setAttribute("aria-pressed",name===selected);
+  b.onclick=()=>{
+    select(name);
+    if(innerWidth<=1000)$("detail").focus();
+    else document.querySelector("."+cls.split(" ")[0]+"[aria-pressed=true]").focus({preventScroll:true});
+  };
+  return b;
+}
+function pair(){
+  const box=$("pairPlot");
+  box.replaceChildren();
+  if(!data.pairs.length) return;
+  const keys=data.pairs[+$("compare").value].keys;
+  const [a,b]=keys.map(k=>rows[k]);
+  const old=data.rows[keys[0]];
+  const periods=[...a.grid_ps,...b.grid_ps,old.period_ps];
+  const step=Math.ceil((Math.max(...periods)-Math.min(...periods)+200)/400)*100;
+  const start=Math.max(0,Math.floor((Math.min(...periods)-100)/100)*100);
+  const stop=start+4*step;
+  $("pairTitle").textContent=four?"Four counts distinguish the two points":"Same tap reading, no shared clock period";
+  $("why").textContent="Two taps read "+code(old)+" and request "+ps(old.period_ps)+" at both points. "+
+    (four?code(a)+" selects "+ps(a.period_ps)+" and "+code(b)+" selects "+ps(b.period_ps)+".":
+      "No setting on the 100 ps grid passes static timing at both points.");
+  for(const k of keys){
+    const r=rows[k], btn=rowButton(k,"bigrow");
+    btn.append(line(r),plot(r,start,stop),text("span",legal(r),"end"));
+    box.append(btn);
+  }
+  const axis=text("div","","bigrow scale");
+  axis.append(text("span","Period (ps)"),plot(null,start,stop),text("span","Legal grid","end"));
+  box.append(axis);
+}
+function details(id,values){
+  const list=$(id);list.replaceChildren();
+  for (const [k,v] of values) list.append(text("dt",k),text("dd",v));
+}
+function detail(r){
+  $("detail").scrollTop=0;
+  $("point").textContent=title(r);
+  $("source").textContent=selected;
+  $("verdict").textContent=verdict[r.result]+(r.period_ps?" at "+ps(r.period_ps):"");
+  $("verdict").className=r.result;
+  const reasons={
+    inside:"The table selects a period on the guarded timing grid.",
+    short:"Capture can come too early for the result to settle.",
+    long:"Capture can come too late. The following word can overwrite the result.",
+    empty:r.electrical?"Slew or load limits exclude every preset.":"No 100 ps setting passes the guarded timing checks.",
+    excluded:"The table period fails at least one timing check.",
+    unresolved:"The first tap sample misses its timing margin. The table choice is uncertain.",
+    stopped:"The table has no entry for these counts. The controller keeps the clock off.",
+    fault:"The rising step fails the settling check. The RTL blocks startup before measuring the falling step."
+  };
+  $("reason").textContent=reasons[r.result];
+  const chosen=r.grid_ps.indexOf(r.period_ps), best=r.grid_ps.indexOf(r.best);
+  const timing=[["Legal grid",legal(r)],["Best local period",ps(r.best)]];
+  if(best>=0)timing.push(["Best margin",ps(r.margins[best]/1000)]);
+  if(chosen>=0)timing.push(["Table margin",ps(r.margins[chosen]/1000)]);
+  if(four){
+    const old=data.rows[selected], gate=nominal(old);
+    timing.push(["Original static",verdict[old.result]+(old.period_ps?" · "+ps(old.period_ps):"")]);
+    if(gate)timing.push(["Original VCS",outcomes[gate.outcome]+(gate.period_ps?" · "+ps(gate.period_ps):"")]);
+  }else{
+    if(r.setup<0)timing.push(["Request setup slack",ps(r.setup)]);
+    if(r.hold<0)timing.push(["Request hold slack",ps(r.hold)]);
+  }
+  details("timing",timing);
+  details("sensor",four?[["Counts, near to far",code(r)],["Clock code",r.clk_code??"—"],
+    ["Tap margin",ps(r.guard)],["Tap delay limit","±"+(r.shift/10000).toFixed(4)+"%"],["Original reading",code(data.rows[selected])]]:
+    [["Rise / fall taps",code(r)],["Clock code",r.clk_code??"—"],
+    ["First margin",ps(r.first)],["Fifth margin",ps(r.settled)]]);
+  $("sensing").textContent=!four&&r.controller<0?
+    "The routed controller also misses setup by "+ps(-r.controller)+". The fault prediction assumes correct RTL operation.":
+    (matches.length>1?matches.length+" library points request this clock code.":"");
+  const v=$("runs");
+  v.replaceChildren(text("h3","Gate simulation · VCS"));
+  if(!r.vcs.length)v.append(text("p","No gate run in this record."));
+  else v.append(text("p",(four?"":"RTL controller. ")+"Modeled clock source and annotated sensor and datapath delays."));
+  for(const test of r.vcs){
+    const mode=four?(test.routed?"Routed controller":"RTL controller"):test.preset==="nominal"?"Original":"Retuned";
+    const taps=four?"":bits(test.rise)+"/"+(test.fall==null?"—":bits(test.fall));
+    v.append(text("p",[mode,taps,test.period_ps?ps(test.period_ps):"",outcomes[test.outcome]||test.outcome].filter(Boolean).join(" · "),
+      test.outcome==="pass"?"inside":"bad"));
+    if(test.outcome==="pass"){
+      v.append(text("p",fmt(test.checked)+" words passed, plus "+test.restart_words+" on restart."));
+      if(test.preset==="nominal" && r.result!=="inside")
+        v.append(text("p","This stream passed despite the static timing warning."));
+    }
+    for(const [label,bad] of [["Launch ",test.first_bad_launch],["Repeat check at launch ",test.post_startup_bad_launch]]){
+      if(!bad)continue;
+      v.append(text("p",label+bad.index+", bit "+bad.bit+" expected "+bad.expected+" and read "+bad.observed+"."));
+      if(bad.observed_word)v.append(text("p","Q read "+bad.observed_word+" instead of "+bad.expected_word+"."));
+    }
+  }
+  const a=!four&&r.analog, box=$("analog");
+  box.hidden=!a;
+  if(a){
+    const message=a.code?"code "+a.code:a.decision;
+    const diff=r.clk_code && a.code!==r.clk_code?" (Liberty "+r.clk_code+")":"";
+    box.replaceChildren(text("h3","Separate sensor model · ngspice"),
+      text("p",a.rise+"/"+a.fall+" · "+message+diff+" · "+ps(a.guard)+" transition margin.",a.guard<0?"bad":""),
+      text("p","Only the two-tap sensor is simulated here. The margin uses the 10–90% transition and excludes flip-flop setup and hold."));
+  }
+}
+function chart(){
+  let names=Object.keys(rows);
+  if($("filter").value==="match")names=matches;
+  if($("filter").value==="issues")names=names.filter(k=>rows[k].result!=="inside");
+  const points=names.map(k=>rows[k]);
+  const top=Math.max(4000,...points.flatMap(r=>[...r.grid_ps,r.period_ps||0,r.original||0]));
+  const stop=4000*Math.ceil(top/4000);
+  const body=$("body"), head=text("div","","fields");
+  head.id="head";
+  body.classList.toggle("noVcs",!hasGate);
+  head.append(text("span","Process · V · °C"),text("span",four?"Counts":"Taps","code"),text("span","Request"),
+    plot(null,0,stop),text("span","Static"),text("span","VCS","gate"));
+  body.replaceChildren(head);
+  groups.forEach((group,i)=>{
+    const keys=names.filter(k=>rows[k].group===i).sort((x,y)=>{
+      const a=rows[x],b=rows[y];return a.process.localeCompare(b.process)||a.temp-b.temp||a.volts-b.volts;
+    });
+    if(!keys.length)return;
+    body.append(text("div",group,"group"));
+    for(const k of keys){
+      const r=rows[k], b=rowButton(k,"line fields"), vcs=nominal(r);
+      b.title=title(r)+" · Legal grid "+legal(r)+" · Best local period "+ps(r.best);
+      b.append(line(r),text("span",code(r),"code"),text("span",r.period_ps?fmt(r.period_ps):"—"),
+        plot(r,0,stop),text("b",verdict[r.result],r.result),text("span",vcs?outcomes[vcs.outcome]||vcs.outcome:"—","gate"));
+      body.append(b);
+    }
+  });
+}
+function select(key){
+  selected=key;
+  const r=rows[key];
+  matches=Object.keys(rows).filter(k=>r.clk_code!=null && rows[k].clk_code===r.clk_code);
+  $("filter").options[1].disabled=!matches.length;
+  if(($("filter").value==="match"&&!matches.length)||($("filter").value==="issues"&&r.result==="inside"))
+    $("filter").value="all";
+  pair();chart();detail(r);
+}
+function init(){
+  const preserve=data===all[$("design").value];
+  data=all[$("design").value];
+  four=$("controller").value==="four";
+  $("former").hidden=!four;
+  rows=four?Object.fromEntries(Object.entries(data.rows).map(([k,r])=>[k,{...r,...data.four[k],original:r.period_ps}])):data.rows;
+  hasGate=Object.values(rows).some(r=>r.vcs.length);
+  const inputs=Object.values(rows), inRange=inputs.filter(r=>r.in_range);
+  $("counts").textContent=inRange.filter(r=>r.result==="inside").length+" of "+inRange.length+
+    " points at 1.40–1.95 V pass guarded timing. "+(inputs.length-inRange.length)+" points below 1.40 V."+
+    (four?" The four-tap table uses all "+inRange.length+" in-range points.":"")+
+    (hasGate?"":" Static timing only.");
+  $("method").textContent="Static timing includes 20 ps of uncertainty, a 20 ps internal guard and clock error of 5 ps plus 1,000 ppm."+
+    (hasGate?" VCS checks a finite word stream with nominal delay annotations. A passing stream can still miss the static margin.":"");
+  $("filter").value="all";
+  $("pair").hidden=!data.pairs.length;
+  if(!preserve)$("compare").replaceChildren(...data.pairs.map((p,i)=>new Option(p.label,i)));
+  select(preserve?selected:data.pairs[0]?.keys[1]||Object.keys(rows)[0]);
+}
+$("compare").onchange=()=>select(data.pairs[+$("compare").value].keys[1]);
+$("design").onchange=$("controller").onchange=init;
+$("filter").onchange=chart;
+$("back").onclick=()=>{
+  $("points").scrollIntoView();
+  (document.querySelector(".line[aria-pressed=true]")||$("filter")).focus({preventScroll:true});
+};
+for(const id of Object.keys(all))$("design").add(new Option(id==="tile_cm3100"?"2 × 2 tile":"Binary dot product",id));
+$("design").disabled=$("design").length<2;
+init();
+</script>
+</html>

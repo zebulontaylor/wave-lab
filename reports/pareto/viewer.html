@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WavePipe · 2×2 throughput frontiers</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e44;--muted:#486478;--grid:#d7e2e7;--pipe:#2258ae;--wave:#ad420c;--single:#566876;--green:#006959}
+body{background:#f4f7f8;margin:0;font:14px/1.42 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+main{max-width:1480px;margin:auto;padding:25px 30px}
+h1,h2,h3,p{margin:0}
+h1{line-height:1.15;letter-spacing:-1px;font-size:clamp(24px,3vw,33px)}
+h2{font-size:18px;letter-spacing:-.3px}
+h3{font-size:14px}
+p{color:var(--muted);margin-top:5px}
+small{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--green)}
+.row,header,.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.controls{justify-content:start;gap:10px 19px;margin:18px 0}
+select,button,input[type=search]{font:inherit;font-weight:550;cursor:pointer;background:white;color:var(--ink);border:1px solid #a5b9c5;border-radius:5px;padding:6px 9px;max-width:100%}
+input[type=search]{cursor:text;width:12em}
+select:hover,button:hover{border-color:var(--green)}
+label{font-size:13px;font-weight:550}
+:focus-visible{outline:3px solid #ba5f18;outline-offset:2px}
+section,article,aside{background:white;border:1px solid var(--grid);border-radius:9px;min-width:0}
+section,aside{padding:15px 18px}
+#topline{border-top:3px solid var(--green)}
+#rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin:4px 0 8px;gap:14px}
+#rates>div{padding:0 13px;border-left:3px solid currentColor}
+#rates strong{font-size:24px;line-height:1.35;color:var(--ink)}
+#rates span{color:var(--muted);font-size:13px}
+#message{color:var(--ink);margin-top:10px}
+#sweep{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+#sweep button{font-size:12.5px;padding:5px 8px}
+#sweep button[aria-pressed=true]{background:#dfeef1;border-color:#35667a}
+#topline p{font-size:13px}
+.wave{color:var(--wave)}.pipeline{color:var(--pipe)}.single{color:var(--single)}
+#plots,#bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+#plots article{padding:14px 15px 10px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--muted);font:12px system-ui,sans-serif}
+svg .tag{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:white;stroke-width:3.5;stroke-linejoin:round}
+svg [role=button]{cursor:pointer}
+#legend{display:flex;flex-wrap:wrap;gap:7px 20px;align-items:center;margin-top:12px;font-size:13px}
+.key{font-weight:650}
+#legend span:last-child{color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted)}
+#bottom{grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr)}
+#numbers>div:first-child{padding:13px 15px}
+#scroll{max-height:535px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e7edef}
+th{font-size:12px;vertical-align:bottom;color:var(--muted);background:#edf3f6;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child{text-align:left;padding-left:13px}
+td:last-child,th:last-child{padding-right:13px}
+tr.current{background:#e4f4f0;box-shadow:inset 3px 0 var(--green)}
+tr[data-id]{cursor:pointer}
+tr[data-id]:hover{background:#f0f8f7}
+td button{background:none;border:0;padding:0}
+#scores td:first-child button{font-size:13px}
+#scores td span{display:inline-block;min-width:27px;font-size:12px;color:var(--muted)}
+#scores b{color:var(--green)}
+#numbers p{padding:8px 14px 13px}
+aside h2{overflow-wrap:anywhere}
+aside p{font-size:13px}
+aside label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+aside select{flex:1;min-width:100px}
+aside table{margin-top:9px}
+aside th,aside td{padding:4px 6px}
+aside td:first-child,aside th:first-child{padding-left:9px}
+aside td:last-child,aside th:last-child{padding-right:9px;text-align:left;max-width:180px;white-space:normal;overflow-wrap:anywhere}
+#reason{color:var(--ink);font-size:14px;font-weight:600}
+#path{border-top:1px solid var(--grid);margin-top:10px;padding-top:9px}
+#observations{margin-top:10px}
+#records a,#replay a{color:#2258ae;text-underline-offset:2px}
+#replay a{display:inline-block;margin-right:10px;overflow-wrap:anywhere}
+#records td:last-child,#records th:last-child{text-align:right}
+footer{margin-top:14px;color:var(--muted);font-size:13px}
+details{border-top:1px solid var(--grid);padding:12px 0}
+summary{color:var(--ink);cursor:pointer;font-weight:650;font-size:14px}
+#demo{margin-top:14px;border-left:4px solid var(--wave)}
+#demo td,#demo th{padding:5px 10px}
+#demo h2{margin-bottom:9px}
+#heads tr.burst{background:#f4efff}
+.burst{color:#69389e}
+.captured{color:#00685e}
+#legend .burst,#legend .captured{font-weight:700}
+#legend{margin-bottom:8px}
+#heads tr[data-id] td:first-child{font-weight:600}
+#heads button{white-space:normal;text-align:left}
+#heads tr.current{box-shadow:inset 3px 0 #703391}
+#heads td:nth-child(2){white-space:normal}
+#demo{border-left-color:#69389e}
+#detail a{color:#2258ae}
+#splitNote a{color:#2258ae}
+#splitNote{margin-top:8px;padding-top:6px;border-top:1px solid var(--grid)}
+#detail #reference{border-top:1px solid var(--grid);padding-top:8px;color:var(--ink)}
+#scores td{padding:6px}
+#scores td:first-child{padding-left:12px}
+#plots{grid-template-columns:repeat(3,minmax(0,1fr))}
+#plots h2{font-size:16px}
+@media(max-width:1080px){#plots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#phaseChecks{margin-top:6px}
+#demo tr.featured{background:#fff2e8}
+#demo a,#extra a{color:#2258ae}
+#extra{margin:12px 0 0}
+#extra p{font-size:13px}
+#extra article{padding:12px 15px}
+#extra article+article{margin-top:8px}
+#demo .scroller{overflow:auto}
+#surfLabel{color:var(--wave)}
+#demo .note{font-size:13px}
+#demo .row{margin:15px 0 9px}
+.bar{display:flex;min-width:170px;width:18vw;max-width:320px;height:14px;background:#edf2f4}
+.bar span{border-right:1px solid white}
+#parts th span{display:inline-block;width:9px;height:9px;margin-right:4px}
+#parts tbody td:nth-child(2){text-align:left}
+#parts tbody tr:first-child{background:#f1f6fa}
+#parts tbody td:first-child,#surfRows td:first-child{position:sticky;left:0;background:white}
+#parts td:last-child{font-size:12px}
+#files{overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace}
+[hidden]{display:none!important}
+.projection{color:#994d13;font-weight:650}
+#heads tr.projected,#scores tr.projected{background:#fff6e9}
+#heads tr.projected.current,#scores tr.projected.current{box-shadow:inset 3px 0 #994d13}
+svg .projection text{font-size:10px;font-weight:750;fill:currentColor}
+svg .projectionLeader{pointer-events:none}
+svg .projection circle{stroke:currentColor;stroke-width:1.7;fill:white}
+svg .projection.active circle,svg .projection:hover circle{fill:currentColor}
+svg .projection.active text,svg .projection:hover text{fill:white}
+#projectionNote a{color:var(--pipe)}
+#routedDots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#routedDots button{font-size:13px;color:#994d13;border-color:#d4b597}
+#routedDots .best{background:#ffefd9;border-color:#994d13}
+#routedDots button[aria-pressed=true]{background:#994d13;color:white}
+#leanComparison{margin-top:10px}
+#leanComparison .scroller{overflow:auto;margin-top:8px}
+#leanComparison button{color:#994d13}
+#leanComparison b{color:var(--green)}
+#leanComparison tr.current{background:#fff6e9}
+#leanComparison .miss,#routedDots .miss,#scores .miss{color:#9a321b}
+#routedDots button[aria-pressed=true] .miss{color:white}
+#dotParts table{font-size:12px;white-space:normal}
+#dotParts td:first-child{min-width:78px}
+#dotParts td:last-child,#dotParts th:last-child{text-align:right}
+#dotParts td,#dotParts th{padding:5px 4px}
+#dotParts tr:last-child{font-weight:700;background:#f1f6fa}
+#dot section{margin-top:18px;border-top:3px solid var(--green)}
+#dot button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#dot .controls{margin:0 0 15px}
+#dot .scroller{overflow:auto;margin-top:12px}
+#dot .note{margin-top:12px}
+#dot b{color:var(--green)}
+#dot svg{max-width:960px;margin:auto}
+#dot a,#dotLink{color:var(--pipe);font-weight:600}
+#dot .failure{color:var(--wave)}
+@media(max-width:1140px){#bottom{grid-template-columns:minmax(0,1fr)}aside{max-width:100%}main{padding:18px}}
+@media(max-width:870px){#plots{grid-template-columns:minmax(0,1fr)}#rates strong{font-size:19px}}
+@media(max-width:610px){
+ main{padding:10px}
+ section,aside,#plots article{padding:12px}
+ #rates{grid-template-columns:1fr;gap:7px}
+ #rates>div{padding:2px 7px}
+ #rates h3{display:inline-block;min-width:92px;margin-right:9px}
+ #rates span{display:inline}
+ #rates div div{font-size:12px}
+ .controls{gap:7px 10px}
+ #bottom,#plots{gap:10px}
+ #legend{gap:4px 12px}
+ #rates strong{font-size:18px}
+ #demo table,#demo tbody{display:block}
+ #demo thead{display:none}
+ #demo tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px;gap:2px 12px;border-bottom:1px solid #dde5e7}
+ #demo td{padding:0;border:none;display:flex;align-items:baseline;justify-content:space-between;font-size:12px;position:initial!important;background:none!important}
+ #demo td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:11px}
+ #demo td:first-child{font-weight:650;white-space:normal}
+ #demo #parts td:nth-child(2){grid-column:1/-1;grid-row:2}
+ #demo #parts td:last-child{grid-column:2;grid-row:1;justify-content:end}
+ #demo #parts .bar{max-width:none;width:100%;height:10px;margin:3px 0}
+ #demo #parts td[data-label]::before{border-left:6px solid var(--swatch,transparent);padding-left:4px}
+ #demo #surfRows td:nth-child(2){justify-content:end}
+}
+</style>
+<main id="dot" hidden>
+<header><h1>How much power does one dot product need?</h1><small>WAVEPIPE &nbsp; / &nbsp; SKY130 HD</small></header>
+<p>Each launch returns one 10-bit sum of four unsigned 4-bit products. TT · 1.8 V · 25 °C · ngspice. <a href="#surfing">2×2 tile comparison ↗</a></p>
+<section>
+  <div class="controls">
+    <button id="placement">Placement RC · 12 fresh words</button>
+    <button id="default">Lumped loads · 6 holdout words</button>
+    <label>Horizontal axis <select id="dotAxis"><option value="power">Occupied power (mW)</option><option value="energy">Burst energy (pJ/result)</option></select></label>
+  </div>
+  <h2 id="dotTitle"></h2>
+  <p id="dotScope"></p>
+  <svg id="dotPlot" role="img"></svg>
+  <div class="scroller"><table>
+    <thead><tr><th>Configuration</th><th id="dotGateLabel">Gates</th><th>Cell area (µm²)</th><th>Placed area (µm²)</th><th>Gdot/s/mm²</th><th>Occupied mW</th><th>Periods</th><th>Occupied pJ/dot</th><th>Burst pJ/dot</th><th>Read (ps)</th><th>Before / after (ps)</th><th>Rank</th></tr></thead>
+    <tbody id="dotRows"></tbody>
+  </table></div>
+  <p class="failure" id="dotFailure"></p>
+  <p class="note">Power averages complete launch periods starting at or after the first read and ending with the last launch period. Energy per result includes startup and settling. Density uses the entire placed core, including empty sites. Power includes the on-chip timing trees and data cells. Ideal sources, external registers and external pulse generation are excluded.</p>
+  <p id="dotSources"></p>
+</section>
+</main>
+<main id="tileView">
+<header><h1>How fast can the 2×2 tile run?</h1><small>WAVEPIPE &nbsp; / &nbsp; SKY130 HD</small></header>
+<p>One 64-bit launch per period returns four 10-bit dot products. Each dot product sums four unsigned 4-bit products. <a id="dotLink" hidden href="#dot">Single-dot comparisons ↗</a> · <a href="rv32.html#directed/3/3/8">RV32 issue and forwarding ↗</a> · <a href="rv32.html#dot8">DOT8 burst ↗</a> · <a href="fec.html">Interconnect FEC ↗</a></p>
+<div class="controls">
+  <label>Corner <select id="corner"><option value="tt">TT · 1.80 V · 25 °C</option><option value="ff">FF · 1.95 V · −40 °C</option><option value="ss">SS · 1.40 V · −40 °C</option></select></label>
+  <label>Delay stress <select id="guard"><option value="0">0%</option><option value="50000">±5%</option></select></label>
+  <label>Timing <select id="mode"><option value="fixed">Measured + routed STA</option><option value="sdf">Routed only · STA + VCS</option><option value="free">Optimistic wave phase</option></select></label>
+  <label>Routed grid <select id="grid"><option>1</option><option>100</option></select> ps</label>
+  <label id="driveOption" hidden><input id="drive" type="checkbox"> Include launch-clock inputs</label>
+  <label id="surfLabel"><input id="surf" type="checkbox" checked> Surfing</label>
+  <label id="projectOption" hidden><input id="project" type="checkbox" checked> Dot projections</label>
+  <label><input id="waves" type="checkbox"> Conventional waves</label>
+</div>
+<section id="topline">
+  <div id="rates"></div>
+  <p id="message"></p>
+  <p id="scope"></p>
+  <details id="phaseChecks"><summary>Why the three-wave results differ at TT</summary>
+  <p>At zero phase the revised tile_k3d has a 1,591–1,593 ps window and passes 10,000 words at each setting. The older tile_k3 passes a 2,030 ps stream and fails at 2,028 ps. Neither setting passes its pulse check.</p>
+  <p>With the launch-clock input option, tile_k3phase passes a 1,345 ps three-cycle stream. Its endpoints require at least 1,345 ps for setup and at most 1,278 ps for hold. Its sampled pass and the 1,433 ps tile_k3h stream stay outside the static frontiers.</p></details>
+</section>
+<div id="legend"><span class="single key">■ One source cycle</span><span class="pipeline key">● Registered pipeline</span>
+<span class="wave key" id="waveKey">◆ Wave</span><span id="burstKey" class="burst key" hidden>▲ Surfing · held Q</span><span id="rcKey" class="burst" hidden>▼ Routed RC · held Q or pulse read</span><span id="syncKey" class="captured" hidden>⬟ Surfing · clocked I/O</span><span class="projection" id="projectKey" hidden>Ⓟ Four independent dots · unranked</span><span>Log axes · the staircase includes every qualifying design. Numbers match the table.</span></div>
+<p id="sharedTile" hidden></p>
+<p id="projectionNote" hidden>Each P marker projects four copies of one tested dot. One launch yields one tile at the dot’s read latency. Area is 4× cell footprints, excluding external registers and shared wiring. The projections stay outside the tile frontier and schedule counts. <a href="#dot">Single-dot power and energy ↗</a></p>
+<div id="routedDots" role="group" aria-label="Routed dot projections · unranked" hidden></div>
+<details id="leanComparison" hidden>
+ <summary>P15 and variants · 12 fresh words</summary>
+ <div id="leanNote"></div>
+ <div class="scroller"><table>
+  <thead><tr><th>Routed dot</th><th>Period<br>ps</th><th>Gap to Weak<br>ps</th><th>Min D<br>ps</th><th>Occupied<br>pJ/dot</th><th>Full burst<br>pJ/dot</th><th>Core<br>Gdot/s/mm²</th><th>Cells<br>Gdot/s/mm²</th><th>4× projection<br>Gtiles/s/mm²</th><th>Against P15</th><th>Stress</th></tr></thead>
+  <tbody id="leanRows"></tbody>
+ </table></div>
+ <p class="note">All rows passed 8 training, 12 fresh, 6 challenge and 6 holdout words at TT. The tightest D margin spans those 32 words. Energy uses the 12 fresh words. Stress failures exclude a setting from the winners and dot frontiers. A variant meets both goals when occupied energy is at most P15’s and both core and cell density reach or exceed P15’s. The four-dot projection divides cell density by four.</p>
+</details>
+<details id="dotRejections" hidden><summary>Single-rail dot trials that missed timing</summary></details>
+<div id="plots">
+ <article><h2>Throughput vs. cell area</h2><svg id="area" aria-label="Throughput versus cell area"></svg></article>
+ <article><h2>Throughput vs. latency</h2><svg id="latency" aria-label="Throughput versus capture or read time"></svg></article>
+ <article><h2>Throughput per area vs. latency</h2><svg id="efficiency" aria-label="Throughput per square millimeter versus latency"></svg></article>
+</div>
+<section id="demo" hidden>
+<h2>Design comparison · <span id="viewLabel"></span></h2>
+<div class="scroller"><table><thead><tr><th>Family · design</th><th>Evidence</th><th>Spacing<br>ps</th><th>Latency<br>ps</th><th>Million<br>tiles/s</th><th>Cell area<br>µm²</th><th>Billion tiles<br>/s/mm²</th><th>Launches</th></tr></thead><tbody id="heads"></tbody></table></div>
+<p id="summaryText"></p>
+<p class="note">Standard-cell rows use source-clock latency. Surfing rows use read or capture latency. The held-Q triangles include a boundary area allowance. Pentagons include the capture flops. The single-rail tile counts only its routed cells. The routed clock grid does not constrain the simulated spacings.</p>
+<p id="routeScope" class="note"></p>
+<p id="loadedCorner" class="note"></p>
+<div id="ttBursts">
+<details><summary>Can one surfing tile replace a bank of registered lanes?</summary>
+<p id="bankCost"></p>
+<p id="weakCost"></p>
+<p id="gateCost" class="note"></p>
+</details>
+<h3>What routing changed</h3>
+<p id="wireStory"></p>
+<p id="boundary" class="note"></p>
+<details><summary>Routing, pulse distribution and reset checks</summary>
+<p class="note">All runs here are TT at 1.80 V and 25 °C. Read times include a ±20 ps check. A ±25 mV row split tests two TT bursts separately from the ±5% data delay screen. Carry inputs test a different data pattern.</p>
+<div class="scroller"><table><thead><tr><th>Circuit and test</th><th>Spacing ps</th><th>Input ps</th><th>Read ps</th><th>Clock taps</th><th>Fast pins</th><th>Min fast V</th><th>Outcome</th></tr></thead><tbody id="wireRows"></tbody></table></div>
+</details>
+<p id="compactSummary"></p>
+<p class="note">At 480 ps, the extended inset needs a 1,540 ps read to pass both the six-word and eight-word tests. In the eight-word test the earlier 1,500 ps read leaves only 5 ps before sampling. The smaller inset misses bit 8 at 3T and 3T + 20 ps, then misses the read margin at 3T + 40 ps.</p>
+<details><summary>All TT bursts and footprint estimates</summary>
+<p>At 960 ps the stronger routed circuit passes all 240 bits with a 2,130 ps offset read. At 720 ps a merged pulse fails the assisted circuit. The short-cell route reads all 160 bits at 2,100 ps with 920 ps spacing. A weak pulse at t249 fails its amplitude check. This routed trial stays off the frontier.</p>
+<div class="scroller"><table><thead><tr><th>Tile</th><th>Evidence</th><th>Spacing<br>ps</th><th>Capture or<br>read, ps</th><th>Million<br>tiles/s</th><th>Cell area<br>µm²</th><th>Billion tiles<br>/s/mm²</th><th>Launches</th></tr></thead><tbody id="surfRows"></tbody></table></div>
+<p id="surfRate"></p>
+<p class="note" id="inputTiming"></p>
+<p class="note">The 400 ps TX4 burst passes two six-word transistor checks, including transitions selected by the recovery model. A longer fitted model raised 970,001 recovery flags. The 480 ps TX4 read needs another 120 ps after three periods. The earlier read found 4 wrong and 85 unsettled bits. All qualifying bursts enter the mixed comparison. Orange rows miss input clearance and remain diagnostic examples. After <code>make surfing-view</code>, inspect <a href="surfing.html#three">three overlapping words</a> and the <a href="surfing.html#compact">compact circuit</a>.</p>
+<div class="row"><h3>What takes up the area? · µm² before filler</h3>
+ <label><input id="showAll" type="checkbox"> All footprint estimates</label></div>
+<div class="scroller"><table id="parts"><thead><tr><th>Design</th><th>Cell area</th><th>Arithmetic</th><th>Relays</th><th>Timing</th><th>Boundary</th><th>Padding</th><th>Total</th><th>TT evidence</th></tr></thead><tbody></tbody></table></div>
+<p id="sizing"></p>
+<p id="density" class="note"></p>
+<p class="note">The estimates sum cell drawings and allowances. Timing includes distribution. The boundary includes transmitters, receiver latches and a budget for 104 flops and clock buffers. The I/O row replaces that budget with actual latch, flop and clock cells plus a distribution reserve. Padding uses capacitor proxies. The single-rail tile counts routed delay cells and local timing distribution with external drive and sampling. An area-only row carries no rate claim.</p>
+</details></div>
+</section>
+<div id="sweep"></div>
+<p id="splitNote"></p>
+<p class="note" id="relaxed"></p>
+<div id="extra">
+ <article hidden id="failure"><h3>One clock setting, two different outcomes · nominal TT</h3><p id="badTrial"></p></article>
+ <article hidden id="cost"><h3>Energy per tile at equal throughput · nominal TT</h3><div id="energies"></div>
+ <p>These estimates use routed clock loads and switching activity. The three-wave timing window closes under ±5% stress.</p></article>
+ <article hidden id="mixed"><h3>Mixed capture depths · nominal TT</h3><p id="ages"></p></article>
+</div>
+<div id="bottom">
+ <article id="numbers">
+  <div class="row"><h2 id="total"></h2><label>Find <input id="search" type="search" placeholder="Name, marker or ps"></label><label>Show <select id="filter"><option value="all">All feasible</option><option value="area">Area frontier</option><option value="latency">Latency frontier</option><option value="efficiency">Density vs. latency</option><option value="joint">All three objectives</option></select></label></div>
+  <div id="scroll"><table>
+    <thead><tr><th>Layout</th><th>D</th><th>K</th><th>Area<br>µm²</th><th>Period<br>ps</th><th>Rate/area<br>G/s/mm²</th><th>Latency<br>ps</th><th>Million<br>tiles/s</th><th>Front</th><th>Launches</th></tr></thead>
+    <tbody id="scores"></tbody></table></div>
+  <p class="note">D counts registered stages. K counts source launches awaiting capture for conventional waves. For surfing it counts complete inputs before their first output pulse. A and L mark the area and latency frontiers. E marks the density vs. latency frontier. A dash means no matching stream.</p>
+ </article>
+ <aside id="detail">
+  <small>LAYOUT INSPECTOR</small>
+  <label>Inspect <select id="layout"></select></label>
+  <p id="reference"></p><p id="reason"></p><p id="math"></p><p id="leaves"></p><p id="window"></p><p id="anchors"></p><p id="validation"></p>
+  <div id="dotParts" hidden>
+    <table><thead><tr><th>Footprint</th><th>Cells</th><th>µm²</th><th>Share</th><th>4× µm²</th></tr></thead>
+    <tbody id="dotPartsRows"></tbody></table>
+    <p class="note" id="dotPartsNote"></p>
+  </div>
+  <details id="observations"><summary>Gate trials and replay files</summary>
+   <p>All archived depth trials at this corner. The screen uses the selected guard at 1 ps resolution. A sampled pass outside the window stays off the plots.</p>
+   <div style="overflow:auto"><table id="records"><thead><tr><th>Edge</th><th>T (ps)</th><th>φ (ps)</th><th>Screen</th><th>VCS</th></tr></thead><tbody></tbody></table></div>
+   <p id="replay"></p>
+   <p>File links open the local archives in the sibling checkouts.</p>
+  </details>
+  <div id="edgeTable" style="overflow:auto"><table><thead><tr><th>Edge</th><th>Period (ps)</th><th>Limit</th></tr></thead><tbody id="depths"></tbody></table></div>
+  <p id="floors"></p>
+  <div id="path"><h3>Critical path at nominal delay</h3><p id="terms"></p><p id="ideal"></p><p id="near"></p></div>
+ </aside>
+</div>
+<footer>
+<details><summary>Interpret the comparison</summary>
+<p>Routed points use a compact tile, the same 64 launch and 40 capture bits, and no stalls. Throughput is one tile divided by the launch interval. Area sums pre-filler cell footprints including clock trees, delay cells and internal registers. It excludes clock generation, separate calibration and any backpressure storage.</p>
+<p>Registered depth D costs D periods from launch to capture. With no interior register bank, capture can use edge k plus a signed offset φ. Latency is kT + φ. The count K rounds latency divided by T upward. It measures outstanding launches, which can include words that already settled. A free phase assumes ideal clock placement without extra circuitry.</p>
+<p>Static timing includes 20 ps uncertainty, launch checks and 5 ps plus 1,000 ppm duration error. The ±5% view also includes 20 ps differential skew and displacement of the launch clock bank. Earlier calibration tables budgeted the bank displacement separately. The 100 ps source grid ends at 25,600 ps. The 1 ps view explores finer settings. Free phase uses the midpoint of the admissible phase interval at each fastest period. Other offsets can reduce latency. The single-cycle control and registered pipelines retain zero phase.</p>
+<p>Surfing triangles represent simulated latch or pulse reads. The single-rail tile reads 40 output pulses directly. Pentagons represent circuits with input storage and capture flops. The exploratory frontier combines these simulation results with routed points. Turn off Surfing for the routed reference. Each frontier minimizes period and either area or latency. The three-objective filter keeps a point unless another point is at least as good in all three quantities and strictly better in one. Equal points tie. Schedules compare one corner at a time, without a claim that the same clock setting spans all corners.</p>
+<p>To accept a faster wave, every path must settle before capture and the next launch must stay clear through hold. Internal separation, pulse widths and the launch interface also constrain the period. The optimistic equalization floor in the inspector keeps the measured clock pulse bound and the widest single-pin setup-plus-hold aperture plus 40 ps. It removes delay spread, internal limits and clock-source error. It is a lower bound on period in this model, never a tested clock.</p>
+<p>The TT continuous delay model removes the seed’s delay padding and allows an arbitrary pure delay per branch. It retains measured gate arcs, internal pulse constraints and the seed clock floor. Real delay cells add load, change slew and come in discrete sizes. These estimates stay off the frontier.</p>
+</details>
+<details><summary>Source files and SHA-256 digests</summary><div id="files"></div></details>
+</footer>
+</main>
+<script id="json" type="application/json">/* DATA */</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("json").textContent);
+const fmt=(v,digits=0)=>v.toLocaleString("en-US",{maximumFractionDigits:digits});
+const rate=t=>1e6/t;
+const label={single:"One cycle",pipeline:"Registered",burst:"Surfing · read",captured:"Surfing · clocked I/O",wave:"Wave"};
+const warning=p=>p.flags||p.forecast?.passed===false;
+const pulse=p=>p.kind==="burst"||p.kind==="captured";
+
+const density=p=>1e9/p.period/p.area;
+const proof=p=>p.kind==="projection"?p.evidence:pulse(p)?p.evidence:p.phase?"Ideal phase":p.words?"Routed STA + VCS":"Routed STA";
+const axes=["area","latency","efficiency"];
+const drawAll=()=>axes.forEach(draw);
+const by=(tag,s,cls="")=>{const n=document.createElement(tag);n.textContent=s;n.className=cls;return n};
+let batch,valid,selected,scenario,corner,mode,grid,guard,cases;
+for(const [key,extra] of Object.entries(data.combined)){
+ extra.points.push(...data.cases[key].points);
+ extra.points.sort((a,b)=>(a.period||Infinity)-(b.period||Infinity)||a.area-b.area||(a.id<b.id?-1:1));
+}
+$("driveOption").hidden=!data.alternate.length;
+let projections=[];
+const lean=data.projections.find(q=>q.dot.id==="Single rail · Balanced lean 2-bank");
+const sharedTiles={p15_tile:"P15",p24_tile:"P24",p24_tile_1550:"P24"};
+const stressFailed=d=>d?.stress?.some(s=>s.verdict==="fail");
+const number=p=>p.kind==="projection"?"P"+(projections.indexOf(p)+1):valid.indexOf(p)+1;
+const symbol=p=>p.kind==="projection"?"○":p.routed?"▼":p.kind==="burst"?"▲":p.kind==="captured"?"⬟":p.kind==="wave"?"◆":p.kind==="pipeline"?"●":"■";
+const short=p=>p.kind==="projection"?"4× dot":sharedTiles[p.group]?"40-bit read":pulse(p)?p.peak+" in flight":p.kind==="pipeline"?"D"+p.depth:"K"+p.waves;
+function limit(text){
+ const terms={directional:"data pulse",pulse:"clock pulse",internal:"internal spread",
+   hold:"next-wave hold",launch_hold:"input hold",launch_setup:"input setup",
+   first_setup:"first stage setup",first_hold:"first stage hold",rest_setup:"stage setup",
+   rest_hold:"stage hold",grid:"no grid point",phase:"phase range"};
+ return text.split(">").map(side=>side.split("+").map(k=>terms[k]||k).join(" + ")).join(" > ");
+}
+// Preserve ties. A point must improve at least one objective to dominate another.
+function fronts(points){
+ const one=keys=>points.filter(p=>!points.some(q=>
+    keys.every(k=>q[k]<=p[k])&&keys.some(k=>q[k]<p[k]))).map(p=>p.id);
+ return {efficiency:one(["cost","latency"]),area:one(["period","area"]),latency:one(["period","latency"]),joint:one(["period","area","latency"])};
+}
+function controls(){
+ corner=$("corner").value;mode=$("mode").value;grid=$("grid").value;guard=$("guard").value;
+ const wave=$("waves").checked, surfing=$("surf").checked;
+ $("waveKey").hidden=!wave;
+ $("phaseChecks").hidden=!wave||corner!=="tt";
+ $("driveOption").hidden=!wave||!data.alternate.length;
+ cases=wave&&$("drive").checked?data.combined:data.cases;
+ const routed=cases[[corner,guard,grid,mode].join("/")].points;
+ const physical=surfing&&guard==="0"&&mode!=="sdf"?pulsePoints.filter(p=>p.corner===corner):[];
+ const veto=p=>corner==="tt" && p.design==="pipe6" && p.period===1379;
+ batch=routed.filter(p=>(wave||p.kind!=="wave") && !(physical.length&&veto(p))).concat(physical);
+ valid=batch.filter(p=>p.period).sort((a,b)=>a.period-b.period||a.area-b.area);
+ for(const p of valid)p.cost=p.area*p.period;
+ scenario={fronts:fronts(valid)};
+ const clocked=valid.find(p=>p.group==="tile_reg");
+ const wired=valid.find(p=>p.routed&&p.kind==="burst");
+ $("projectOption").hidden=!physical.length||corner!=="tt";
+ projections=$("projectOption").hidden||!$("project").checked?[]:data.projections;
+ $("projectKey").hidden=$("projectionNote").hidden=!projections.length;
+ selected=valid.concat(projections).find(p=>p.id===selected?.id)||clocked||wired||valid[0]||batch[0];
+ const designs=[...new Set(batch.concat(projections).map(p=>p.design))].sort();
+ $("layout").replaceChildren(...designs.map(n=>new Option(n,n)));
+ $("rates").replaceChildren();
+ for(const key of Object.keys(label)){
+   if(key==="wave"&&!wave||["burst","captured"].includes(key)&&!surfing)continue;
+   const p=valid.find(p=>p.kind===key), slot=by("div","",key);
+   const placeholder=guard!=="0"&&["burst","captured"].includes(key)?"No matched ±5% run":"No qualifying setting";
+   slot.append(by("h3",label[key]),by("strong",p?fmt(rate(p.period),2):"—"),by("span"," million tiles/s"),
+       by("div",p?p.design+(pulse(p)?"":" · "+fmt(p.period)+" ps"):placeholder));
+   $("rates").append(slot);
+ }
+ const pipe=valid.find(p=>p.kind==="pipeline"), surf=valid.find(p=>p.kind==="burst");
+ const leader=valid[0];
+ $("message").textContent=surf&&pipe?"The fastest held-output burst launches "+fmt(pipe.period/surf.period,2)+
+    "× as often as "+pipe.design+" and uses "+fmt(surf.area/pipe.area,2)+"× its cell area. It returns "+
+    fmt(rate(surf.period)*4/1000,3)+" billion dot products/s over six launches.":leader?
+    leader.design+" at this spacing gives "+fmt(rate(leader.period)*4/1000,3)+" billion dot products/s.":"No qualifying clock setting.";
+ $("scope").textContent=({fixed:"Static timing sets the routed periods.",sdf:"Routed points require passing SDF streams in the selected static window.",free:"Optimistic wave phases use the midpoint at the fastest period. Registered controls retain zero phase."})[mode]+
+    (guard==="0"?" Routed timing includes clock and launch margins.":" The ±5% screen stresses data delays and launch clock displacement. VCS uses nominal delays.");
+ if(surf)$("scope").textContent="Exploratory mixed frontier. Surfing uses finite bursts. Downward triangles include extracted tile wiring. "+(surf.flags?"⚠ Both "+surf.period+" ps bursts read all bits correctly but a longer fitted replay flagged recovery. ":"")+$("scope").textContent;
+ if(routed.some(veto))$("scope").append(" ",archiveLink("wave-physical/surfing/matched_power/pipe6_1379.json","pipe6 at 1,379 ps"),
+   " passes static timing and VCS but fails internal Q and setup in SPICE. "+(physical.length?"Excluded from the mixed plots.":"Shown only for the selected timing model."));
+ if(clocked){
+   const focus=by("button","⬟ Routed TX2 · "+fmt(clocked.period)+" ps","captured");
+   focus.onclick=()=>{choose(clocked);$("detail").scrollIntoView({block:"nearest"})};
+   $("message").replaceChildren(focus," With 64 launch latches and 40 capture flops, the six-word burst reaches "+
+    fmt(rate(clocked.period),2)+" million tiles/s on "+fmt(clocked.area)+" µm² · "+
+    fmt(pipe.period/clocked.period,2)+"× the rate of "+pipe.design+". Capture n + 3, stored Q +"+
+    fmt(clocked.latency)+" ps. Ideal external drive.");
+ }else if(wired){
+   const focus=by("button","Routed tile · "+fmt(wired.period)+" ps","burst");
+   focus.onclick=()=>{choose(wired);$("detail").scrollIntoView({block:"nearest"})};
+   $("message").replaceChildren(focus," "+fmt(rate(wired.period),2)+" million tiles/s over "+
+     wired.launches+" launches. Ideal sources, receiver latch read at +"+fmt(wired.latency)+
+     " ps. Area includes a register allowance.");
+ }
+ if(wave&&corner==="tt")$("scope").textContent+=" The 100 ps grid skips the nominal 1,591–1,593 ps window on tile_k3d.";
+ if(wave&&$("drive").checked)$("scope").textContent+=" † changes the input reference to launch bit 0.";
+ render();
+}
+function render(){
+ overview();
+ const shared=$("sharedTile");
+ shared.replaceChildren();
+ for(const tile of valid.filter(p=>sharedTiles[p.group])){
+   const button=by("button","▼ #"+number(tile)+" · "+sharedTiles[tile.group]+" tile · "+fmt(tile.period)+" ps","burst");
+   button.onclick=()=>{choose(tile);$("detail").scrollIntoView({block:"nearest"})};
+   shared.append(button," Shared 64-bit input · "+fmt(tile.checks.reduce((a,b)=>a+b)*40)+
+     " bits checked · "+fmt(density(tile),2)+" Gtiles/s/mm² of cells · "+fmt(tile.occupied_pj,2)+" pJ/tile over "+tile.intervals+" occupied periods · "+fmt(tile.pj,2)+" pJ/tile over the 12-word burst.",by("br",""));
+ }
+ shared.hidden=!shared.childElementCount;
+ const legend=$("routedDots");
+ legend.replaceChildren();
+ const routedDots=projections.filter(p=>p.model.startsWith("routed_")||p.model.startsWith("sr_"));
+ const topDensity=Math.max(...routedDots.filter(p=>!stressFailed(p.dot)).map(density));
+ for(const p of routedDots){
+   const name=p.design.replace(/ · Routed RC| · [0-9]+ ps$/g,"");
+   const button=by("button",number(p)+" · "+name+" · "+fmt(p.period)+" ps · "+fmt(density(p),2)+" Gtiles/s/mm² · "+fmt(p.dot.occupied_pj,2)+" pJ/dot occupied");
+   if(stressFailed(p.dot))button.append(by("strong"," · Stress failed","miss"));
+   else if(density(p)===topDensity){
+     button.classList.add("best");
+     button.append(by("strong"," · Highest projection"));
+   }
+   button.setAttribute("aria-pressed",p===selected);
+   button.onclick=()=>choose(p);
+   legend.append(button);
+ }
+ legend.hidden=!legend.childElementCount;
+ compareLean();
+ const failures=$("dotRejections");
+ failures.hidden=legend.hidden||!data.dot?.rejected_periods?.length&&!data.dot?.incomplete_trials?.length;
+ if(!failures.hidden&&failures.childElementCount===1){
+   for(const trial of data.dot.incomplete_trials||[]){
+     const line=by("div","");
+     line.append(archiveLink(trial.source,trial.id+" · "+fmt(trial.period)+" ps · "+trial.role),
+       " · "+(trial.verdict==="training"?"Incomplete qualification":burstResult(trial)));
+     failures.append(line);
+   }
+   for(const trial of [...data.dot.rejected_periods].sort((a,b)=>a.period-b.period)){
+     const errors=Object.entries(trial.errors).map(([key,count])=>
+       ({"d":"Data stability","x":"Relay output","pulse":"Pulse shape","window":"Reset window"}[key]||key)+" × "+count);
+     const line=by("div","");
+     line.append(archiveLink(trial.source,trial.id+" · "+fmt(trial.period)+" ps · "+trial.banks+" banks · "+trial.role),
+       " · "+fmt(trial.cell_area)+" µm² of cells · "+(trial.sums_match?"Sums matched · ":"")+errors.join(" · "));
+     failures.append(line);
+   }
+ }
+ $("layout").value=selected.design;
+ $("total").textContent=valid.length+" of "+batch.length+" schedules qualify";
+ const sweep=$("sweep");
+ sweep.replaceChildren(by("strong","Best million tiles/s"));
+ for(const p of valid.filter(p=>pulse(p)&&(scenario.fronts.joint.includes(p.id)||p.peak>2||p.routed||p.kind==="captured"))){
+   const b=by("button",symbol(p)+" "+p.design+" · "+fmt(rate(p.period),1),p.kind);
+   b.title=p.evidence+" · "+fmt(p.period)+" ps";
+   b.setAttribute("aria-pressed",p===selected);
+   b.onclick=()=>choose(p);sweep.append(b);
+ }
+ for(const key of ["depth","waves"]){
+   const ids=[...new Set(valid.filter(q=>!pulse(q)&&(key==="depth"?q.depth>1:q.waves)).map(q=>q[key]))].sort((a,b)=>a-b);
+   for(const n of ids){
+     const p=valid.find(q=>!pulse(q)&&q[key]===n);
+     const b=by("button",short(p)+" · "+fmt(rate(p.period),1),p.kind);
+     b.title=p.design+" · "+fmt(p.period)+" ps";
+     b.setAttribute("aria-pressed",p===selected);
+     b.onclick=()=>choose(p);
+     sweep.append(b);
+   }
+ }
+ const probe=batch.find(p=>p.design==="tile_k3"&&p.k===3);
+ if(corner==="tt"&&probe){
+   const b=by("button","Inspect tile_k3 pulse loss","wave");
+   b.onclick=()=>{choose(probe);$("detail").scrollIntoView({block:"nearest"})};
+   sweep.append(b);
+ }
+ for(const [id,title] of [["failure","1,336 ps counterexample"],["cost","TT energy"],["mixed","Mixed depths"]]){
+   const panel=$(id);
+   if(!$("waves").checked || corner!=="tt"){panel.hidden=true;continue}
+   const b=by("button",title);
+   b.setAttribute("aria-pressed",!panel.hidden);
+   b.onclick=()=>{panel.hidden=!panel.hidden;b.setAttribute("aria-pressed",!panel.hidden)};
+   sweep.append(b);
+ }
+ const seed=data.models.tile_cm2700;
+ $("relaxed").hidden=!$("waves").checked||corner!=="tt"||guard!=="0"||mode!=="fixed";
+ $("relaxed").textContent="Optimistic TT model on tile_cm2700 with continuous delays. "+
+  [2,3,4].map(k=>"K"+k+" ≥ "+fmt(seed[k])+" ps").join(" · ")+". This estimate stays outside the plots.";
+ const scores=$("scores"), filter=$("filter").value;
+ scores.replaceChildren();
+ for(const p of projections.concat(valid)){
+   const f=scenario.fronts;
+   if(filter!=="all"&&!f[filter].includes(p.id))continue;
+   const row=scores.insertRow();row.dataset.id=p.id;
+   row.dataset.search=[number(p),p.id,p.design,p.period,sharedTiles[p.group]?sharedTiles[p.group]+" tile":""].join(" ").toLowerCase();
+   row.classList.toggle("current",selected===p);
+   row.classList.toggle("projected",p.kind==="projection");
+   const badge=by("button",symbol(p)+" "+p.design+(data.alternate.includes(p.design)?" †":""),p.kind);
+   row.onclick=()=>choose(p);
+   row.insertCell().append(by("span","#"+number(p)),badge);
+   for(const value of [p.depth??"—",p.peak??p.waves??"—",fmt(p.area,1),fmt(p.period),fmt(density(p),2),fmt(p.latency,3),fmt(rate(p.period),2)])
+     row.insertCell().textContent=value;
+   const flags=[f.area.includes(p.id)?"A":"",f.latency.includes(p.id)?"L":"",f.efficiency.includes(p.id)?"E":""].join("");
+   row.insertCell().append(stressFailed(p.dot)?by("b","Stress failed","miss"):
+     by("b",p.kind==="projection"?"—":flags||"·"));
+   row.title=describe(p);
+   row.insertCell().textContent=p.words?fmt(p.words):"—";
+ }
+ filterLayouts();
+ inspect();
+ drawAll();
+}
+function filterLayouts(){
+ const query=$("search").value.trim().toLowerCase().replace(/^#/,"");
+ for(const row of $("scores").rows)row.hidden=!row.dataset.search.includes(query);
+}
+$("search").oninput=filterLayouts;
+function burstResult(burst){
+ const output=burst.read==null?"No common read":burst.matched+" of "+burst.launches+" sums matched";
+ if(burst.verdict==="pass")return "Passed · "+output;
+ const checks={d:"D guard",e:"E pulse",fast:"FAST pulse",read:"Read guard",output:"Wrong sum",
+   x:"Relay output",aperture:"FAST/E guard",pulse:"Pulse shape",reset:"Reset",window:"Reset window"};
+ const errors=Object.entries(burst.errors).map(([key,count])=>(checks[key]||key)+" × "+count);
+ const first=burst.first;
+ let detail="";
+ if(burst.d_failures.length){
+   detail=burst.d_failures.map(d=>{
+     const side=d.hold_ps<d.setup_ps?"hold":"setup";
+     const margin=d[side+"_ps"];
+     return d.pin+" · word "+d.launch+" · "+(margin===null?"Unsettled D":
+       fmt(margin,3)+" ps "+side+" vs 30 ps required");
+   }).join(" · ");
+   if(burst.errors.d>burst.d_failures.length)detail="First two misses · "+detail;
+ }else if(first){
+   detail=[first.pin,first.word==null?null:"word "+first.word,first.reason].filter(Boolean).join(" · ");
+ }
+ return ["Failed",output,...errors,detail].filter(Boolean).join(" · ");
+}
+function stressSummary(point){
+ return (point.stress||[]).map(s=>{
+   const label=s.calibration?"Calibration replay":s.seed==null?s.label+" stress":"Random stress";
+   return label+(s.seed==null?"":" · seed "+s.seed)+" · "+burstResult(s);
+ }).join(". ");
+}
+function compareLean(){
+ const comparison=data.dot.lean_comparison;
+ $("leanComparison").hidden=!projections.length||!comparison;
+ if($("leanComparison").hidden)return;
+ const {trials,weak_ps,inputs}=comparison;
+ const best=trials.filter(t=>t.energy_ok&&t.density_ok&&t.stress_ok!==false).sort((a,b)=>a.period-b.period)[0];
+ const display=t=>projections.find(p=>p.dot.id===t.id);
+ $("leanNote").replaceChildren(archiveLink(inputs,"Same 12 input words")," · TT · coupled RC · Routed Weak runs at "+fmt(weak_ps)+" ps. "+
+   (best?number(display(best))+" has the shortest eligible period meeting both goals at "+fmt(best.period)+" ps."+
+     (best.stress_ok?"":" Stress is untested for this setting."):"P15 runs at "+fmt(trials[0].period)+" ps."));
+ const rows=$("leanRows");
+ rows.replaceChildren();
+ for(const t of trials){
+   const p=display(t), row=rows.insertRow();
+   row.classList.toggle("current",p===selected);
+   const button=by("button",number(p)+" · "+t.id.replace(/^Single rail · Balanced /,""));
+   button.onclick=()=>{choose(p);$("detail").scrollIntoView({block:"nearest"})};
+   row.insertCell().append(button);
+   for(const v of [fmt(t.period),fmt(t.gap),fmt(p.dot.d_margin_ps,3),fmt(t.occupied_pj,3),fmt(t.burst_pj,3),
+                    fmt(t.core_density,2),fmt(t.cell_density,2),fmt(t.cell_density/4,2)])
+     row.insertCell().textContent=v;
+   const status=row.insertCell();
+   if(t.stress_ok===false)status.textContent="Excluded";
+   else if(t.energy_ok&&t.density_ok)status.append(by("b","Meets both"));
+   else status.textContent=t===trials[0]?"Reference":t.energy_ok?"Lower density":t.density_ok?"Higher energy":"Higher energy, lower density";
+   const stress=row.insertCell();
+   if(p.dot.stress?.length){
+     const replay=p.dot.stress.every(s=>s.calibration);
+     const link=archiveLink(p.dot.stress_source,t.stress_ok?(replay?"Calibration passed":"Passed"):"Failed");
+     link.className=t.stress_ok?"":"miss";
+     link.title=stressSummary(p.dot);
+     stress.append(link);
+   }else stress.textContent="Untested";
+ }
+ for(const t of trials.filter(t=>t.stress_ok!==undefined)){
+   const p=display(t);
+   const line=by("p",number(p)+" · "+stressSummary(p.dot),t.stress_ok?"":"miss");
+   $("leanNote").append(line);
+ }
+}
+function choose(p){
+ selected=p;
+ render();
+ if(innerWidth<1141)$("detail").scrollIntoView({block:"nearest"});
+}
+function archiveLink(source,caption){
+ const link=by("a",caption);
+ link.href=data.links[source];link.target="_blank";link.rel="noopener";link.title=source;
+ return link;
+}
+function observations(p){
+ const rows=data.observed.filter(r=>r.design===p.design&&r.corner===corner).sort((a,b)=>a.k-b.k||a.period-b.period);
+ const files=data.replay[p.design+"/"+corner]||[];
+ $("observations").hidden=!rows.length&&!files.length;
+ $("records").hidden=!rows.length;
+ const body=$("records").tBodies[0];
+ body.replaceChildren();
+ for(const r of rows){
+   const schedule=cases[[corner,guard,1,"fixed"].join("/")].points.find(q=>q.design===p.design&&q.k===r.k);
+   const gate=schedule?.windows.some(([lo,hi])=>lo<=r.period&&(hi===null||r.period<=hi));
+   const same=(r.drive==="launch0")===data.alternate.includes(p.design);
+   const match=r.phase!==0?"shifted":!same?"other input":r.high?"duty test":gate?"inside":"outside";
+   const tr=body.insertRow();
+   for(const v of [r.k,fmt(r.period),r.phase,match])tr.insertCell().textContent=v;
+   tr.insertCell().append(archiveLink(r.source,r.passed?fmt(r.matched)+" words":"fail #"+r.matched));
+   if(r.directed)tr.lastChild.append(" · directed");
+ }
+ $("replay").replaceChildren();
+ if(files.length){
+   $("replay").append("Replay archives · ");
+   for(const path of files)$("replay").append(archiveLink(path,path.split("/").at(-1)));
+ }
+}
+function describe(p){
+ const design=p.design.replace(/ · [0-9,]+ ps$/,"");
+ const name=p.kind==="projection"?design:design+" · "+proof(p);
+ return name+" · "+fmt(p.period)+" ps · "+fmt(rate(p.period),2)+" million tiles/s · "+
+  fmt(p.area)+" µm² · "+fmt(density(p),2)+" billion tiles/s/mm² · "+fmt(p.latency,3)+" ps latency";
+}
+function inspectSingleRailTile(p){
+ const checks=p.checks.join(" + "), bits=p.checks.reduce((a,b)=>a+b)*40;
+ const marker=sharedTiles[p.group], dot=data.projections[Number(marker.slice(1))-1];
+ if(dot)$("reference").textContent=marker+" projects four independent dots at "+fmt(dot.period)+" ps and "+fmt(density(dot),2)+" Gtiles/s/mm² of cells. This shared-input tile uses its own routed timing and area."+
+   (stressFailed(dot.dot)?" The independent dot failed an additional stress burst.":"");
+ $("math").textContent="One routed 2×2 tile shares 64 input bits and four FAST and evaluation roots across the four dot products. The fixed read at +"+fmt(p.latency,3)+" ps samples all 40 output bits.";
+ $("leaves").textContent="The "+checks+" training, fresh, challenge and holdout launches matched all "+fmt(bits)+" bits. The tightest D margin was "+fmt(p.d_margin,3)+" ps against a "+fmt(p.guard)+" ps guard.";
+ $("window").textContent="The smallest margins around the fixed read were "+fmt(p.before,3)+" ps before and "+fmt(p.after,3)+" ps after across the four bursts.";
+ $("anchors").textContent="The 12 fresh words used "+fmt(p.power,2)+" mW and "+fmt(p.occupied_pj,2)+" pJ/tile over "+p.intervals+" complete occupied periods. The full burst used "+fmt(p.pj,2)+" pJ/tile including startup and settling.";
+ $("validation").replaceChildren(archiveLink(p.source,"Routed full-tile measurements")," · ",
+   archiveLink("wave-physical/surfing/single_rail/TILE.md","Mapping and replay"));
+ $("floors").textContent="The "+fmt(p.cells)+" routed cells include local timing trees. The "+fmt(p.core,2)+" µm² placed core delivers "+fmt(p.core_density,2)+" Gtiles/s/mm² including empty sites. External pulse generation, input drive and output sampling are excluded. The static estimate is "+fmt(p.static)+" ps. The plotted period covers the tested TT bursts only.";
+}
+function inspectBurst(p){
+ $("observations").hidden=true;$("path").hidden=true;
+ $("reason").textContent=describe(p);
+ if(sharedTiles[p.group]){inspectSingleRailTile(p);return}
+ $("math").textContent=p.leaf_delay?"The root capture edge is +"+fmt(p.capture)+
+   " ps. Capture leaves add "+p.leaf_delay.map(t=>fmt(t,3)).join("–")+" ps. The chart uses the stored output read at +"+
+   fmt(p.latency)+" ps. Input center "+fmt(p.drive)+" ps.":
+  p.group==="loaded"?"64 launch latches, 40 capture flops and 92 clock cells run from one ideal root. Capture uses edge n + 3. Stored Q is read at +"+fmt(p.latency)+" ps.":
+  p.routed?routeTiming(data.routing[p.route]):
+  p.kind==="captured"?"104 boundary flops are present. The latest stored bit settles "+fmt(p.max_q,3)+" ps after capture.":
+  "The receiver holds Q. Input center "+(p.drive>0?"+":"")+p.drive+" ps relative to the source. The minimum clearance at 10% supply is "+fmt(p.fall10,3)+" ps.";
+ $("leaves").textContent=p.kind==="captured"?"Setup and hold slacks are "+fmt(p.slack.setup,3)+" and "+fmt(p.slack.hold,3)+" ps.":
+  "The shared read leaves "+fmt(p.before,3)+" ps before and "+fmt(p.after,3)+" ps after the sample.";
+ if(p.group==="loaded"||p.leaf_delay)$("leaves").textContent+=" Clock low and slew have "+fmt(p.slack.low,3)+" and "+fmt(p.slack.clock_slew,3)+" ps left. Launch margin is "+fmt(p.launch,3)+" ps.";
+ if(p.flags)$("leaves").textContent+=" A longer fitted replay raised "+fmt(p.flags)+" recovery flags. Its worst recovery margin was "+fmt(p.recovery,3)+" ps. Both six-word transistor runs passed.";
+ $("window").textContent="Peak complete words awaiting their first output pulse · "+p.peak+". "+(p.peak===1?"Pulse tails may overlap despite only one complete pending word.":"");
+ const tags=["tt","ff","ss"].map(c=>{
+    const group=pulsePoints.filter(q=>q.corner===c&&q.family===p.family);
+    return c.toUpperCase()+" "+(group.length?fmt(Math.min(...group.map(q=>q.period))):"—");
+ });
+ $("anchors").textContent="Shortest burst spacing on this circuit (ps) · "+tags.join(" · ")+".";
+ $("validation").replaceChildren(archiveLink(p.source,"Open the "+p.words+"-word transient")," · "+fmt(p.pj,2)+" pJ/launch over the burst.");
+ if(p.layout)$("validation").append(" ",archiveLink(p.layout,"Clocked layout and extraction"));
+ if(p.routed)$("validation").append(" ",archiveLink(data.routing[p.route].layout,"Layout and extraction"));
+ if(p.split)$("validation").append(" ",archiveLink(p.split.source,"±25 mV row split")," · passed six words.");
+ if(p.id==="pvt_ss")$("validation").append(" A 6,120 ps read failed the early check. The 6,170 ps read was selected from this burst.");
+ if(p.stress)$("validation").append(" ",archiveLink(p.stress,"Directed six-word run"));
+ if(p.challenge)$("validation").append(" ",archiveLink(p.challenge,"Nine-word check"));
+ if(p.controls)for(const source of p.controls){
+   const run=Object.values(data.routing).find(row=>row.source===source);
+   $("validation").append(" ",archiveLink(source,"Additional "+run.bits/40+"-word test"));
+ }
+ for(const probe of p.probes||[]){
+   $("validation").append(" ",archiveLink(probe.source,probe.launches+" directed words"),
+     " passed, "+fmt((.18-probe.reset.volts)*1000,2)+" mV of reset margin.");
+ }
+ if(p.forecast){
+   const f=p.forecast,w=f.warnings;
+   $("validation").append(" ",archiveLink(f.source,"10,240-word fitted replay"),f.passed?" · no model flags.":
+      " · "+fmt(w.reset)+" reset and "+fmt(w.storage)+" read warnings. These are predictions.");
+ }
+ const waveLink={fanout_d41_tt_460:"three",fanout_d70_tt_400:"fast",strong_gds_tt_480:"compact",inset_gds_w095_tt_480:"tail3",tile680_coupled:"routed",guide640_coupled:"guided"}[p.id];
+ if(waveLink){
+   const link=by("a","Open the waveform");
+   link.href="surfing.html#"+waveLink;
+   $("validation").append(" ",link);
+ }
+ $("floors").textContent=(p.fast_peak?"Weakest timing pulse "+fmt(p.fast_peak,5)+" V. ":"")+
+   (p.group==="tile_reg"?"The "+fmt(p.core)+" µm² core includes routing space. The chart uses occupied cells including input drivers, latches, capture flops and clock distribution. Energy includes "+(p.slots-p.words)+" drain cycles.":
+    p.group==="loaded_pvt"?"The routed tile has eight extra loads on its capture clock pins. Their transistors count toward area. Their routing is unmodeled.":
+    p.group==="weak_rc"?"The weaker gates reuse the original routing. Area is the sum of replacement cell footprints. New pin locations require rerouting.":
+    p.group==="loaded"?"The area includes the simulated clock cells plus distribution reserve. The tile wiring is modeled. Burst energy includes three drain cycles.":
+    p.routed?"The "+fmt(p.core)+" µm² core includes routing space. The plot counts cells plus the boundary allowance. No boundary flops are simulated.":
+    p.kind==="captured"?"Clock and cell loads are modeled.":"The area includes an allowance for 104 boundary flops and clock cells. Those flops are outside this transient.")+
+   (p.routed||p.group==="tile_reg"?" No ±5% data delay sweep for this wiring.":" Variation checks are separate experiments.");
+}
+const singleRailGuide="wave-physical/surfing/single_rail/README.md";
+const balancedGuide="wave-physical/surfing/single_rail/BALANCED.md";
+function additionalChecks(point){
+ if(!point.source)return "";
+ const checks=point.has_holdout?" The six-word challenge and a separate six-word holdout passed at the same fixed read.":
+   " The six-word challenge passed at the same fixed read.";
+ const pulses=point.leaf_measurements;
+ const leaves=pulses?" The "+fmt(point.eval_width_ps)+" ps root E pulse reached at least "+fmt(pulses.min_e_peak_v,5)+
+   " V at every leaf. Minimum E width was "+fmt(pulses.min_e_leaf_ps,3)+" ps. FAST led by at least "+
+   fmt(pulses.min_fast_lead_ps,3)+" ps and trailed by at least "+fmt(pulses.min_fast_trail_ps,3)+" ps at half supply.":"";
+ return (point.repair_from?" The phases or period were adjusted after a data-window miss.":"")+checks+
+   " Across all "+(point.has_holdout?32:26)+" launches, the tightest relay input had "+fmt(point.d_margin_ps,2)+
+   " ps of data stability against a "+fmt(point.d_guard_ps)+" ps guard."+leaves+
+   (point.stress?.length?" "+stressSummary(point)+".":"");
+}
+function singleRailTiming(point,period){
+ const estimate=point.sta_min_period_ps;
+ const ref=point.sta_reference_180_ps;
+ return "Tested period "+fmt(period)+" ps"+(estimate?" · static minimum estimate "+fmt(estimate,2)+" ps":
+   ref?" · separate static estimate with 180 ps E pulse "+fmt(ref)+" ps":"")+
+   ". The TT checks cover these bursts with external pulses. Timing for arbitrary inputs remains unverified.";
+}
+function singleRailDensity(point){
+ const weak=data.dot.cohorts.routed_820?.points.find(p=>p.id==="weak");
+ if(!weak)return "";
+ const delta=100*(point.density/weak.density-1);
+ const density="Placed density is "+fmt(point.density,2)+" vs "+fmt(weak.density,2)+
+   " Gdot/s/mm² for routed Weak ("+(delta>=0?"+":"")+fmt(delta,1)+"%).";
+ const copies=Math.ceil(point.period/weak.period);
+ if(copies<2)return density;
+ return density+" Interleaving "+copies+" copies would yield one dot every "+fmt(point.period/copies,1)+
+   " ps with "+fmt(copies*point.area,1)+" µm² of core and "+fmt(copies*point.power,2)+
+   " mW at the measured activity. Weak uses "+fmt(weak.area,1)+" µm² and "+fmt(weak.power,2)+
+   " mW at "+fmt(weak.period)+" ps with transmitters and storage receivers. The copy estimate excludes interleaving, phase generation and external I/O.";
+}
+function inspectProjection(p){
+ const d=p.dot, single=p.model.startsWith("sr_");
+ const parts=data.dot.parts[d.id], body=$("dotPartsRows");
+ body.replaceChildren();
+ const total={label:"Total",cells:parts.reduce((n,q)=>n+q.cells,0),area:d.cell_area};
+ for(const part of [...parts,total]){
+   const row=body.insertRow();
+   for(const value of [part.label,part.cells,fmt(part.area,1),fmt(100*part.area/d.cell_area,1)+"%",fmt(4*part.area,1)])
+     row.insertCell().textContent=value;
+ }
+ $("dotPartsNote").textContent=["compact","repaired","select"].includes(d.id)?
+   "Static ANDs and relays still occupy 10 and 8 sites each, the same as their timed Weak counterparts. "+(d.id==="select"?
+   "Per-gate FAST removes 16 timing cells.":"Compared with Weak, this design removes 28 relays and 16 timing cells."):"";
+ $("reason").textContent=describe(p);
+ $("math").textContent="Projection of four independent cores at the same launch interval and read delay. Each core occupies "+fmt(d.cell_area,2)+" µm² of cells. Four copies use "+fmt(p.area,2)+" µm², excluding external registers and shared wiring.";
+ $("leaves").textContent="One dot · "+d.gates+(single?" cells":" gates")+" · "+fmt(d.area,2)+" µm² placed core · "+fmt(d.density,2)+" Gdot/s/mm². The placed core includes empty sites.";
+ $("window").textContent="The single-dot transient passed "+p.words+" launches at TT, 1.8 V and 25 °C. Read margins were "+d.margin.map(v=>fmt(v,2)).join(" / ")+" ps before and after the sample.";
+ $("anchors").textContent=fmt(d.power,2)+" mW and "+fmt(d.occupied_pj,2)+" pJ/dot over "+d.intervals+" occupied periods · "+fmt(d.energy,2)+" pJ/dot over the full burst including startup and settling.";
+ $("validation").replaceChildren(archiveLink(p.source,"Single-dot evidence"));
+ if(single){
+   $("window").textContent+=additionalChecks(d);
+   $("validation").append(" · ",archiveLink(d.source?balancedGuide:singleRailGuide,"Single-rail circuit and checks"));
+   if(d.stress?.length)$("validation").append(" · ",archiveLink(d.stress_source,"Stress evidence"));
+   $("dotPartsNote").textContent=singleRailTiming(d,p.period);
+   if(data.dot.cohorts[p.model].bank==="pulse")$("dotPartsNote").textContent+=" "+singleRailDensity(d);
+ }
+ if(single)$("floors").textContent=data.dot.cohorts[p.model].bank==="pulse"?
+   "External FAST and evaluation roots drive custom relays between ordinary single-rail gates. The outputs are pulses with no storage. The read samples their common valid interval. Wiring uses coupled SPEF.":
+   "External clock phases open the latch banks between ordinary single-rail gates. The circuit has no internal FAST pulse. The transient includes coupled SPEF wiring.";
+ else $("validation").append(" · ",archiveLink("wave-physical/surfing/compile_dot/fast/README.md","Compiler and FAST selection"));
+ if(!single)$("floors").textContent=p.dot.id==="compact"?"The lumped-load holdout passed. Compact FAST failed the placement carry burst when the false rail of gate 276 fell short of the required peak.":p.dot.id==="repaired"?"The repair restores timed recharge on relays "+data.dot.restored.join(" and ")+".":"";
+ $("observations").hidden=$("path").hidden=$("edgeTable").hidden=true;
+ $("reference").textContent="Unranked projection · "+p.evidence+(stressFailed(d)?" · Stress failed":"");
+ if(d.source&&lean&&p!==lean){
+   const delta=(value,base)=>{const diff=100*(value/base-1);return (diff>0?"+":"")+fmt(diff,2)+"%"};
+   $("reference").textContent+=". Compared with P15 at "+fmt(lean.period)+" ps · period "+delta(p.period,lean.period)+
+     " · occupied energy "+delta(d.occupied_pj,lean.dot.occupied_pj)+" · placed density "+delta(d.density,lean.dot.density)+
+     " · projected density "+delta(density(p),density(lean))+".";
+ }
+}
+function inspect(){
+ const p=selected, route=data.routes[p.design], c=route?.corners[corner];
+ $("dotParts").hidden=p.kind!=="projection";
+ if(p.kind==="projection"){inspectProjection(p);return}
+ const reference=valid.find(q=>q.kind===(pulse(p)?"pipeline":"burst"));
+ $("reference").textContent=reference&&p.period?"Compared with "+reference.design+" · "+fmt(reference.period/p.period,2)+"× launch rate · "+
+   fmt(p.area/reference.area,2)+"× area · "+fmt(density(p)/density(reference),2)+"× throughput per area.":"";
+ $("edgeTable").hidden=pulse(p);
+ if(pulse(p)){inspectBurst(p);return}
+ const tested=data.gates[[p.design,corner,p.k].join("/")];
+ $("reason").textContent=p.period?short(p)+" · "+fmt(p.period)+" ps per launch · "+fmt(rate(p.period),2)+" million tiles/s":"No qualifying period · "+limit(p.reason);
+ const phase=p.phase? (p.phase>0?" + ":" − ")+fmt(Math.abs(p.phase),3):"";
+ $("math").textContent=p.period?"Source-clock latency is "+p.k+" × "+fmt(p.period)+phase+" = "+fmt(p.latency,3)+" ps. "+
+   (p.kind==="pipeline"?"Each stage processes one word per clock.":p.waves+" "+(p.waves===1?"launch awaits":"launches await")+" capture."):"";
+ const offsets=data.leaves[p.design]?.[corner];
+ $("leaves").textContent="";
+ if(p.period&&offsets){
+   const lo=Math.round(1000*p.latency)+offsets.min,hi=Math.round(1000*p.latency)+offsets.max;
+   const a=Math.ceil(lo/(1000*p.period)),b=Math.ceil(hi/(1000*p.period));
+   $("leaves").textContent="Nominal clock pins span "+fmt(lo/1000,3)+"–"+fmt(hi/1000,3)+" ps across all launch and capture pairs."+
+     (p.depth===1?" That bounds outstanding launches at "+(a===b?a:a+"–"+b)+".":"");
+ }
+ observations(p);
+ const fine=cases[[corner,guard,1,p.id.endsWith("f")?"free":"fixed"].join("/")];
+ const windows=fine.points.find(q=>q.id===p.id).windows;
+ const range=windows.map(([lo,hi])=>hi===null?"≥"+fmt(lo):lo===hi?fmt(lo):fmt(lo)+"–"+fmt(hi));
+ $("window").textContent=(p.id.endsWith("f")?"Adjustable phase":"Zero phase")+" at 1 ps resolution · "+
+  (range.length?range.join(", ")+" ps.":"no static window.");
+ const anchors=["tt","ff","ss"].map(c=>{
+   const q=cases[[c,guard,grid,mode].join("/")].points.find(q=>q.id===p.id);
+   return c.toUpperCase()+" "+(q.period?fmt(q.period):"—");
+ });
+ $("anchors").textContent="Same edge on this grid (ps) · "+anchors.join(" · ")+".";
+ $("validation").textContent=tested?"Zero-phase VCS at "+Object.entries(tested).map(([period,r])=>fmt(+period)+" ps ("+(r.passed?fmt(r.words)+" words":"failed launch "+fmt(r.failed)+", "+r.pin)+")").join(", ")+".":"No matching VCS record at this edge.";
+ const blocked=data.unavailable[p.design+"/"+corner];
+ if(blocked)$("validation").textContent="Static timing only. SDF propagation unavailable due to "+blocked+".";
+ if(tested){
+   const rows=Object.entries(tested).filter(([period,r])=>r.pulse);
+   if(rows.length){
+     const a=rows[0][1].pulse;
+     $("validation").textContent+=" Launch "+fmt(a.launch)+" at "+a.instance+" needs more than "+fmt(a.delay_fs/1000,3)+" ps high. "+rows.map(([t,r])=>fmt(+t)+" ps gives "+fmt(r.pulse.high_fs/1000,3)+" ps ("+(r.pulse.output_rise_fs?"propagated":"lost")+")").join(", ")+".";
+   }
+ }
+ const limits=data.limits[[p.design,corner,guard].join("/")];
+ $("floors").textContent="Zero-phase period floors with clock error, in ps. "+
+  Object.entries(limits).sort((a,b)=>b[1]-a[1]).map(([name,v])=>limit(name)+" "+fmt(v)).join(", ")+".";
+ $("depths").replaceChildren();
+ for(const q of batch.filter(r=>r.design===p.design).sort((a,b)=>a.k-b.k)){
+   const row=$("depths").insertRow();row.classList.toggle("current",q===p);
+   row.dataset.id=q.id;row.onclick=()=>choose(q);
+   row.insertCell().append(by("button",String(q.k)+(q.id.endsWith("f")?" φ":"")));
+   row.insertCell().textContent=q.period?fmt(q.period):"—";
+   row.insertCell().textContent=limit(q.reason)||"—";
+ }
+ $("path").hidden=!route;
+ if(!route)return;
+ const a=c.setup;
+ $("terms").textContent="Clock-to-Q "+fmt(a.clock_to_q_ps,1)+", logic "+fmt(a.logic_ps,1)+", wire "+fmt(a.wire_ps,1)+
+  ", setup "+fmt(a.setup_ps,1)+" and net clock offset "+fmt(a.launch_minus_capture_ps-a.crpr_ps,1)+" give "+fmt(a.bound_ps,1)+" ps before guards.";
+ $("ideal").textContent=fmt(route.registers)+" flops · "+fmt(route.delay_area,1)+" µm² of delay cells. "+(p.depth===1?
+  "Even with perfectly equalized delays, the pulse and aperture checks require at least "+fmt(c.ideal_floor_ps)+" ps.":"The measured clock pulse floor is "+fmt(c.pulse_floor_ps)+" ps.");
+ $("near").textContent="";
+ if(c.directional_fs)$("ideal").textContent+=" The nominal data pulse floor is "+fmt(Math.ceil(c.directional_fs/1000))+" ps before clock error.";
+ if(p.design==="tile_k3"&&corner==="tt"){
+   const lo=(a.bound_ps+20)/3,hi=(c.hold.bound_ps-20)/2;
+   $("near").textContent="On edge 3 at zero phase, the unrounded TT endpoints alone allow "+fmt(lo,3)+"–"+fmt(hi,3)+" ps. Outward rounding requires ≥"+fmt(c.window.min_period_ps)+" and ≤"+fmt(c.window.max_period_ps)+" ps. Data pulses rule this out even before clock error.";
+ }
+}
+function svgElement(parent,tag,attrs,text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(text!=null)node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function draw(metric){
+ const svg=$(metric),w=svg.clientWidth,h=263,l=49,r=w-12,b=h-33,t=32;
+ svg.replaceChildren();svg.setAttribute("height",h);
+ const add=(tag,attrs,text,parent=svg)=>svgElement(parent,tag,attrs,text);
+ if(!valid.length){add("text",{x:15,y:50},"No qualifying schedules");return}
+ const efficient=metric==="efficiency";
+ const value=p=>metric==="area"?p.area:p.latency/1000;
+ const quantity=p=>efficient?density(p):rate(p.period);
+ const text=(x,y,s,anchor="start",cls="")=>add("text",{x,y,"text-anchor":anchor,class:cls},s);
+ // Keep labels in engineering units. Pad in log space so equal ratios have equal length.
+ function scale(values,start,end,minGap){
+   const logs=values.map(v=>Math.log10(v)),low=Math.min(...logs),high=Math.max(...logs);
+   const gap=Math.max(.12,high-low),lo=(low+high)/2-.58*gap,hi=lo+1.16*gap;
+   const at=v=>start+(end-start)*(Math.log10(v)-lo)/(hi-lo);
+   const ticks=[];
+   for(const n of [1,2,5,1.5,3,4,6,7,8,9,2.5,1.2,1.8,3.5,4.5,5.5,6.5,7.5,8.5,9.5]){
+     for(let e=Math.floor(lo);e<=Math.floor(hi);e++){
+       const v=n*10**e;
+       if(Math.log10(v)>=lo&&Math.log10(v)<=hi&&ticks.every(u=>Math.abs(at(v)-at(u))>=minGap))ticks.push(v);
+     }
+   }
+   if(ticks.length<2)ticks.splice(0,ticks.length,10**(lo+.1*gap),10**(hi-.1*gap));
+   return {at,ticks:ticks.sort((a,b)=>a-b)};
+ }
+ const displayed=valid.concat(projections);
+ const X=scale(displayed.map(value),l,r,metric==="area"?63:38),Y=scale(displayed.map(quantity),b,t,29);
+ const x=p=>X.at(value(p)),y=p=>Y.at(quantity(p));
+ text(0,17,efficient?"Billion tiles/s/mm²":"Million tiles/s");
+ text(w,17,metric==="area"?"Cell area (µm²)":"Latency (ns)","end");
+ for(const v of X.ticks){
+   add("line",{x1:X.at(v),x2:X.at(v),y1:t,y2:b,stroke:"#e4ecf0"});
+   text(X.at(v),b+20,fmt(v,3),X.at(v)>w-34?"end":"middle");
+ }
+ for(const v of Y.ticks){
+   add("line",{x1:l,x2:r,y1:Y.at(v),y2:Y.at(v),stroke:"#dce5eb"});
+   text(l-8,Y.at(v)+4,fmt(v,1),"end");
+ }
+ const frontier=valid.filter(p=>scenario.fronts[metric].includes(p.id)).sort((a,b)=>value(a)-value(b));
+ if(frontier.length){
+   let path="M"+x(frontier[0])+" "+y(frontier[0]);
+   for(const p of frontier.slice(1))path+="H"+x(p)+"V"+y(p);
+   add("path",{d:path+"H"+r,stroke:"#008476","stroke-width":2,fill:"none"});
+ }
+ const marks=new Map();
+ for(const p of valid){
+   const id=x(p)+"/"+y(p);
+   if(!marks.has(id))marks.set(id,[]);
+   marks.get(id).push(p);
+ }
+ const labels=[];
+ for(const ps of [...marks.values()].sort((a,b)=>Number(a.includes(selected))-Number(b.includes(selected)))){
+   const focus=ps.includes(selected), p=focus?selected:ps[0],u=x(p),v=y(p);
+   const ids=ps.map(a=>"#"+number(a)+" "+a.design+" "+short(a)).join(", ");
+   const description=ids+" · "+describe(p)+(warning(p)?" · fitted replay warning":"");
+   const g=add("g",{role:"button",tabindex:"0",transform:"translate("+u+" "+v+")","aria-label":description});
+   add("title",{},description,g);
+   if(focus)add("circle",{r:10,stroke:"#112e44","stroke-width":2,fill:"white"},null,g);
+   const style={stroke:warning(p)?"#be5207":"#fff","stroke-width":warning(p)?2.5:1.2,class:p.kind,fill:"currentColor"};
+   if(p.kind==="pipeline")add("circle",{r:6,...style},null,g);
+   else if(p.kind==="burst")add("path",{d:"M0 -8L7 5H-7Z",transform:p.routed?"rotate(180)":"",...style},null,g);
+   else if(p.kind==="captured")add("path",{d:"M0 -8L7 -2L4 6H-4L-7 -2Z",...style},null,g);
+   else add("rect",{x:-5,y:-5,width:10,height:10,transform:p.kind==="wave"?"rotate(45)":"",...style},null,g);
+   add("circle",{r:9,fill:"transparent"},null,g);
+   const nearby=valid.filter(q=>Math.hypot(x(q)-u,y(q)-v)<10);
+   g.onclick=()=>choose(nearby.includes(selected)?nearby[(nearby.indexOf(selected)+1)%nearby.length]:p);
+   g.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();g.onclick()}};
+   if(focus||ps.some(p=>frontier.includes(p)))labels.unshift({u,v,s:ps.map(number).join("/")});
+ }
+ // Keep close and coincident projections selectable. A leader marks the true coordinate.
+ const occupied=valid.map(p=>[x(p),y(p)]);
+ const anchors=projections.map(p=>[x(p),y(p)]);
+ const leaders=add("g",{class:"projectionLeader"});
+ function position(u,v){
+   // Extend the search on dense plots and keep the spacing between samples
+   // small enough to find gaps between nearby labels.
+   const limit=Math.hypot(r-l,b-t);
+   for(let distance=0;distance<=limit;distance+=5){
+     const steps=Math.max(16,Math.ceil(Math.PI*distance/3));
+     for(let step=0;step<steps;step++){
+       const angle=2*Math.PI*step/steps;
+       const i=u+distance*Math.cos(angle),j=v+distance*Math.sin(angle);
+       if(i>=l+10&&i<=r&&j>=t+10&&j<=b-10&&
+          occupied.every(([k,m])=>Math.hypot(i-k,j-m)>=22)&&
+          anchors.every(([k,m])=>Math.hypot(i-k,j-m)>=13))return [i,j];
+     }
+   }
+   return [u,v];
+ }
+ for(const p of projections){
+   const u=x(p),v=y(p);
+   const [a,c]=position(u,v);
+   occupied.push([a,c]);
+   const description=number(p)+" · Projection · "+describe(p);
+   if(a!==u||c!==v){
+     add("line",{x1:u,y1:v,x2:a,y2:c,stroke:"#994d13","stroke-width":1.2},null,leaders);
+     add("circle",{cx:u,cy:v,r:2.4,fill:"#994d13"},null,leaders);
+   }
+   const g=add("g",{role:"button",tabindex:"0","data-id":p.id,"aria-label":description,
+     class:"projection"+(p===selected?" active":""),transform:"translate("+a+" "+c+")"});
+   add("title",{},description,g);
+   add("circle",{r:10},null,g);
+   add("text",{"text-anchor":"middle",y:3.5},number(p),g);
+   g.onclick=()=>choose(p);
+   g.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();g.onclick()}};
+ }
+ const used=[];
+ for(const {u,v,s} of labels){
+   const width=8*s.length+7;
+   for(const [dx,dy] of [[0,-14],[0,21],[width/2+10,4],[-width/2-10,4]]){
+     const a=u+dx,c=v+dy;
+     if(a-width/2<l-4||a+width/2>w||c<t+2||c>b+4)continue;
+     if(used.some(([i,j,d])=>Math.abs(a-i)<(d+width)/2 && Math.abs(c-j)<20))continue;
+     if(occupied.some(([i,j])=>Math.abs(a-i)<width/2+10 && Math.abs(c-4-j)<16))continue;
+     text(a,c,s,"middle","tag").style.pointerEvents="none";
+     used.push([a,c,width]);break;
+   }
+ }
+}
+for(const key of ["mode","corner","grid","guard","drive","waves","surf","project"])$(key).onchange=controls;
+$("layout").onchange=()=>choose(batch.concat(projections).find(p=>p.design===$("layout").value));
+$("filter").onchange=render;
+
+function dotView(){
+ const {cohorts,rejected,restored}=data.dot;
+ const names={folded:"Folded",weak:"Weak",select:"Per-gate FAST",compact:"Compact FAST",repaired:"Repaired FAST"};
+ const source="wave-physical/surfing/compile_dot/fast/";
+ for(const [id,c] of Object.entries(cohorts)){
+   if(!c.period)continue;
+   const single=id.startsWith("sr_");
+   const balanced=c.points.some(p=>p.source);
+   const label=single?"Single rail · "+(balanced?"Balanced":c.bank==="pulse"?"FAST relays":"Latches")+" · "+fmt(c.period)+" ps · "+(c.launches?c.launches+" words":"training"):"Routed RC · "+fmt(c.period)+" ps";
+   const button=by("button",label);
+   for(const row of [...c.points,...c.failures])names[row.id]??=row.id;
+   button.id=id;
+   $("default").after(button);
+ }
+ let model="placement";
+ function plot(){
+   const {points,fronts}=cohorts[model], key=$("dotAxis").value, front=fronts[key];
+   const unit=key==="power"?"Occupied power (mW)":"Burst energy (pJ/result)";
+   const svg=$("dotPlot"), w=svg.clientWidth, l=48,r=w-20,t=52,b=260;
+   if(!w)return;
+   svg.replaceChildren();
+   svg.setAttribute("height",300);
+   svg.setAttribute("aria-label",unit+" versus Gdot/s/mm². Frontier: "+front.map(id=>names[id]).join(", "));
+   const add=(tag,attrs,text)=>svgElement(svg,tag,attrs,text);
+   const text=(x,y,s,anchor="start",cls="")=>add("text",{x,y,"text-anchor":anchor,class:cls},s);
+   const scale=(field,start,end)=>{
+     const all=points.map(p=>p[field]), min=Math.min(...all),max=Math.max(...all);
+     const gap=Math.max(max-min,max*.025),low=(min+max)/2-gap*.59;
+     const pos=value=>start+(end-start)*(value-low)/(gap*1.18);
+     const step=10**Math.floor(Math.log10(gap/4));
+     const tick=step*[1,2,5,10].find(n=>n*step>=gap/4);
+     const ticks=[];
+     for(let n=Math.ceil(low/tick);n*tick<=low+gap*1.18;n++)ticks.push(n*tick);
+     return {pos,ticks};
+   };
+   if(!points.length){
+     $("dotTitle").textContent="No passing routed holdout";
+     $("dotRows").replaceChildren();
+     svg.setAttribute("height",0);
+     svg.setAttribute("aria-label","No passing routed holdout");
+     return;
+   }
+   const X=scale(key,l,r),Y=scale("density",b,t);
+   const x=p=>X.pos(p[key]),y=p=>Y.pos(p.density);
+   text(0,18,"Gdot/s/mm² ↑");
+   text(w,18,"← "+unit,"end");
+   for(const v of X.ticks){
+     add("line",{x1:X.pos(v),x2:X.pos(v),y1:t,y2:b,stroke:"#e4ecf0"});
+     text(X.pos(v),b+20,fmt(v,2),"middle");
+   }
+   for(const v of Y.ticks){
+     add("line",{x1:l,x2:r,y1:Y.pos(v),y2:Y.pos(v),stroke:"#dce5eb"});
+     text(l-8,Y.pos(v)+4,fmt(v,2),"end");
+   }
+   const leading=points.filter(p=>front.includes(p.id)).sort((a,b)=>x(a)-x(b));
+   if(leading.length){
+     let path="M"+x(leading[0])+" "+y(leading[0]);
+     for(const p of leading.slice(1))path+="H"+x(p)+"V"+y(p);
+     add("path",{d:path+"H"+r,stroke:"#008476","stroke-width":2,fill:"none"});
+   }
+   const labels=[];
+   for(const p of points){
+     const color=stressFailed(p)?"#9a321b":front.includes(p.id)?"#006959":"#526d83";
+     const dot=add("circle",{cx:x(p),cy:y(p),r:6,fill:color,stroke:"#fff","stroke-width":2});
+     svgElement(dot,"title",{},names[p.id]+" · "+fmt(p[key],3)+" · "+fmt(p.density,3)+" Gdot/s/mm²");
+     const anchor=x(p)<w/2?"start":"end", u=x(p)+(anchor==="start"?10:-10);
+     let v=y(p)-10;
+     while(labels.some(a=>Math.abs(a.u-u)<115&&Math.abs(a.v-v)<16))v+=18;
+     labels.push({u,v});
+     text(u,v,names[p.id].replace(/^Single rail · /,""),anchor,"tag");
+   }
+   $("dotTitle").textContent=!front.length?"Stress failed · no eligible configuration":
+     points.length===1?"One passing configuration · "+names[points[0].id]:
+     (key==="power"?"Power":"Energy")+" frontier · "+front.map(id=>names[id]).join(", ");
+   $("dotRows").replaceChildren();
+   for(const p of points){
+     const row=$("dotRows").insertRow();
+     row.classList.toggle("current",front.includes(p.id));
+     for(const value of [names[p.id],p.gates,fmt(p.cell_area,2),fmt(p.area,2),fmt(p.density,2),fmt(p.power,2),
+                         p.intervals,fmt(p.occupied_pj,2),fmt(p.energy,2),fmt(p.read,2),p.margin.map(v=>fmt(v,2)).join(" / ")])
+       row.insertCell().textContent=value;
+     if(front.includes(p.id))row.insertCell().append(by("b","Frontier"));
+     else row.insertCell().textContent=stressFailed(p)?"Stress failed":"Dominated";
+   }
+ }
+ function show(next){
+   model=next;
+   for(const id of Object.keys(cohorts))$(id).setAttribute("aria-pressed",id===model);
+   const routed=model.startsWith("routed_"), single=model.startsWith("sr_");
+   const cohort=cohorts[model];
+   $("dotGateLabel").textContent=single?"Cells":"Gates";
+   $("dotSources").replaceChildren(archiveLink(source+"README.md","Compile and reproduce")," · ",
+     archiveLink(source+(routed?"routed.json":"comparison.json"),"Measurements and failure traces"));
+   if(single){
+     $("dotSources").replaceChildren(archiveLink(singleRailGuide,"Single-rail circuit and checks"));
+     if(cohort.failures.length||cohort.points.some(p=>!p.source))
+       $("dotSources").append(" · ",archiveLink("wave-physical/surfing/single_rail/evidence/results.json","Single-rail measurements and failure traces"));
+     const balanced=cohort.points.filter(p=>p.source);
+     if(balanced.length)$("dotSources").append(" · ",archiveLink(balancedGuide,"Balance and replay"));
+     for(const path of new Set(balanced.flatMap(p=>[p.source,p.stress_source]).filter(Boolean)))
+       $("dotSources").append(" · ",archiveLink(path,path.split("/").at(-1)));
+   }
+   $("dotScope").textContent=cohort.bank==="pulse"?
+     "Ordinary single-rail gates and custom FAST relays use coupled SPEF wiring. External FAST and evaluation roots drive the relays. The outputs are pulses with no storage.":single?
+     "Single-rail logic with externally phased latch banks and coupled SPEF wiring. External phase sources drive the latches. There is no internal FAST pulse.":routed?
+     "Extracted wiring at "+fmt(cohort.period)+" ps. The carry burst calibrates the read for the 12 fresh words. Each passing circuit uses its own routed area.":model==="placement"?
+     "Estimated wire RC from each placement. Both circuits passed 12 fresh words at reads calibrated on the carry burst. Repaired FAST restores timing on gates "+restored.join(" and ")+"."
+     :"Ideal wires with 1 fF per internal rail, 3 fF at receivers and 6 fF on Q. All four circuits passed the same six holdout words. Compact FAST also removes redundant relays.";
+   if(single){
+     const runs=[...cohort.points,...cohort.failures];
+     for(const run of runs){
+       const timing=singleRailTiming(run,cohort.period);
+       const density=cohort.bank==="pulse"&&run.density?singleRailDensity(run):"";
+       const challenge=additionalChecks(run);
+       $("dotScope").append(by("p",(runs.length>1?run.id+" · ":"")+timing+challenge+" "+density));
+     }
+   }
+   $("dotFailure").hidden=model!=="placement"&&!cohort.failures?.length;
+   $("dotFailure").textContent=routed||single?cohort.failures.map(f=>names[f.id]+" failed the "+f.launches+"-word "+f.role+" burst.").join(" "):
+     "Compact FAST failed the "+rejected.launches+"-word carry burst on placement RC. The false rail of gate 276 fell short of the required peak, causing a receiver error. The failed run stays outside the frontier.";
+   plot();
+ }
+ for(const id of Object.keys(cohorts))$(id).onclick=()=>show(id);
+ $("dotAxis").onchange=plot;
+ show(model);
+}
+function hashView(){
+ const dot=!!data.dot&&location.hash==="#dot";
+ $("dotLink").hidden=!data.dot;
+ $("dot").hidden=!dot;
+ $("tileView").hidden=dot;
+ if(dot){
+   if(selected?.kind==="projection"&&data.dot.cohorts[selected.model])$(selected.model).click();
+   else $("dotAxis").onchange();
+ }
+ const [view,marker]=location.hash.split("/");
+ if(["#surfing","#waves","#routed"].includes(view)){
+   $("surf").checked=view==="#surfing";
+   $("waves").checked=view!=="#surfing";
+ }
+ if(view==="#surfing"&&marker){
+   $("corner").value="tt";$("guard").value="0";$("mode").value="fixed";$("project").checked=true;
+   selected=marker==="variants"?lean:/^P\d+$/.test(marker)?data.projections[Number(marker.slice(1))-1]:pulsePoints.find(p=>p.id===marker);
+ }
+ controls();
+ if(view==="#surfing"&&marker==="variants"){
+   $("leanComparison").open=true;
+   $("leanComparison").scrollIntoView({block:"nearest"});
+ }
+ if(view==="#surfing"&&marker==="rejected"){
+   $("dotRejections").open=true;
+   $("dotRejections").scrollIntoView({block:"nearest"});
+ }
+}
+window.onhashchange=hashView;
+if(data.dot)dotView();
+const demos=Object.entries(data.demo).filter(([,d])=>d.corner!=="ff" && d.corner!=="ss" && (d.accepted!==false||d.short_pass)).sort((a,b)=>b[1].period-a[1].period||b[1].area-a[1].area);
+const names={loaded_pvt:"TX2 + 8 clock loads",weak_rc:"Weak · inherited wires",tile_reg:"TX2 + registers",cut2_tx2:"Generated TX2",cut2_guide:"Guided TX2",loaded:"Extended inset + I/O",sync:"104 flops",fanout:"TX4",fused:"Fused XOR",pruned:"Pruned tree",pruned_psbuf:"Static relays",
+ pruned_primary:"Timing reset",pruned_short:"Short AND",pruned_single:"Single relay inputs",
+ cut2:"Early outputs",cut2_psbuf:"Early + static relays",cut2_short:"Short AND + early outputs",
+ cut2_strong:"Stronger gates",cut2_joined:"Shared diffusion",cut2_inset:"Inset layout",tail3_inset:"Extended inset"};
+const pulsePoints=[];
+function routeTiming(r){
+ const timing=r.lead?" The last input rise leads the prior word’s earliest receiver by "+fmt(r.lead[0],3)+" to "+fmt(r.lead[1],3)+" ps.":
+   " Reading at two periods leaves 9 wrong bits and at three leaves 118.";
+ return "Input center +"+r.input+" ps. "+fmt(r.taps)+" taps drive "+fmt(r.timing)+" local fast pins. "+
+   fmt(r.nets)+" nets with "+fmt(r.resistors)+" resistors and "+(r.caps?fmt(r.caps)+" coupling capacitors.":"grounded coupling.")+timing+
+   " Worst gate reset "+r.reset.pin+" · "+fmt(r.reset.volts,5)+" V, "+fmt(((r.limit||.18)-r.reset.volts)*1000,2)+" mV to spare.";
+}
+function routingDetails(){
+ const {tile640_coupled:tx2,split700:tx4,carry700:carry}=data.routing;
+ const story=$("wireStory");
+ story.append(archiveLink(tx2.layout,"Generated TX2")," has "+fmt(tx2.nets)+" routed nets, "+fmt(tx2.resistors)+
+   " resistors and "+fmt(tx2.caps)+" coupling capacitors. ",archiveLink(tx2.source,"At 640 ps"),
+   " all 240 bits read correctly at 1,920 ps. "+tx2.reset.pin+" and two sinks missed reset. ",
+   archiveLink(tx4.source,"TX4 at 700 ps")," passed the first six words with coupling grounded. ",
+   archiveLink(carry.source,"The carry test")," still read all bits at 2,000 ps, but "+carry.reset.pin+
+   " and two sinks missed reset. Neither setting qualifies.");
+ const failed=data.routing.tile650_coupled.counterexample;
+ story.append(" ",archiveLink(failed.source,"At 650 ps a new six-word test"),
+   " read all 240 bits correctly at 1,950 ±20 ps. "+failed.reset.pin+" stayed at "+fmt(failed.reset.volts,5)+
+   " V and two sinks missed reset. ",archiveLink("wave-eda/surfing/transfer/routed/reset.svg","Compare the same inputs at 680 ps"),".");
+ if(data.routing.trim700)story.append(" ",archiveLink(data.routing.trim700.source,"Resized TX4 buffers"),
+   " pass both 700 ps bursts.");
+ const guided=data.routing.guide640_coupled.counterexample;
+ story.append(" ",archiveLink(data.routing.tile680_directed.source,"Original TX2 at 680 ps"),
+   " matched all 1,160 bits over 29 consecutive words. ",archiveLink(data.routing.guide660_extended.source,"Revised TX2 at 660 ps"),
+   " passed 10 consecutive words at 1,940 ±20 ps plus separate six- and nine-word runs.");
+ const short=by("a","Guided 640 ps waveform");short.href="surfing.html#guided";
+ story.append(" ",short," · two six-word bursts pass. The ",archiveLink(guided.source,"nine-word test"),
+   " fails Q18 at 1,900 ps. A 1,940 ±20 ps read restores all 360 bits, but n331 only resets to "+
+   fmt(guided.reset.volts,5)+" V. Neither read qualifies.");
+ story.append(" ",archiveLink("wave-physical/surfing/compact_repairs/rails.svg","Four rails before and after guide repair"),
+   " · ",archiveLink("wave-physical/surfing/assembly/tile.svg","Tile layout after repair"));
+ const area=data.areas.tile_reg, circuits=Object.values(data.demo).filter(d=>d.group==="tile_reg");
+ $("boundary").append("TX2 holds Q with 52,831 µm² of cells. Adding the 2,221 µm² boundary allowance gives 55,052 µm² on the chart. The ",
+   archiveLink(area.source,"registered layout")," uses "+fmt(area.total)+" µm² with actual input drivers, storage and clock cells.");
+ if(!circuits.length)$("boundary").append(" Its area alone does not establish a rate.");
+ for(const circuit of circuits)$("boundary").append(" ",archiveLink(circuit.source,"Clocked TX2 · "+circuit.period+" ps"),
+   circuit.witness?" passes six inputs. A second sequence gives "+circuit.rejected+"." :
+   circuit.accepted?" passes "+fmt(circuit.launches*40)+" bits with capture edge +"+fmt(circuit.capture)+
+    " ps and stored read +"+fmt(circuit.latency)+" ps.":" reads "+circuit.matching+"/"+circuit.launches*40+
+    " bits correctly. "+(circuit.slack.hold<0?"Bit "+circuit.hold_bit+" holds for "+fmt(circuit.hold,3)+
+      " ps against a "+fmt(circuit.budget,3)+" ps minimum.":"Guard miss · "+circuit.rejected+"."));
+ for(const circuit of circuits)if(circuit.witness)$("boundary").append(" ",archiveLink(circuit.witness,"Open the failed reset test"),".");
+ for(const [key,r] of Object.entries(data.routing).sort((a,b)=>a[1].period-b[1].period)){
+   if(r.corner&&r.corner!=="tt")continue;
+   const tr=$("wireRows").insertRow();
+   const title=(names[r.route]?(names[r.route]+(r.reference?" · "+r.bits/40+" words":"")):null)||(key.startsWith("trim")?"TX4 · trimmed"+(r.reference?" carry":""):null)||(key==="heavy"?"TX4 · stronger gates":key.startsWith("carry")?"TX4 · carry":"TX4 · split");
+   tr.insertCell().append(archiveLink(r.source,title));
+   for(const v of [fmt(r.period),"+"+r.input,r.read?fmt(r.read):"—",r.taps,fmt(r.timing),fmt(r.peak,5)])
+     tr.insertCell().textContent=v;
+   const reason=r.passed?"Pass · "+r.bits+" bits":r.counterexample||r.reference==="guide640_coupled"?r.bits+" correct · failed reset on other inputs":r.errors.data_overlap?
+     r.reset.pin+" reset "+fmt(r.reset.volts,5)+" V":r.errors.fast_runt?
+     r.errors.fast_runt+" weak timing pulses":key==="split700"?"Pass on six · carry failed":"Rejected";
+   tr.insertCell().textContent=reason;
+   tr.classList.toggle("featured",!r.passed);
+ }
+}
+routingDetails();
+const splitNote=$("splitNote");
+splitNote.append(archiveLink("wave-physical/surfing/lean_ocv/README.md","TT variation · ±25 mV row split"),
+  " changes the thresholds of selected transistors. A ±5% data delay change is a different test. ");
+for(const row of data.splits){
+ const title=(row.profile==="strong_gds"?"Strong":row.name.startsWith("tail3")?"Extended inset":"Inset")+" "+row.drive+" µm · "+row.period+" ps";
+ splitNote.append(archiveLink(row.source,title),
+   row.passed?" passed six words at a "+row.read+" ps read (+"+row.margin.join("/+")+" ps). ":row.reason==="pulse"?" lost pulses. ":" missed a "+row.reason+" check. ");
+}
+splitNote.append("The extended inset's 440 and 460 ps split passes cover only six words. Both failed a separate eight-word check. ");
+splitNote.append(archiveLink("wave-physical/surfing/lean_pvt/intersection.json","The 520 ps inset"),
+ " also passes with a common 1,520 ps read across nominal, 100 °C, the split and an independent eight-word check.");
+for(const [id,d] of Object.entries(data.demo)){
+ if(!d.corner||d.accepted===false||d.clear===false)continue;
+ const sync=["sync","loaded","tile_reg","loaded_pvt","weak_rc"].includes(d.group), family=d.routed?d.group:d.group+(id.includes("_w095_")?" · 0.95":"")+(id==="sync_tt_1000"?" · split":"");
+ const extra=id==="trim700"?" · trimmed TX4":d.routed?" · routed":d.group==="cut2_strong"?(id.includes("_gds")?" · extracted":" · schematic"):
+   id==="sync_tt_1000"?" · split":id.includes("_w095_")?" · 0.95":"";
+ const design=(d.design||names[d.group]+extra)+" · "+fmt(d.period)+" ps";
+ pulsePoints.push({...d,id,design,family,kind:sync?"captured":"burst",evidence:d.kind,words:d.launches});
+}
+function overview(){
+ const loaded=data.experiments.loaded_corners[corner];
+ $("loadedCorner").hidden=!$("surf").checked||guard!=="0"||mode==="sdf";
+ $("loadedCorner").replaceChildren(archiveLink(loaded.source,"Registered TX2 with eight added clock loads"),
+   " · Six words at "+fmt(loaded.period_ps)+" ps, capture n + "+loaded.cycles+", stored output +"+fmt(loaded.read_ps)+" ps. "+
+   (loaded.complete_overlap?"Full pulse overlap. ":"Partial overlap. ")+
+   "The loads add 40.04 µm² without new wiring. "+
+   (corner==="tt"?"The original 624 ps circuit failed reset on other inputs. The added-load trial stays off the frontier.":"Only the nominal sequence was tested at this corner."));
+ $("splitNote").hidden=!$("surf").checked;
+ const info=$("routeScope");
+ info.hidden=!$("surf").checked;
+ info.replaceChildren(archiveLink("wave-physical/surfing/routed_pvt/README.md","Coupled TX2 at "+corner.toUpperCase()));
+ if(corner==="tt"){
+   info.append(" · Separate ±25 mV threshold splits pass on the first six words at ",
+     archiveLink(data.demo.tile680_coupled.split.source,"680 ps")," and ",
+     archiveLink(data.demo.guide640_coupled.split.source,"guided 640 ps"),
+     ". The ",archiveLink(data.demo.guide640_coupled.differential.source,"fast clock and slower logic"),
+     " trial also passed six words. Guided 640 ps fails a longer nominal stress burst. These tests do not establish ±5% delay tolerance.");
+ }else if(corner==="ss"){
+   info.append(" · Both routes passed six words at 2,160 ps. The ",
+     archiveLink(data.routing.pvt_guide_ss.source,"guided read")," was fixed at 6,140 ps. The ",
+     archiveLink(data.routing.pvt_ss.source,"original read")," missed at 6,120 ps and passed after recentering at 6,170 ps.");
+ }else{
+   info.append(" · ",archiveLink(data.routing.pvt_guide_ff.source,"Guided 430 ps")," and ",
+     archiveLink(data.routing.pvt_ff.source,"original 450 ps"),
+     " pass after reset. Internal pulses during the supply ramp fail a count starting at power-on. ",
+     archiveLink(data.routing.pvt_ff_auto.source,"The 450 ps automatic startup"),
+     " has a solver warning and stays off the frontier.");
+ }
+ $("demo").hidden=false;
+ $("heads").replaceChildren();
+ $("viewLabel").textContent=corner.toUpperCase()+" · "+(guard==="0"?"nominal":"±5%")+" · "+grid+" ps routed grid";
+ const burst=valid.filter(p=>p.kind==="burst");
+ $("burstKey").hidden=!burst.length;
+ $("rcKey").hidden=!burst.some(p=>p.routed);
+ $("syncKey").hidden=!valid.some(p=>p.kind==="captured");
+ const shown=valid.filter(p=>pulse(p)?
+   (p.routed||p.id==="inset_gds_w095_tt_480"||scenario.fronts.joint.includes(p.id)||p.peak===3||valid.find(q=>q.group===p.group)===p&&p.kind==="captured"):
+   valid.find(q=>q.kind===p.kind)===p);
+ for(const p of projections.concat(shown)){
+   const tr=$("heads").insertRow();
+   tr.dataset.id=p.id;
+   tr.classList.toggle("projected",p.kind==="projection");
+   tr.classList.toggle("burst",pulse(p));tr.classList.toggle("current",p===selected);
+   tr.onclick=()=>choose(p);
+   tr.title=describe(p);
+   const prefix=p.kind==="projection"?"4× dot":p.kind==="burst"?"Surfing":p.kind==="captured"?"Surfing":label[p.kind];
+   tr.insertCell().append(by("button","#"+number(p)+" "+prefix+" · "+p.design+(pulse(p)||p.kind==="projection"?"":" "+short(p)),p.kind));
+     tr.insertCell().textContent=p.kind==="projection"?"Projection · "+p.words+" words · "+fmt(p.dot.power,2)+" mW/dot"+(stressFailed(p.dot)?" · stress failed":p.dot.id==="compact"?" · placement failed":""):
+     sharedTiles[p.group]?proof(p)+" · 40-bit read · "+p.checks.join(" + ")+" words":
+     proof(p)+(warning(p)?" · ⚠ replay":p.controls?" · extra bursts":"")+(p.peak===1?" · partial overlap":p.peak===3?" · 3 in flight":p.id==="inset_gds_w095_tt_480"?" · 6 + 8 words":p.period===460?" · six words":"");
+   const labels=["Spacing ps","Latency ps","M tiles/s","Area µm²","G tiles/s/mm²","Launches"];
+   for(const value of [fmt(p.period),fmt(p.latency,3),fmt(rate(p.period),2),fmt(p.area),fmt(density(p),2),p.words?fmt(p.words):"—"]){
+     const cell=tr.insertCell();cell.textContent=value;cell.dataset.label=labels.shift();
+   }
+ }
+ $("summaryText").textContent=burst.length?"Mixed evidence · the frontier includes passing transistor bursts and routed settings. Clear Surfing for the routed baseline.":
+  !$("surf").checked?"Routed reference only.":guard!=="0"?"No surfing trace has a matched ±5% stress check.":"No matched surfing SDF stream. Only routed settings qualify.";
+ $("ttBursts").hidden=!burst.length||corner!=="tt";
+ if(corner==="ss"&&burst.some(d=>d.peak===1))$("summaryText").textContent+=" At 2,040 ps the inset shows partial pulse overlap with one complete word in flight.";
+}
+{
+ const {stream_comparison:stream,weak_power:weak,dot8_gate:gate}=data.experiments;
+ const target=stream.placement;
+ $("bankCost").append(archiveLink("wave-physical/pareto/stream/placed.json","The "+fmt(target.area_um2,2)+" µm² placement"),
+   " needs less than "+fmt(target.density_crossover_ps,3)+" ps per tile to beat pipe2d in sustained throughput per cell area. "+
+   "Four pipe2d lanes fit and deliver one tile every "+fmt(target.homogeneous.effective_spacing_ps,2)+
+   " ps on average before steering and collection. The placement has no measured period. ",
+   archiveLink("wave-physical/pareto/stream/results.json","Finite batch limits"));
+ const trial=weak.cases.matched;
+ $("weakCost").append(archiveLink(data.demo.weak_rc_tt.source,"A separate weak-cell tile"),
+   " reuses an earlier layout’s signal wires. The replacement cells total "+fmt(trial.area_projection_um2,2)+
+   " µm². Over three occupied cycles it drew "+fmt(weak.power.occupied_pj_per_cycle,2)+" pJ per cycle, "+
+   fmt(weak.ratios.pipe2d.occupied_pj_per_cycle,2)+"× pipe2d. Including startup and drain it drew "+
+   fmt(weak.power.burst_pj_per_tile,2)+" pJ per completed tile. The ",
+   archiveLink(data.demo.weak_rc_tt.challenge,"nine-word test"),weak.passed?
+   " passed with "+fmt(weak.cases.stress.launch_margin_ps.tx_pre,3)+" ps of transmitter lead margin.":" failed. This setting stays off the frontier.");
+ $("gateCost").append(archiveLink("wave-physical/surfing/burst_energy/cpu_trim/comparison.json","Separate CPU test · DOT8"),
+   " · Gating three drain launches reduced energy from "+fmt(gate.power.original.per_command_pj,2)+" to "+
+   fmt(gate.power.gated.per_command_pj,2)+" pJ per command for two commands at "+fmt(gate.select_ff,2)+
+   " fF. This uses one dot unit and excludes host writeback.");
+}
+for(const [name,d] of demos){
+ const tr=$("surfRows").insertRow();
+ tr.classList.toggle("featured",d.clear===false||!!d.rejected);
+ tr.insertCell().append(archiveLink(d.source,(d.design||names[d.group]||name)+(name==="trim700"?" · trimmed TX4":d.routed?" · routed":d.group==="cut2_strong"?(name.includes("_gds")?" · extracted":" · schematic"):name==="fanout_d41_tt_460"?" · +41 ps":name==="fanout_d70_tt_400"?" · +70 ps":name.includes("_w095_")?" · 0.95":"")));
+ const labels=["Spacing ps","Read ps","M tiles/s","Area µm²","G tiles/s/mm²","Launches"];
+ tr.insertCell().textContent=d.kind+(d.checks?" · "+d.checks.join(" + ")+" words":"")+(d.rejected?" · rejected · "+d.rejected:"")+(warning(d)?" · ⚠ replay":d.controls?" · extra bursts":"")+(d.clear==null?"":d.clear?" · input ✓":" · Q only");
+ for(const value of [fmt(d.period),fmt(d.latency),fmt(rate(d.period),2),fmt(d.area),fmt(1e9/d.period/d.area,2),fmt(d.launches)]){
+   const cell=tr.insertCell();
+   cell.textContent=value;cell.dataset.label=labels.shift();
+ }
+}
+const [best,d]=demos.filter(([,r])=>r.clear && !r.rejected).at(-1), control=data.demo.pipe6;
+const extended=data.demo.inset_gds_w095_tt_480;
+const rejected=data.demo.inset_gds_w095_tt_440, reset=data.demo.inset_gds_w095_tt_460;
+$("compactSummary").replaceChildren("The 54,431 µm² extended inset passes both bursts at 480 ps. Two faster settings passed six words and failed the eight-word check. ",
+  archiveLink(rejected.witness,"440 ps rejected"),
+  " · t1231 peaked at only "+fmt(rejected.pulse_peak,5)+" V. Launch 2 stored the wrong bit 18. ",archiveLink(reset.witness,"460 ps rejected")," · all 320 bits read correctly at 1,540 ps, but "+reset.missed+" buffers missed reset.");
+const relay=data.demo.pruned_psbuf_tt_480;
+$("inputTiming").textContent="Orange rows fail a pulse or input check. For the 480 ps static-relay burst the next ramp starts "+
+ fmt(relay.fall50,3)+" ps after the transmitter falls through 50% of supply but "+
+ fmt(-relay.fall10,3)+" ps before it falls through 10%.";
+$("surfRate").textContent="At "+fmt(d.period)+" ps, the "+(names[d.group]||best)+" design delivers "+
+ fmt(rate(d.period)/1000,3)+" billion tiles/s or "+fmt(rate(d.period)*4/1000,3)+" billion dot products/s. "+
+ "That is "+fmt(control.period/d.period,2)+"× the rate of pipe6 at "+fmt(d.area/control.area,2)+"× its cell area."+
+ (d.clear===false?" This fastest burst misses the input check by "+fmt(-d.fall10,3)+" ps.":"");
+if(demos.some(([,r])=>r.drive===70))$("inputTiming").textContent+=
+ " The early-output designs with a +70 ps input offset use a different launch schedule. Drawn cells include local parasitics only.";
+const palette=["#185680","#2f927b","#da8a2c","#8656a4","#8598a6"];
+const headings=[...$("parts").tHead.rows[0].cells].slice(2,7);
+headings.forEach((cell,i)=>{const key=by("span","");key.style.background=palette[i];cell.prepend(key)});
+const standard=data.areas.fanout;
+const share=a=>fmt(100*a/standard.total,1)+"%";
+$("sizing").textContent="TX4 spends "+share(standard.parts[0])+" on arithmetic and "+share(standard.parts[1])+
+ " on relays. At 480 ps, matching throughput per µm² on the 100 ps VCS grid requires at most "+
+ fmt(data.demo.pipe2d.area*data.demo.pipe2d.period/480)+" µm² for pipe2d or "+fmt(control.area*control.period/480)+" µm² for pipe6.";
+const inset=data.areas.loaded;
+const margins=["pipe2d","pipe6"].map(n=>{
+ const point=data.cases["tt/0/1/fixed"].points.find(p=>p.design===n);
+ const gain=t=>fmt(100*(point.area*t/(inset.total*480)-1),2)+"%";
+ return n+" ("+fmt(data.demo[n].period)+" → "+fmt(point.period)+" ps) from "+gain(data.demo[n].period)+" to "+gain(point.period);
+});
+$("density").textContent="At 480 ps on the "+fmt(inset.total)+" µm² circuit with clocked I/O, switching the reference from the 100 ps grid to the 1 ps static timing limit changes projected throughput per µm² relative to "+margins.join(" and over ")+". Both grids have 10,000-word VCS runs on each pipeline.";
+const compactBurst=extended;
+if(compactBurst) {
+ const versus=["pipe2d","pipe6"].map(n=>{
+   const p=data.cases["tt/0/1/sdf"].points.find(r=>r.design===n);
+   return fmt(p.area*p.period/(compactBurst.period*compactBurst.area),3)+"× "+n;
+ });
+ $("density").textContent="The "+fmt(compactBurst.area)+" µm² drawn-cell burst at "+fmt(compactBurst.period)+" ps reaches "+versus.join(" and ")+" in projected throughput per area on the 1 ps grid. "+$("density").textContent;
+}
+function areaRows(){
+ const body=$("parts").tBodies[0];
+ body.replaceChildren();
+ const designs=Object.entries(data.areas).sort((a,b)=>b[1].total-a[1].total);
+ const compact=["fanout","fused","pruned_psbuf","pruned_primary","cut2_short","tile_reg",designs.at(-1)[0]];
+ for(const [key,r] of designs){
+   if(!$("showAll").checked&&!r.tested&&!r.guard_miss&&!compact.includes(key))continue;
+   const row=body.insertRow(),bar=by("div","","bar");
+   row.insertCell().append(archiveLink(r.source,sharedTiles[key]?data.demo[key+"_tt"].design:names[key]||key));
+   row.insertCell().append(bar);
+   r.parts.forEach((v,i)=>{
+     const part=by("span","");
+     part.style.background=palette[i];part.style.width=100*v/standard.total+"%";
+     part.title=headings[i].textContent+" · "+fmt(v,2)+" µm²";
+     bar.append(part);
+     const cell=row.insertCell();
+     cell.textContent=fmt(v);cell.dataset.label=headings[i].textContent;
+     cell.style.setProperty("--swatch",palette[i]);
+   });
+   const total=row.insertCell();
+   total.dataset.label="Total µm²";
+   total.append(by("strong",fmt(r.total)));
+   const verified=demos.filter(([,d])=>d.group===key && d.clear && !d.rejected).map(([,d])=>d.period);
+   row.insertCell().textContent=sharedTiles[key]?fmt(r.tested)+" ps · 40-bit read ✓":
+     verified.length?fmt(Math.min(...verified))+" ps · input ✓":
+     key==="loaded_pvt"?"Six words only":key==="tile_reg"&&r.guard_miss?"Timing failed":key==="cut2_guide"?"Stress failed":r.tested||r.guard_miss?"Q only · input miss":"Area only";
+ }
+}
+$("showAll").onchange=areaRows;
+areaRows();
+const witness=data.observed.filter(r=>r.design==="tile_k3d"&&r.period===1336);
+const good=witness.find(r=>r.passed),bad=witness.find(r=>r.directed),f=bad.failure;
+$("badTrial").append("The shifted tile_k3d clock used launch bit 0 as its input reference, a 742 ps high time and edge 4 minus 653 ps. ",
+ archiveLink(good.source,"All "+fmt(good.matched)+" standard launches passed.")," The directed pair ",
+ ...bad.directed.map(n=>by("code"," 0x"+n+" ")),archiveLink(bad.source,"failed at launch "+bad.matched),
+ ". Bit "+f.bit+" stored "+f.actual+" instead of "+f.expected+". D changed "+
+ fmt((f.time_fs-f.last_change_fs)/1000,3)+" ps before capture. This clock is excluded.");
+for(const x of data.energy){
+ const p=by("p","");
+ p.append(archiveLink(x.source,fmt(x.period)+" ps")," · "+x.wave+" uses "+fmt(x.wave_pj,3)+" pJ/tile, "+
+ fmt(x.saving,2)+"% less than "+x.pipe+" at "+fmt(x.pipe_pj,3)+" pJ/tile.");
+ $("energies").append(p);
+}
+for(const x of data.mixed.filter(r=>r.corner==="tt")){
+ $("ages").append(archiveLink(x.source,x.name)," first captures different bits on edges 1, 2 and 3, then aligns them. "+
+ fmt(x.matched)+" words matched at "+fmt(x.period)+" ps using "+fmt(x.area)+" µm². "+
+ (x.span.length?"See its separate timing windows.":"No common TT period passes all static checks.")+" ");
+}
+for(const [name,hash] of Object.entries(data.sources))$("files").append(by("div",name+" · "+hash));
+window.addEventListener("resize",()=>{$("dot").hidden?drawAll():$("dotAxis").onchange()});
+function saveView(){
+ return {selected:selected.id,options:["mode","corner","grid","guard","filter","search"].map(k=>[k,$(k).value]),
+ checks:["surf","waves","drive","showAll","project"].map(k=>[k,$(k).checked]),details:[...document.querySelectorAll("details")].map(e=>e.open)};
+}
+function restoreView(v){
+ for(const [k,x] of v.options)$(k).value=x;
+ for(const [k,x] of v.checks)$(k).checked=x;
+ if(!v.checks.some(([key])=>key==="waves"))$("surf").checked=true;
+ controls();areaRows();
+ selected=batch.concat(projections).find(p=>p.id===v.selected)||selected;
+ $("filter").value=v.options.find(([key])=>key==="filter")[1];
+ render();document.querySelectorAll("details").forEach((e,i)=>e.open=!!v.details[i]);
+}
+hashView();
+</script>
+</html>

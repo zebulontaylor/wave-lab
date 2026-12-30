@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who supplies the next operand? · WavePipe RV32</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#142d44;background:#f2f6f9;font:15px/1.45 system-ui,sans-serif;--line:#d2dce6;--teal:#006e64;--muted:#50697c;--purple:#633bb2;--blue:#1a598f}
+body{margin:0 auto;padding:18px 24px 44px;max-width:1510px}
+a{color:#155aaa}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}h2{font-size:18px}h3{font-size:14px}
+p{color:var(--muted);margin-top:5px}nav,.line,.controls,.legend{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+nav,.line{justify-content:space-between}nav{font-size:13px;margin-bottom:11px}nav b,.kicker{color:var(--teal);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+section,article,aside{background:#fff;border:1px solid var(--line);border-radius:9px;min-width:0;padding:16px;margin-top:12px}
+button,select,input{font:inherit;color:inherit}select,input[type=number],button{background:white;border:1px solid #b3c4d2;padding:6px 10px;border-radius:6px;max-width:100%}
+button,select,input[type=range]{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e7f4f2;border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #117ddc;outline-offset:2px}label{font-weight:600;font-size:13px}select,input{font-weight:400}button{font-size:13px}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:70px}input[type=number]{width:89px}
+#tabs{margin-top:15px;display:flex;gap:5px;flex-wrap:wrap}#tabs button[aria-pressed=true]{background:var(--teal);color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:3px solid var(--teal)}
+.stats>div{padding-left:12px;border-left:3px solid var(--blue);font-size:13px;color:var(--muted)}
+.stats b{display:block;color:#152e46;font-size:23px;font-variant-numeric:tabular-nums}
+.stats>div:nth-child(2){border-color:var(--teal)}.stats>div:nth-child(3){border-color:#ab5600}.stats>div:nth-child(4){border-color:var(--purple)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 346px;gap:12px}.small,.legend{font-size:13px;color:var(--muted)}
+.controls{margin:12px 0;gap:7px}.legend{gap:6px 11px;margin:10px 0}.legend span{padding:2px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:234px repeat(var(--cols),minmax(0,1fr));font-size:13px;align-items:stretch}
+.grid>*{height:32px;min-width:0;display:flex;align-items:center;justify-content:center;background:#f6f9fb;border:1px solid #fff;border-radius:4px;line-height:1.1}
+.grid button{padding:0;font:inherit}
+.grid .op{text-align:left;justify-content:flex-start;padding-left:5px;gap:8px;overflow:hidden;white-space:nowrap;background:white;font:13px ui-monospace,monospace}
+.grid .op em{font:12px system-ui;color:var(--muted);min-width:32px}
+.grid .col{background:white;color:var(--muted);font-size:12px;height:25px}
+.grid .sel{border-top-color:#0c837a;border-bottom-color:#0c837a}
+.grid .op.sel,.grid .snap{background:var(--teal);color:white}.grid .op.sel em{color:#fff}
+.grid .cursor{box-shadow:inset 2px 0 #1b777a,inset -2px 0 #1b777a}
+.grid .wire,.wire{background:#eae2fc;color:#55338f}.grid .issue,.issue{background:#05796e;color:white}
+.grid .hold,.hold{background:#ffedce;color:#814103}.grid .read,.read{background:#d7eaff;color:#194e85}
+.grid .write,.write{background:#284769;color:white}.grid .flight{background:#ebf3f6;color:#3d647e}
+.grid .origin{outline:2px solid var(--purple);outline-offset:-2px}
+.grid .op:hover,.grid .col:hover,.grid .cell:hover{outline:2px solid #377883;outline-offset:-2px}
+#controlsLabel{font-weight:bold;color:var(--teal)}#stage{margin:5px 0 10px;color:#193955;font-size:18px}
+.operand{border-left:3px solid var(--purple);padding:5px 0 4px 11px;margin:11px 0}
+.operand p{font-size:14px}.operand button{padding:2px 6px;margin:4px 4px 0 0;color:var(--purple);font-size:12px}
+.operand:empty{display:none}.operand code{display:block;margin-top:3px}
+#masked{color:#814103;background:#fff5e4;padding:7px 10px;border-radius:6px}
+code{font:13px ui-monospace,monospace;color:#324f67;overflow-wrap:anywhere}
+#readout{border-top:1px solid var(--line);margin-top:11px;padding-top:8px}
+.table{overflow:auto;margin-top:9px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #e2e9ed;padding:6px 10px;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-size:13px}tr.current{background:#e3f3f1}td button{padding:3px 7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:13px}.pair div{min-width:0}
+.band{display:grid;grid-template-columns:65px 1fr;gap:9px;align-items:center;margin-top:7px;font-size:13px}
+.track{position:relative;height:26px;border-radius:5px;background:#ebeff4;overflow:hidden}
+.track i,.track b{position:absolute;height:100%;min-width:1px;background:#5c3faf}.track i.tx{background:var(--teal)}.track b{background:#bb5f0c}
+.ticks{position:relative;height:18px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%);padding-top:3px}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ticks span:before{content:"";position:absolute;left:50%;top:-7px;height:6px;border-left:1px solid #8298aa}
+.ticks span:first-child:before{left:0}.ticks span:last-child:before{left:100%}
+#dot8 .line{align-items:baseline}#dot8 .controls{margin-bottom:5px}
+#dot8 #cursor{width:100%;min-width:0;accent-color:#225d9a;margin:10px 0}
+#banks{display:grid;grid-template-columns:45px repeat(12,minmax(0,1fr));gap:3px;margin:10px 0;font-size:13px}
+#banks span{background:#ebeff4;text-align:center;border-radius:4px;padding:5px 0}
+#banks .label{font-weight:650;background:white;text-align:left}
+#banks .low{background:#5c3faf;color:white}#banks .high{background:var(--teal);color:white}
+#banks .logged{outline:2px solid #d67d00;outline-offset:0}
+#dot8 #probeInfo{min-height:2.85em}
+#shared{margin-top:16px}.track b.common{background:#ffc047cc;border-inline:1px solid #b86600}
+#highs .track{height:20px}#highs .track i.gate{background:#225d9a}
+details{margin-top:12px}summary{cursor:pointer;color:var(--blue)}footer{padding:10px 4px;color:var(--muted);font-size:13px}
+@media(max-width:1100px){.main{grid-template-columns:1fr}.pair{gap:12px}.grid .op{font-size:12px}}
+@media(max-width:710px){body{padding:10px}section,article,aside{padding:10px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stats b{font-size:20px}.stats>div{padding-left:7px}.pair{grid-template-columns:1fr}.grid{grid-template-columns:minmax(110px,42%) repeat(var(--cols),minmax(0,1fr))}
+.grid .op{font-size:11px;gap:3px;padding-left:1px}.grid .op em{min-width:20px;font-size:10px}.grid .cell{font-size:11px}.grid .col{font-size:10px}.main{gap:0}.controls{gap:4px}.legend{gap:4px;font-size:12px}button{padding:5px 7px}#tabs{gap:4px}.grid .op .dis{overflow:hidden;text-overflow:ellipsis}}
+</style>
+<nav><b>WavePipe &nbsp; / &nbsp; RV32 &nbsp; / &nbsp; VCS</b><div><a href="#dot8">DOT8 burst</a> · <a href="#arithmetic">ADD/SUB timing</a> · <a href="pareto.html#surfing">2×2 Pareto</a> · <a href="surfing.html#three">Pulse viewer</a> · <a href="../traceview/rv32/README.md">Rebuild</a></div></nav>
+<div class="line"><h1>Who supplies the next operand?</h1>
+<label>Execution latency <select id="latency"><option value="1">1 cycle</option><option value="2">2 cycles</option><option selected value="3">3 cycles</option><option value="5">5 cycles</option></select></label></div>
+<p>Follow the same retired instructions in the five-stage reference and the surfing core. Each column is one simulated clock edge recorded by VCS. Cycle counts alone do not give elapsed time.</p>
+<div id="tabs" aria-label="Program"></div>
+<section class="stats" id="stats"></section>
+<div class="main">
+<article>
+<div class="line"><h2 id="program"></h2><div class="small" id="location"></div></div>
+<div class="controls"><button id="prev" aria-label="Previous retired instruction">←</button><label>Instruction <input type="number" id="index" min="1"></label><button id="next" aria-label="Next retired instruction">→</button>
+<input type="range" min="1" aria-label="Retired instruction number" id="seek"><button id="hold">Next stall</button><button id="burst">Longest burst</button></div>
+<p id="intro"></p>
+<div class="legend"><span class="hold">S · stall</span><span class="issue">E · issue</span><span class="wire">L · launch</span><span class="wire">C · capture</span><span class="read">V · result / M · memory</span><span class="write">W · writeback</span></div>
+<div id="grid" class="grid"></div>
+<div class="line" style="margin-top:12px"><h3 id="controlsLabel">Reference · same instruction order</h3><small>W = retire</small></div>
+<div id="baseline" class="grid"></div>
+<p class="small">Select an instruction or edge to inspect its inputs. Reference stalls and retirements are logged. Reference EX is inferred two clocks before W. The timelines center independently on the selected instruction. Purple marks transit through the modeled unit.</p>
+</article>
+<aside>
+<div class="line"><span id="pick" class="kicker"></span><span id="pc"></span></div>
+<h2 id="stage"></h2>
+<div class="line"><button id="back">−1 edge</button><b id="edge"></b><button id="forward">+1 edge</button></div>
+<p id="state"></p>
+<div class="small"><a href="#directed/3/3/8">Both inputs from MEM</a> · <a href="#directed/3/6/12">Two sources</a></div>
+<div id="operands"></div>
+<p id="masked" hidden></p>
+<div id="readout"></div>
+</aside>
+</div>
+<section><div class="line"><h2>Same program, different stalls</h2><span class="small" id="comp"></span></div>
+<p>Cycles run from the first fetch through final writeback. The peak counts valid arithmetic launches awaiting capture. A longer interval between edges can change the elapsed time.</p>
+<div class="table"><table><thead><tr><th>Program</th><th>Retired</th><th>Ref cycles</th><th>Surf cycles</th><th>Ref stalls</th><th>Surf stalls</th><th>Launches</th><th>Peak</th><th>Surf IPC</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small" id="summary"></p></section>
+<section id="dot8">
+<div class="line"><h2>DOT8 · one instruction, two waves on one DOT4</h2><strong id="dotRate"></strong></div>
+<p id="dotSummary"></p>
+<div class="pair"><div>
+<h3 id="dotInput"></h3>
+<p id="dotParts" class="small"></p>
+<div id="banks" aria-label="Fitted levels by half"></div>
+<div class="line"><label for="cursor">Time after issue</label><b id="dotTime"></b></div>
+<input type="range" min="0" step="1" id="cursor">
+<div class="ticks" id="dotAxis"></div>
+<div class="controls" id="moments"></div>
+<p id="probeInfo" aria-live="polite"></p>
+<p class="small">The two rows show fitted high times on the same circuit. Gold outlines the levels probed by VCS. Three more local pulses repeat the high half to drain the circuit. Only useful launches appear.</p>
+</div><div><h3>Same 768 unsigned 4-bit products · RV32 VCS</h3>
+<div class="table"><table><thead><tr><th>Kernel</th><th>Cycles</th><th>Retired</th><th>Stalls</th></tr></thead><tbody id="kernels"></tbody></table></div>
+<p id="dotCost"></p><p class="small" id="dotLimit"></p>
+<p class="small"><a href="../../wave-rv32/surfing/dot8/witness.json">Logged events</a> · <a href="../../wave-rv32/surfing/dot8/README.md">Model</a> · <a href="../../wave-rv32/tb/rv32_surf_dot8.json">Programs</a> · <a href="../../wave-rv32/timing/dot8/README.md">Control</a> · <a href="../../wave-physical/surfing/root_drive/dot.json">Routed DOT4</a></p>
+</div></div></section>
+<section id="arithmetic"><div class="line"><h2>Three active pulses and two complete words</h2>
+<label>Arithmetic circuit <select id="variant"><option value="calibrated">TT · 760 ps · −255 ps</option><option value="pulse">TT · 760 ps · −152 ps</option><option value="ff">FF · 530 ps · −106 ps</option></select></label></div>
+<p>Each test drives the ADD/SUB block alone. The first time is launch spacing, the second is the center of the input ramp relative to the clock. <a href="#controller">See CPU timing</a>.</p>
+<p id="outcome"></p><p id="routeMiss"></p>
+<div class="pair">
+<div><h3>Uncut VCS model · fitted timing</h3><p id="eventInfo" class="small"></p><div id="events"></div><p class="small">Violet bars show the modeled high interval at one active level per launch. The line marks the overlap instant relative to launch #0.</p>
+<h3 id="shared"></h3><div id="highs"></div><p class="small" id="highNote"></p></div>
+<div><h3>ngspice · estimated wires · training burst</h3><p id="physicalInfo" class="small"></p><div id="physical"></div><p class="small" id="warning"></p></div>
+</div>
+<details><summary>Trace origins and definitions</summary><p id="hash"></p><p>Issue and stalls come from VCS. Forwarding arrows use the logged one-hot source masks. The register writer during a stall is inferred from instruction order and the <a href="../../wave-rv32/surfing/README.md">core’s forwarding rules</a>. The uncut pulse model uses the same L=3 issue, memory and retirement events. Other latencies use the cycle graph.</p>
+<p><a href="__ARCHIVE__">Original traces</a> · <a href="../../wave-rv32/surfing/physical/summary.json">SPICE evidence</a> · <a href="../../wave-eda/surfing/transfer/backannotate/phase760_profile.json">Corrected TT profile</a> · <a href="../../wave-eda/surfing/transfer/backannotate/pre760_profile.json">Earlier TT profile</a> · <a href="../../wave-eda/surfing/transfer/backannotate/pre530_profile.json">FF profile</a></p></details>
+</section>
+<section id="controller"><h2>What limits the CPU clock?</h2>
+<p id="timing"></p>
+<div class="pair">
+<div><h3>Mapped core estimates · TT</h3>
+<div class="table"><table><thead><tr><th>Controller</th><th>Path (ps)</th><th>Cell area (µm²)</th></tr></thead><tbody id="controllers"></tbody></table></div>
+<p class="small">Retiming the register reads preserves issue, waits and forwarding for the eight programs at L1 and L3. A carry-select adder on the same L1 controller also fits 6,200 ps. <a href="../../wave-rv32/timing/retimed/README.md">Timing and area formulas</a></p></div>
+<div><h3>Registered ADD/SUB blocks</h3>
+<div class="table"><table><thead><tr><th>Layout</th><th>Cells</th><th>Area (µm²)</th></tr></thead><tbody id="blocks"></tbody></table></div>
+<p class="small" id="layout"></p>
+<p class="small"><a href="../../wave-physical/surfing/assembly/compiled/rv32_surf_operation_reg.svg">Original masks</a> · <a href="../../wave-physical/surfing/assembly/compiled/rv32_exec_filled.svg">Filled masks</a> · <span id="masks"></span></p>
+<p class="small">Both counts include launch and capture storage. The core estimates replace placeholder flops with the larger block once. All core timings use static estimates before routing. The processor and arithmetic block have yet to be timed together.</p></div>
+</div>
+</section>
+<footer>RV32 subset · in-order execution · separate zero-wait data and instruction memories. Numerical results apply to the archived programs.</footer>
+<script>
+"use strict";
+const data=__RV_DATA__, $=id=>document.getElementById(id);
+const number=n=>n.toLocaleString("en-US",{maximumFractionDigits:3}), hex=n=>"0x"+(n>>>0).toString(16).padStart(8,"0");
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function button(text,action,cls){const b=el("button",text,cls);b.onclick=action;return b}
+const names={directed:"Newest writer",dependency:"Dependency chain",independent:"Independent",sum:"Sum",sum4:"Sum × 4",original:"Original",shifts:"Shifts",mixed:"Mixed"};
+const descriptions={
+ directed:"A new write to x1 hides the older value. Inspect instruction 3, then 6, to see which result wins.",
+ dependency:"Each ADDI needs the preceding x1. The next issue waits until the receiver result can be used.",
+ independent:"Every instruction in the dense burst uses registers disjoint from the destination set. Try Longest burst.",
+ sum:"One accumulator consumes a sequence of loaded words. Compare stalls with Sum × 4.",
+ sum4:"The same checksum uses four accumulators. Independent work fills part of the load-to-use delay.",
+ original:"Branches and jumps invalidate younger instructions. A gap after a redirect costs two issue slots.",
+ shifts:"The surfing core computes shifts in conventional logic. Only arithmetic and word addresses launch pulses.",
+ mixed:"This generated program mixes shifts, memory operations, ALU instructions and dependencies."
+};
+let name="directed",prog,lat=3,index=2,clock=5,run,view;
+const reg=r=>"x"+r;
+function dis(row){
+ const [pc,w]=row,op=w&127,d=(w>>>7)&31,f=(w>>>12)&7,a=(w>>>15)&31,b=(w>>>20)&31;
+ const imm=w>>20,sign=(v,n)=>v<<(32-n)>>(32-n);
+ if(op===3&&f===2)return "lw x"+d+","+imm+"(x"+a+")";
+ if(op===35&&f===2)return "sw x"+b+","+sign((w>>>25)<<5|d,12)+"(x"+a+")";
+ if(op===51||op===19){
+   const alt=(w>>>25)===32;
+   if(row[6])return "illegal";
+   const cmd=alt&&f===0&&op===51?"sub":alt&&f===5?"sra":["add","sll","slt","sltu","xor","srl","or","and"][f];
+   return cmd+(op===19?"i":"")+" x"+d+",x"+a+","+(op===51?reg(b):[1,5].includes(f)?b:imm);
+ }
+ if(op===99&&![2,3].includes(f))return ["beq","bne","","","blt","bge","bltu","bgeu"][f]+" x"+a+",x"+b;
+ if(op===103&&!f)return "jalr x"+d+",x"+a+","+imm;
+ if(op===111)return "jal x"+d;
+ if(op===23||op===55)return (op===23?"auipc":"lui")+" x"+d+","+(w>>>12);
+ return "illegal";
+}
+function longest(){
+ let first=0,max=0,count=0,last=-2;
+ prog.rows.forEach((r,i)=>{if(r[10]){const t=run.slots[i][0];count=t===last+1?count+1:1;last=t;if(count>max){max=count;first=i-count+1}}});
+ return [first,max]
+}
+function choices(){
+ $("tabs").replaceChildren();$("rows").replaceChildren();
+ for(const [n,title] of Object.entries(names)){
+   const b=button(title,()=>location.hash=n);b.setAttribute("aria-pressed",n===name);$("tabs").append(b);
+   const row=$("rows").insertRow(),stats=data.programs[n].runs,s=stats[lat].stats,r=stats[0].stats;
+   row.classList.toggle("current",n===name);row.insertCell().append(button(title,()=>{location.hash=n;$("tabs").scrollIntoView()}));
+   for(const v of [r.commits,r.cycles,s.cycles,r.stalls,s.stalls,s.launches,s.peak_in_flight,s.ipc])row.insertCell().textContent=number(v)
+ }
+ const s=run.stats,r=prog.runs[0].stats;
+ $("stats").replaceChildren();
+ for(const [v,title] of [[r.cycles,"Reference cycles"],[s.cycles,"Surfing cycles"],[s.stalls,"Surfing stall edges"],[view[1],"Consecutive launches"]]){
+  const card=el("div","");card.append(el("b",number(v)),title);$("stats").append(card)
+ }
+ $("intro").textContent=descriptions[name];$("program").textContent=names[name]+" · L = "+lat;
+ $("comp").textContent="Latency "+lat+" · "+(lat===3?"cycle graph and uncut pulse events agree":"cycle graph only");
+ $("summary").textContent="Sum and Sum × 4 each load 192 words, with the same checksum. IPC counts retired instructions per cycle.";
+ const screen=data.screens[lat],timing=el("a",screen?"Mapped controller · L"+lat:"Controller timing and arithmetic pulses");
+ timing.href="#arithmetic";
+ $("summary").append(" ",timing,screen?" · the longest TT register path falls from "+number(screen.setup_ps)+" to "+number(data.screens["r"+lat].setup_ps)+" ps after retiming.":"");
+ $("hold").disabled=!s.stalls;
+ $("seek").max=$("index").max=s.commits;
+}
+function selectProgram(reset=true){
+ const [hash,l,i,c]=location.hash.slice(1).split("/");
+ if(reset&&["1","2","3","5"].includes(l))$("latency").value=l;
+ name=Object.hasOwn(names,hash)?hash:"directed";lat=+$("latency").value;
+ prog=data.programs[name];run=prog.runs[lat];view=longest();choices();
+ const focus={directed:2,dependency:1,independent:view[0]+2,sum4:view[0]+1,sum:6,mixed:12};
+ if(reset&&Number.isInteger(+i)&&+i>0&&+i<=prog.rows.length)pick(+i-1,Number.isInteger(+c)?+c:undefined);
+ else pick(reset?(focus[name]??1):index)
+}
+function pick(i,t){
+ index=Math.max(0,Math.min(run.slots.length-1,i));
+ const [e,,,stalls]=run.slots[index];clock=Math.max(e-stalls.length,Math.min(e+lat+2,t??(e-stalls.length)));
+ paint()
+}
+function writers(i,r,t){
+ const matches=[];
+ if(!r)return matches;
+ for(let j=i-1;j>=0;j--){
+   const age=t-run.slots[j][0],row=prog.rows[j];
+   if(age>lat+2)break;
+   if(age<=0)continue;
+   const shadow=row[6]&&(row[1]&127)===3&&((row[1]>>>7)&31)===r&&row[10]&&age<lat+1;
+   if(row[2]===r||shadow)matches.push({j,age,shadow})
+ }
+ return matches
+}
+function selectedWriters(){
+ const e=run.slots[index][0],chosen=prog.rows[index];
+ return [chosen[4],chosen[5]].map(r=>writers(index,r,Math.min(e,clock)))
+}
+function drawGrid(base,count,first,start,n){
+ const panel=$(base?"baseline":"grid"),slots=prog.runs[base?0:lat].slots;
+ const active=selectedWriters().flatMap(a=>a.slice(0,1).map(w=>w.j));
+ panel.style.setProperty("--cols",n);panel.replaceChildren(el("span",base?"Reference · #":"Instruction · #","op col"));
+ for(let c=start;c<start+n;c++){
+   const th=el("span",String(c),"col"+(!base&&c===clock?" snap":""));
+   if(c>999&&innerWidth<710)th.style.fontSize="9px";
+   panel.append(th)
+ }
+ for(let i=first;i<Math.min(first+count,prog.rows.length);i++){
+   const [ex,,,waits]=slots[i],row=prog.rows[i],sel=index===i?" sel":"";
+   const op=button("",()=>pick(i),"op"+sel+(!base&&active.includes(i)?" origin":""));
+   op.append(el("em",String(i+1)),el("span",dis(row),"dis"));op.title="#"+(i+1)+" · "+hex(row[0])+" · "+dis(row);
+   panel.append(op);
+   for(let c=start;c<start+n;c++){
+     const off=c-ex,wb=base?2:lat+2;
+     let text="",cls="",desc="";
+     if(base&&off<=-2&&off>=-1-waits.length||!base&&off<0&&off>=-waits.length){
+       text="S";cls="hold";desc=base?"Decode interlock":"Blocked in EX";
+     }else if(!off){text=!base&&row[10]?"L":"E";cls=text==="L"?"wire":"issue";desc=base?"Derived reference EX":text==="L"?"Issued with arithmetic launch":"Issued in EX"}
+     else if(off===wb){text="W";cls="write";desc=row[6]?"Fault at retirement":"Retirement"}
+     else if(off===wb-1&&(row[8]||!base&&row[10])){text=row[8]?"M":"V";cls="read";desc=row[8]?"Memory request":"Receiver result sampled"}
+     else if(off>0&&off<wb){text=!base&&row[10]&&off===lat?"C":"·";cls=!base&&row[10]?"wire":"flight";desc=text==="C"?"Capture after edge":"Tagged instruction"}
+     const cell=text?button(text,()=>pick(i,base?undefined:c)):el("span","");
+     cell.className="cell "+cls+sel+(!base&&c===clock?" cursor":"");
+     if(text){cell.title="#"+(i+1)+" · edge "+c+" · "+desc;cell.setAttribute("aria-label",cell.title)}
+     panel.append(cell)
+   }
+ }
+}
+function operand(which,matches,t){
+ const row=prog.rows[index],r=row[4+which],[e,a,b,s]=run.slots[index],mask=which?b:a;
+ const waiting=t<e&&!!(s[t-e+s.length]&(1<<which));
+ const head=el("div","","operand");$("operands").append(head);
+ const title=which?"B":"A";
+ if(!r){
+   if(!row[10])return;
+   head.append(el("h3",title+" · no register dependency"),el("code",hex(row[10][which+1])));return
+ }
+ const winner=matches[0],prior=matches[1];
+ const route=winner?(winner.age===lat+2?"WB":winner.age===lat+1?"MEM":"slot "+(winner.age-1)):"register file";
+ const suffix=t===e?" · mask "+hex(mask).slice(-2):"";
+ head.append(el("h3",title+" · x"+r+" · "+(waiting?"waiting":"ready")));
+ if(winner){
+   head.append(button("#"+(winner.j+1)+" · "+route,()=>pick(winner.j)),el("span",winner.shadow?"address pending":dis(prog.rows[winner.j]),"small"));
+ }else head.append(el("p","Read from the register file."));
+ if(prior){
+   const p=$("masked");p.hidden=false;
+   p.textContent="Instruction "+(winner.j+1)+" is the newest writer of x"+r+". It hides the older value from #"+(prior.j+1)+
+     (waiting?", so the consumer must wait.":".")
+ }
+ if(waiting)head.append(el("p","The producer has not supplied a usable value."));
+ else head.append(el("code",(row[10]?hex(row[10][which+1]):"")+suffix));
+}
+function paint(){
+ const [e,a,b,stalls]=run.slots[index], row=prog.rows[index], wb=e+lat+2;
+ $("seek").value=$("index").value=index+1;
+ $("location").textContent=number(index+1)+" of "+number(prog.rows.length);
+ const n=Math.min(22,Math.max(5,Math.floor(($("grid").clientWidth-(innerWidth<=710?140:234))/30)));
+ const first=Math.max(0,Math.min(index-3,prog.rows.length-9));
+ drawGrid(false,9,first,Math.max(1,clock-Math.floor(n*.39)),n);
+ drawGrid(true,9,first,Math.max(1,prog.runs[0].slots[index][0]-Math.floor(n*.39)),n);
+ $("pick").textContent="Instruction "+(index+1);$("pc").textContent="PC "+hex(row[0]);
+ $("stage").textContent=dis(row);
+ $("edge").textContent="Edge "+clock;$("forward").disabled=clock===wb;$("back").disabled=clock===e-stalls.length;
+ $("state").textContent=clock<e?"EX stalls for "+(e-clock)+" edge"+(e-clock===1?"":"s")+" including this one. Inputs are rechecked every cycle.":
+   clock===e?(row[10]?"Issue and launch.":"Issue without a pulse.")+" The source masks are sampled now.":
+   clock===wb?"Retirement. Operand sources below refer to the issue edge.":"Instruction issued on edge "+e+". Operand sources below refer to issue.";
+ $("operands").replaceChildren();$("masked").hidden=true;
+ const t=Math.min(e,clock);selectedWriters().forEach((m,i)=>operand(i,m,t));
+ $("readout").replaceChildren();
+ const p=text=>$("readout").append(el("p",text));
+ p("Issue "+e+" · writeback "+wb+" · "+stalls.length+" stall"+(stalls.length===1?"":"s"));
+ if(row[10]){
+   const [sub,x,y,v]=row[10];p(hex(x)+(sub?" − ":" + ")+hex(y)+" = "+hex(v));
+   p("C · capture after "+(e+lat)+". V · result visible on "+(e+lat+1)+".")
+ }
+ if(row[8]){
+   const [write,addr,value]=row[8];p("Edge "+(wb-1)+" · "+(write?"write ":"read ")+hex(value)+" at "+hex(addr)+".");
+   if(write){const j=index-1,via=j>=0&&run.slots[j][0]+lat+2===wb-1&&row[7]&&prog.rows[j][2]===row[7];
+     p("Store data x"+row[7]+" comes from "+(via?"WB of #"+(j+1):"the MEM register-file port")+".")}
+ }
+ if(row[9]!==null)p("Redirect to "+hex(row[9])+". Two younger instructions are flushed.");
+ if(row[6])p("Fault. No register write.");else if(row[2])p("WB · x"+row[2]+" = "+hex(row[3]));
+ $("readout").append(button("Issue edge "+e,()=>pick(index,e)),button("Retire "+wb,()=>pick(index,wb)));
+}
+function scale(labels,range,origin=0){
+ for(let i=0;i<=4;i++){
+  const tick=el("span",number(origin+i*range/4));
+  tick.style.left=25*i+"%";labels.append(tick)
+ }
+}
+function dot8(){
+ const d=data.packed,c=d.screen,k=d.programs,[lo,hi]=d.hands;
+ const ratio=(k.dot_scalar_c.cycles/k.dot_c.cycles).toFixed(1);
+ $("dotRate").textContent="Scalar C takes "+ratio+"× the cycles of DOT8 C";
+ $("dotSummary").textContent="The packed instruction replaces scalar shifts and adds. One DOT4 processes lanes 0–3, then 4–7 just "+d.period+" ps later. Both C programs and the assembly kernel return "+number(k.dot_c.dot_product)+".";
+ $("dotInput").textContent=d.test+" · cycle "+d.cycle+" · 0x"+d.a+" · 0x"+d.b;
+ $("dotParts").textContent=d.hands.map(h=>h.lanes.map(([a,b])=>a+"×"+b).join(" + ")+" = "+h.partial).join("   /   ")+" → x"+d.reg+" = "+d.value;
+ $("cursor").max=c.cpu;scale($("dotAxis"),c.cpu);
+ const state=t=>{
+   $("cursor").value=t;$("dotTime").textContent="+"+number(t)+" ps";
+   $("banks").replaceChildren();
+   for(const [j,h] of d.hands.entries()){
+    $("banks").append(el("span",j?"High":"Low","label"));
+    d.windows.forEach(([a,b],l)=>{
+     const alive=t>=a+h.launch&&t<b+h.launch, logged=t===d.time&&l===h.level;
+     const cell=el("span",l||"TX",(alive?(j?"high":"low"):"")+(logged?" logged":""));
+     cell.title="+"+number(a+h.launch)+" to +"+number(b+h.launch)+" ps";
+     $("banks").append(cell)
+    })
+   }
+   $("probeInfo").textContent=t===d.time?"VCS sees "+lo.gates+" low-half gates at level "+lo.level+" and "+hi.gates+" new product gates at level "+hi.level+", "+d.early+" ps before the first receiver.":
+     t>=hi.capture?"Both results sampled. "+lo.partial+" + "+hi.partial+" = "+d.value+" reaches writeback at n + 2.":
+     t>=lo.capture?"The first read returned "+lo.partial+". The same output bank will next hold "+hi.partial+".":
+     t>=hi.launch?"Both halves have launched. The first read is at +"+number(lo.capture)+" ps.":
+     t>=lo.launch?"Low half launched. The high half follows at +"+number(hi.launch)+" ps.":"The first local edge is scheduled for +"+number(lo.launch)+" ps."
+ };
+ $("cursor").oninput=e=>state(+e.target.value);
+ for(const [name,t] of [["Probe",d.time],["Low",lo.capture],["High",hi.capture]]){
+   $("moments").append(button(name+" +"+number(t),()=>state(t)))
+ }
+ state(d.time);
+ for(const [label,key] of [["Scalar C","dot_scalar_c"],["DOT8 C","dot_c"],["DOT8 assembly","dot_kernel"]]){
+   const row=$("kernels").insertRow(),v=k[key];row.insertCell().textContent=label;
+   row.classList.toggle("current",key==="dot_c");
+   for(const field of ["cycles","commits","stalls"])row.insertCell().textContent=number(v[field])
+ }
+ $("dotCost").textContent="The "+ratio+"× ratio compares scalar C with "+k.dot_c.dots+" DOT8 instructions in C. Conventional parallel reductions also fit the "+number(c.cpu)+" ps target at "+number(c.reduction)+" ps. The shared controller costs "+number(c.controller)+" ps either way. The cycle savings come from packing eight lanes per instruction.";
+ $("dotLimit").textContent="The controller numbers are static TT estimates. The timed VCS model schedules the local pulses. A separate routed DOT4 passed six words in ngspice at "+d.period+" ps spacing. That test excludes the CPU and burst generator.";
+}
+function hardware(){
+ const s=data.screens, a=data.macros;
+ $("timing").textContent="At L3 the TT path from "+s[3].start+" to "+s[3].end+" needs "+number(s[3].setup_ps)+
+   " ps. Retiming shortens it to "+number(s.r3.setup_ps)+" ps, still "+number(-s.r3.slack)+" ps over the 760 ps target.";
+ for(const [label,key] of [["Original L1",1],["Retimed L1","r1"],["Carry-select L1","fixed"],["Original L3",3],["Retimed L3","r3"]]){
+  const row=$("controllers").insertRow();
+  for(const item of [label,number(s[key].setup_ps),number(Math.round(s[key].area))])row.insertCell().textContent=item
+ }
+ for(const [label,v,file] of [["Routed",a.routed,"routes/rv32_exec.json"],["Selected plan",a.selected,"increment/preflight.json"]]){
+   const row=$("blocks").insertRow(),source=el("a",label);
+   source.href="../../wave-physical/surfing/compile_io/evidence/"+file;
+   row.insertCell().append(source);
+   for(const item of [v.physical_cells,Math.round(v.cell_area_um2)])row.insertCell().textContent=number(item)
+ }
+ const selected=el("a","carry-increment block");
+ selected.href="../../wave-rv32/surfing/exec/selected.json";
+ $("layout").append("The "+a.selected.depth+"-level ",selected," saves "+
+    ((1-a.selected.cell_area_um2/a.routed.cell_area_um2)*100).toFixed(1)+"% in occupied area. Its cycle traces agree at all four latencies. The waveform measurements above use the "+a.routed.depth+"-level design with estimated wires.");
+ const m=data.masks;
+ $("masks").textContent="Filling a "+m.area+" µm² metal 2 hole on "+m.pin+" changes the KLayout count from "+m.original+" to "+m.filled+". Magic still flags "+number(m.magic)+" regions. The fill changes geometry and needs separate timing checks.";
+}
+function overlap(){
+ const p=data[$("variant").value];
+ for(const id of ["events","physical","highs"])$(id).replaceChildren();
+ const badge=el("strong",p.passed?"Pre-route pass. ":"Launch check failed. ");
+ badge.style.color=p.passed?"var(--teal)":"#a63e14";
+ $("outcome").replaceChildren(badge,p.passed?
+   "Four training words and six CPU operands passed. The training burst has "+number(p.slack)+" ps transmitter setup slack and "+number(p.hold)+" ps capture hold slack.":
+   "All four training results were correct, but the transmitter missed setup by "+number(-p.slack)+" ps.");
+ if(p.ramp<0)$("outcome").append(" The registered output settles "+number(-p.ramp)+" ps after the next input ramp begins, too late for direct feedback.");
+ $("routeMiss").replaceChildren();
+ if(p.route){
+   const link=el("a","Extracted route failed.");
+   link.href="../../wave-rv32/surfing/physical/measurements/extracted-tt-760-255-train/results.json";
+   link.style.color="#a63e14";
+   $("routeMiss").append(link," With coupled wires on the original layout, "+p.route.bad+" of "+p.route.bits+" bits were wrong at +"+number(p.route.read)+" ps. The transmitter hold margin was "+number(p.route.slack)+" ps. Both plots below use the pre-route profile.");
+ }
+ function bar(panel,title,start,end,mark,range,kind,origin=0){
+   const row=el("div","","band"),track=el("div","","track");
+   const seg=el("i","",""+kind);seg.style.left=100*(start-origin)/range+"%";seg.style.width=100*(end-start)/range+"%";
+   seg.title=number(start)+"–"+number(end)+" ps";track.append(seg);
+   if(mark){
+    const cursor=el("b","");cursor.style.left=100*(mark-origin)/range+"%";
+    if(panel==="highs"){cursor.className="common";cursor.style.width=100*p.touch.shared_ps/range+"%"}
+    else cursor.style.width="2px";
+    track.append(cursor)
+   }
+   row.append(el("span",title),track);$(panel).append(row)
+ }
+ function ticks(panel,range,origin=0){
+   const row=el("div","","band"),labels=el("div","","ticks");
+   scale(labels,range,origin);
+   row.append(el("span","ps","small"),labels);$(panel).append(row)
+ }
+ const tick=2*p.period+p.phase,limit=Math.ceil((tick+450)/400)*400;
+ p.levels.forEach((level,i)=>{
+  const [a,b]=p.windows[level],base=(2-i)*p.period;
+  bar("events","L"+level,base+a,base+b,tick,limit,"")
+ });
+ ticks("events",limit);
+ $("eventInfo").textContent="At "+number(p.time)+" ps, three launch tags are active at levels "+p.levels.join(", ")+". The profile uses a "+p.period+" ps period.";
+ const range=Math.ceil(p.launches[2].rx_ps[1]/400)*400;
+ for(let j=0;j<3;j++){
+   const trial=p.launches[j];
+   for(const k of ["tx","rx"])bar("physical","#"+j+" "+k.toUpperCase(),...trial[k+"_ps"],p.launches[0].rx_ps[0],range,k==="tx"?"tx":"")
+ }
+ ticks("physical",range);
+ const start=Math.floor(Math.min(...p.highs.map(d=>d[0]))/100)*100;
+ const span=Math.ceil((Math.max(...p.highs.map(d=>d[1]))-start)/100)*100;
+ const rx=p.touch.last_pin.split("_")[1].slice(1).toUpperCase();
+ p.highs.forEach(([a,b],i)=>bar("highs","#"+i+" "+[rx,p.touch.gate,"TX"][i],a,b,p.touch.time_ps,span,["","gate","tx"][i],start));
+ ticks("highs",span,start);
+ $("shared").textContent="ngspice · at least "+number(p.touch.shared_ps)+" ps together";
+ $("highNote").textContent="Gold spans the shared high time. The receiver and gate bars use measured rise and fall times at half supply. TX shows the common high interval guaranteed by the shortest measured pulse in this burst.";
+ const gap=p.launches[2].tx_ps[1]-p.launches[0].rx_ps[0];
+ $("physicalInfo").textContent="At most two complete inputs precede the earliest older receiver. Input #2 finishes "+number(gap)+" ps after the first RX rise of #0.";
+ $("warning").textContent="Bars span the first and last measured half-supply rises in ngspice. The line marks the first RX of #0. At TX #2 completion, "+
+  p.touch.prior_gates+" gates from #1 and "+p.touch.older_receiver_pins+" RX pins from #0 are still high.";
+ $("hash").textContent="VCS cycle graph "+data.run+" · fitted pulse model "+p.run+" · retimed controller "+data.retimed+".";
+ $("hash").append(el("code"," Trace archive SHA256 "+data.sha));
+}
+$("prev").onclick=()=>pick(index-1);$("next").onclick=()=>pick(index+1);
+$("back").onclick=()=>pick(index,clock-1);$("forward").onclick=()=>pick(index,clock+1);
+$("seek").oninput=e=>pick(+e.target.value-1);$("index").onchange=e=>pick(Math.trunc(+e.target.value)-1);
+$("latency").onchange=()=>selectProgram(false);$("burst").onclick=()=>pick(view[0]);
+$("hold").onclick=()=>{for(let j=1;j<=prog.rows.length;j++){const i=(index+j)%prog.rows.length;if(run.slots[i][3].length){pick(i);break}}};
+$("variant").onchange=overlap;
+window.onhashchange=()=>{if(!["#arithmetic","#controller","#dot8"].includes(location.hash))selectProgram()};window.onresize=paint;selectProgram();dot8();hardware();overlap()
+</script>
+</html>

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WavePipe · Receiver timing</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f4f6fa; color:#172e46; font:15px/1.45 system-ui,sans-serif }
+main { max-width:1220px; padding:22px; margin:auto }
+h1 { margin:0; font-size:30px; letter-spacing:-1px }
+header,nav,.row { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+header,.spread { justify-content:space-between }
+header small { color:#40566c; font-weight:650; letter-spacing:.09em }
+nav { margin:15px 0; gap:12px }
+#calibration { margin:10px 0; font-size:14px }
+#corners { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:8px }
+#corners button { height:auto; padding:9px; font-variant-numeric:tabular-nums }
+#corners button[aria-pressed=true] { background:#dff5f0; border-color:#007c71; color:#055b54 }
+summary { cursor:pointer; margin-top:7px; color:#294d70 }
+#history { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:8px; margin-top:8px }
+table { width:100%; border-collapse:collapse; background:white }
+th,td { text-align:left; padding:4px 10px; border-bottom:1px solid #d3dee8 }
+td:last-child { text-align:right; font-variant-numeric:tabular-nums }
+#bank { color:#c5d9eb; font-size:13px; margin-top:5px }
+#bank:empty { display:none }
+label { color:#496076; font-size:13px; font-weight:600; display:grid; gap:4px; max-width:100% }
+input,button,select { font:500 14px system-ui; background:white; border:1px solid #bbc9d6; color:#203b54;
+  border-radius:6px; padding:7px 10px; min-width:0; max-width:100%; height:36px }
+button,select { cursor:pointer }
+button:enabled:hover { background:#e5f2f8; border-color:#63839e }
+button:disabled { opacity:.5; cursor:default }
+input { width:81px; text-align:center }
+#launches,.tight { gap:5px }
+#launches button { font-size:18px; padding:0 11px }
+#jump { align-self:end }
+article { background:white; border:1px solid #ccd7e1; border-radius:10px; overflow:hidden }
+article > div { padding:13px 18px }
+#reading { background:#142d46; color:white }
+#reading strong { color:#75ebd2; font-size:18px }
+#reading span { font-variant-numeric:tabular-nums }
+#stimulus { color:#c5d9eb; margin-top:5px }
+#stimulus:empty,#sums:empty { display:none }
+#sums { margin-top:8px }
+#sums button { height:auto; padding:3px 9px; font-size:13px; background:#264865; border:1px solid #4a6781; color:#fff }
+#sums button[aria-pressed="true"],#sums button:hover { background:#b1f5e6; color:#14324c }
+svg { display:block; width:100%; font:13px ui-monospace,monospace; fill:#29455f }
+svg .label { font:600 13px system-ui,sans-serif }
+svg .target { fill:#006c62; font-weight:bold }
+svg .diff { fill:#ad421b; font-weight:bold }
+#plot { overflow:auto; padding:0 }
+#chart { min-width:640px }
+#summary { font-size:14px; color:#3f556c; border-top:1px solid #dde5ec }
+#events { margin-top:10px; align-items:baseline }
+#events button { font:13px ui-monospace,monospace; height:auto }
+p { margin:9px 0 }
+footer { color:#496076; font-size:13px; max-width:950px }
+@media(max-width:700px) { main { padding:12px } }
+</style>
+<main>
+<header><h1>Receiver timing</h1><small>WAVEPIPE &nbsp; / &nbsp; SKY130 &nbsp; / &nbsp; VCS</small></header>
+<section id="calibration" hidden>
+  <div id="corners"></div>
+  <details>
+    <summary id="lock"></summary>
+    <div id="history"></div>
+    <p>The two-bit readings show the taps on rising and falling probes.
+    The controller complements the falling sample before comparing it with the rising sample.
+    Each corner runs separately with a modeled external clock source. The second pair of probes follows drain and unlock.</p>
+  </details>
+</section>
+<nav>
+  <label>Gate run<select id="run"></select></label>
+  <label>Output pin<select id="pin"></select></label>
+  <div><label for="launch">Checked launch</label>
+    <div class="row" id="launches">
+      <button id="prev" aria-label="Previous launch">‹</button>
+      <input id="launch" type="number" min="0" step="1">
+      <button id="next" aria-label="Next launch">›</button>
+    </div>
+  </div>
+  <div class="row tight" id="jump">
+    <button id="pulse">Next pulse</button>
+    <button id="different">Next differing bit</button>
+  </div>
+</nav>
+<article>
+  <div id="reading" aria-live="polite">
+    <div class="row spread"><strong id="match"></strong><span id="edge"></span></div>
+    <div id="stimulus"></div>
+    <div id="sums" class="row"></div>
+    <div id="bank"></div>
+  </div>
+  <div class="row spread">
+    <span id="time"></span>
+    <div class="row tight">
+      <button id="back" aria-label="Pan earlier">←</button>
+      <button id="out" aria-label="Zoom out">−</button>
+      <button id="reset">Center on edge</button>
+      <button id="in" aria-label="Zoom in">+</button>
+      <button id="forward" aria-label="Pan later">→</button>
+    </div>
+  </div>
+  <div id="plot"><svg id="chart" height="297" role="img"
+    aria-label="Rising clock edges, two candidate launch indices and bits, receiver D and timing apertures"></svg></div>
+  <div id="summary"></div>
+</article>
+<div class="row" id="events"></div>
+<footer>
+<p id="margins"></p>
+<p>Each arrow marks a logged receiver clock edge n. The two rows show launch number and expected bit.
+Green marks the checked index. Orange marks a different prediction. D is the continuous pin trace before capture.
+Select a transition to zoom in. Pulse search finds a return to the previous level between consecutive edges.</p>
+<p id="source"></p>
+</footer>
+</main>
+<script id="traces" type="application/json">/* DATA */</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const runs = JSON.parse(el("traces").textContent);
+const fmt = x => x.toLocaleString("en-US");
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi));
+let run, pin, launch, center, span, pulses, differences;
+const clock = i => pin.first + i * run.period;
+const other = i => i + 2 * run.latency - 3;
+
+function position(t, signal = pin) {
+  let lo = 0, hi = signal.times.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (signal.times[mid] < t) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+function selectPin(edge) {
+  pin = run.pins[el("pin").selectedIndex];
+  el("launch").max = pin.expected.length - 1;
+  pulses = [];
+  differences = [];
+  let compared = 0;
+  for (let i = 0; i < pin.expected.length; i++) {
+    // The bench compares the two predictions during steady traffic only.
+    const n = i + run.latency;
+    if (n >= 2 && n < pin.expected.length) {
+      compared++;
+      if (pin.expected[i] !== pin.expected[other(i)]) differences.push(i);
+    }
+    if (!i) continue;
+    const end = position(clock(i));
+    for (let j = position(clock(i - 1)) + 1; j < end; j++) {
+      if (pin.values[j] === pin.values[j-2] && pin.values[j] !== pin.values[j-1]) {
+        pulses.push(i);
+        break;
+      }
+    }
+  }
+  el("pulse").disabled = !pulses.length;
+  el("different").disabled = !differences.length;
+  el("summary").textContent = (pin.q ? "D and Q" : "D") + " matched n − " + run.latency + " on all " + fmt(pin.expected.length)
+    + " checked edges for this pin. The n − " + (3-run.latency) + " prediction differed on "
+    + fmt(differences.length) + " of " + fmt(compared) + " overlapping edges during launch traffic.";
+  const budget = level => pin.margins[level].map(fmt).join(" / ");
+  el("margins").textContent = "Setup / hold with uncertainty (fs)     ↑ " + budget("1")
+    + "     ·     ↓ " + budget("0") + ". Shaded intervals use the static requirements for each direction.";
+  el("source").textContent = run.run + "   ·   " + pin.name + "   ·   " + fmt(pin.times.length)
+    + " D changes" + (pin.q ? " and " + fmt(pin.q.times.length) + " Q changes through the final sample" : "")
+    + "   ·   Maximum SDF propagation delays. These traces cover the simulated vectors only.";
+  // Prefer an edge that both catches a pulse and distinguishes the two words.
+  const distinct = new Set(differences);
+  const changed = pin.q && pulses.find(i => distinct.has(i) && pin.expected[i] !== pin.expected[i-1]);
+  selectLaunch(edge === undefined
+    ? changed ?? pulses.find(i => distinct.has(i)) ?? differences[2] ?? pulses[0] ?? 0
+    : edge - run.latency);
+}
+
+function showCalibration() {
+  const cal = run.calibration;
+  el("calibration").hidden = !cal;
+  if (!cal) return;
+  const taps = sample => sample.taps.toString(2).padStart(2,"0");
+  const buttons = el("corners");
+  buttons.replaceChildren();
+  runs.forEach((r, i) => {
+    if (!r.calibration || r.run !== run.run) return;
+    const c = r.calibration, button = document.createElement("button");
+    button.textContent = r.corner + "   ·   taps ↑ " + taps(c.samples[0]) + " ↓ " + taps(c.samples[1])
+      + "   →   code " + c.clk_code + "   →   " + fmt(c.period_ps) + " ps";
+    button.setAttribute("aria-pressed", String(r === run));
+    button.onclick = () => { el("run").selectedIndex = i; selectRun(); };
+    buttons.append(button);
+  });
+  el("lock").textContent = run.corner + " clock history   ·   Modeled lock at " + fmt(cal.lock_fs)
+    + " fs   ·   First tile edge " + fmt(cal.first_source_fs) + " fs   ·   Restart " + fmt(cal.restart_fs) + " fs";
+  const history = el("history");
+  history.replaceChildren();
+  function table(label, rows) {
+    const t = document.createElement("table");
+    const h = t.insertRow();
+    h.innerHTML = "<th>" + label + "</th><th>Time (fs)</th>";
+    for (const [name,time] of rows) {
+      const row = t.insertRow();
+      row.insertCell().textContent = name;
+      row.insertCell().textContent = fmt(time);
+    }
+    history.append(t);
+  }
+  const probe = i => [(i < 2 ? "Start " : "Retune ") + (i%2 ? "↓ " : "↑ ") + taps(cal.samples[i]),
+                      cal.samples[i].observation_fs];
+  table("Taps · " + fmt(cal.reference_ps) + " ps ref", [probe(0),probe(1),probe(2),probe(3)]);
+  table("Clock start", [["Reset released",cal.reset_release_fs],["Request",cal.request_fs],
+                        ["Lock",cal.lock_fs],["Run",cal.run_fs],["Tile ↑",cal.first_source_fs]]);
+  table("Recalibration", [["Retune",cal.recalibrate_fs],["Drained",cal.drained_fs],["Stop",cal.stop_fs],
+                          ["Unlock",cal.unlock_fs],["Relock",cal.next_lock_fs],["Restart",cal.restart_fs]]);
+}
+
+function selectRun() {
+  const previous = run, bit = el("pin").selectedIndex;
+  run = runs[el("run").selectedIndex];
+  showCalibration();
+  el("pin").replaceChildren(...run.pins.map((p,i) => {
+    const lane = run.top.startsWith("tiled") ? " · " + cell(Math.floor(i/10)) + " bit " + i%10 : "";
+    return new Option("Bit " + i + lane + " · " + p.name);
+  }));
+  // Keep the receiver edge fixed across a period sweep, even if the checked index changes.
+  if (previous && previous.top === run.top) {
+    el("pin").selectedIndex = bit;
+    selectPin(launch + previous.latency);
+  } else {
+    // Begin on a busy output so the first window shows propagation between edges.
+    const counts = run.pins.map(p => p.times.length);
+    el("pin").selectedIndex = counts.indexOf(Math.max(...counts));
+    selectPin();
+  }
+}
+
+function cell(lane) {
+  return "C[" + Math.floor(lane/2) + "," + lane%2 + "]";
+}
+
+// The packed sums are 40 bits wide. JavaScript bitwise shifts would drop C[1,1].
+function tileWord(rows, cols, sums) {
+  const index = el("pin").selectedIndex, lane = Math.floor(index/10);
+  const value = i => Math.floor(parseInt(sums,16) / 1024**i) % 1024;
+  for (let i = 0; i < 4; i++) {
+    const button = document.createElement("button");
+    button.textContent = cell(i) + " = " + value(i);
+    button.setAttribute("aria-pressed", String(lane === i));
+    button.onclick = () => {
+      el("pin").selectedIndex = 10*i + index%10;
+      selectPin(launch + run.latency);
+    };
+    el("sums").append(button);
+  }
+  const a = lane < 2 ? rows.slice(4) : rows.slice(0,4);
+  const b = lane%2 ? cols.slice(0,4) : cols.slice(4);
+  const terms = Array.from(a, (digit,i) => parseInt(digit,16) + "×" + parseInt(b[i],16));
+  return "Row " + Math.floor(lane/2) + " (0x" + a + ") · Column " + lane%2 + " (0x" + b
+    + ") · " + terms.join(" + ") + " = " + value(lane) + " · bit " + index%10 + " = " + pin.expected[launch];
+}
+
+function selectLaunch(index) {
+  launch = clamp(Math.round(index), 0, pin.expected.length - 1);
+  el("launch").value = launch;
+  el("prev").disabled = launch === 0;
+  el("next").disabled = launch === pin.expected.length - 1;
+  const n = launch + run.latency, bit = pin.values[position(clock(launch))-1];
+  const alt = pin.expected[other(launch)];
+  el("match").textContent = "D = " + bit + "    ·    Launch #" + launch + "   (n − " + run.latency + ")";
+  el("bank").textContent = "";
+  if (pin.q) {
+    const sample = clock(launch) + run.period * 9/10;
+    const q = pin.q.values[position(sample,pin.q)-1];
+    el("match").textContent += "    ·    Q = " + q;
+    el("bank").textContent = "Input clocks " + run.calibration.launch_range.map(t => fmt(t+launch*run.period)).join("–")
+      + " fs    ·    Q checked at " + fmt(sample) + " fs (0.9 periods after capture)";
+  }
+  el("edge").textContent = "Edge " + n + "   ·   " + fmt(clock(launch)) + " fs"
+    + (alt === undefined ? "" : "    ·    n − " + (3-run.latency) + " predicts " + alt);
+  el("sums").replaceChildren();
+  let word = "";
+  if (run.words.length) {
+    const [input, result] = run.words[launch];
+    const a = input.slice(input.length/2), b = input.slice(0,input.length/2);
+    const inputs = run.top === "parity_wave" ? "Data 0x" + input
+      : "a = 0x" + a + "    ·    b = 0x" + b;
+    word = run.top.startsWith("tiled") ? tileWord(a,b,result) : inputs + "   →   expected 0x" + result;
+    if (run.top.startsWith("dot4")) {
+      const products = Array.from(a, (digit,i) => parseInt(digit,16) + "×" + parseInt(b[i],16));
+      word += "    ·    " + products.join(" + ") + " = " + parseInt(result,16);
+    }
+    if (run.top.startsWith("small_hd")) {
+      const lane = Math.floor(el("pin").selectedIndex/2);
+      const group = x => ((parseInt(x,16) >> (3*lane)) & 7).toString(2).padStart(3,"0");
+      word += "    ·    Lane " + lane + " compares " + group(a) + " and "
+        + group(b) + "    ·    Hamming distance " + ((parseInt(result,16) >> (2*lane)) & 3);
+    }
+  }
+  el("stimulus").textContent = word;
+  const events = el("events");
+  events.replaceChildren(launch ? "D since previous edge" : "D before first capture");
+  const end = position(clock(launch));
+  for (let j = launch ? position(clock(launch-1)) : 0; j < end; j++) {
+    const b = document.createElement("button");
+    const t = pin.times[j], dt = pin.times[j+1] - t;
+    b.textContent = fmt(t) + " fs → " + pin.values[j] + (j+1 < end ? " for " + fmt(dt) + " fs" : "");
+    b.onclick = () => view(t, Math.min(run.period, 4*(dt || run.period/8)));
+    events.append(b);
+  }
+  if (!events.children.length) events.append("   ·   No changes");
+  if (pin.q) {
+    const edge = clock(launch);
+    const last = position(edge + run.period * 9/10, pin.q);
+    const first = position(edge, pin.q);
+    events.append(first === last ? "Q held its value" : "Q after edge");
+    for (let j = first; j < last; j++) {
+      const b = document.createElement("button");
+      const t = pin.q.times[j];
+      b.textContent = "+" + fmt(t-edge) + " fs → " + pin.q.values[j];
+      b.onclick = () => view((t+edge)/2, 2*(t-edge));
+      events.append(b);
+    }
+  }
+  view(clock(launch), 5*run.period);
+}
+
+function view(mid, width) {
+  span = clamp(Math.round(width), 100, 10*run.period);
+  center = clamp(Math.round(mid), 0, pin.end);
+  el("time").textContent = "Center " + fmt(center) + " fs   ·   Span " + fmt(span) + " fs";
+  el("out").disabled = span >= 10*run.period;
+  el("in").disabled = span <= 100;
+  const svg = el("chart"), w = svg.clientWidth, start = 132;
+  const left = center - span/2, right = center + span/2;
+  const x = t => start + (t-left)*(w-start)/span;
+  const y = bit => bit === "1" ? 146 : bit === "0" ? 178 : 162;
+  const offset = pin.q ? 58 : 0;
+  svg.setAttribute("height",297+offset);
+  let html = '<defs><clipPath id="clip"><rect x="132" width="100%" height="100%"/></clipPath></defs>';
+  function text(a,b,s,kind="",align="middle") {
+    html += '<text x="'+a+'" y="'+b+'" class="'+kind+'" text-anchor="'+align+'">'+s+'</text>';
+  }
+  function line(a,b,c,d,color,width=1) {
+    html += '<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+  }
+  ["CLK ↑  n","n − 2","n − 1","Receiver D","Setup / hold ↑","Setup / hold ↓","Δ edge (fs)"].forEach((s,i) =>
+    text(14, [26,69,105,166,216+offset,243+offset,282+offset][i], s, i === 3-run.latency ? "label target" : "label","start"));
+  if (pin.q) text(14,224,"Receiver Q","label","start");
+  html += '<g clip-path="url(#clip)">';
+  for (const h of [43,123,194+offset,257+offset]) line(start,h,w,h,"#dbe4ed");
+  if (pin.q) line(start,194,w,194,"#dbe4ed");
+  // The shaded bars are polarity-specific static apertures, independent of D.
+  const first = Math.max(0,Math.floor((left-pin.first)/run.period));
+  const last = Math.min(pin.expected.length-1,Math.ceil((right-pin.first)/run.period));
+  for (let i = first; i <= last; i++) {
+    const t = clock(i), a = x(t), n = i + run.latency;
+    const ink = i === launch ? "#006c62" : "#698296";
+    for (const [level,h] of [["1",211],["0",238]]) {
+      const [pre,post] = pin.margins[level];
+      line(x(t-pre),h+offset,x(t+post),h+offset,"#f3cb89",15);
+    }
+    const grid = i === launch ? "#45ab9c" : "#d4dfe9";
+    line(a,32,a,43,grid);
+    line(a,123,a,251+offset,grid,i === launch ? 2 : 1);
+    line(a,31,a,12,ink,2);
+    line(a-5,18,a,12,ink,2);
+    line(a+5,18,a,12,ink,2);
+    if (a >= start+6 && a < w-48) text(a+10,26,n,"","start");
+    for (const lag of [2,1]) {
+      const j = n-lag, bit = pin.expected[j];
+      const kind = lag === run.latency ? "target" : bit === pin.expected[i] ? "" : "diff";
+      const wide = (w-start)*run.period/span > 86;
+      const margin = wide ? 38 : 8;
+      if (bit !== undefined && a >= start+margin && a <= w-margin)
+        text(a,lag === 2 ? 69 : 105,wide ? "#"+j+" · "+bit : bit,kind);
+    }
+    html += '<circle cx="'+a+'" cy="'+y(pin.values[position(t)-1])+'" r="5" fill="'+ink+'"/>';
+  }
+  function signal(trace, dy, ink) {
+    const {times,values} = trace;
+    for (let j = Math.max(0,position(left,trace)-1); j < times.length && times[j] <= right; j++) {
+      const a = x(Math.max(left,times[j])), b = x(Math.min(right,times[j+1] ?? pin.end));
+      const bit = values[j], color = "01".includes(bit) ? ink : "#b14e29";
+      line(a,y(bit)+dy,b,y(bit)+dy,color,2.5);
+      if (j && times[j] >= left) line(a,y(values[j-1])+dy,a,y(bit)+dy,color,2.5);
+      if (b-a > 32) text((a+b)/2,y(bit)+dy-6,bit,dy ? "" : "target");
+    }
+  }
+  signal(pin,0,"#007c71");
+  if (pin.q) signal(pin.q,offset,"#3d5ea4");
+  const step = Math.round(span / 5);
+  for (let i = -2; i <= 2; i++) {
+    const t = center + i*step;
+    if (x(t) < start+48 || x(t) > w-48) continue;
+    line(x(t),257+offset,x(t),264+offset,"#667d91");
+    text(x(t),282+offset,fmt(t-clock(launch)));
+  }
+  svg.innerHTML = html + "</g>";
+  el("plot").scrollLeft = (w - el("plot").clientWidth)/2;
+}
+
+function jump(indices) { selectLaunch(indices.find(i => i > launch) ?? indices[0]); }
+el("run").replaceChildren(...runs.map(r => new Option((r.trial ? r.trial+" / " : "")+r.top+"  ·  "+r.corner+" "+r.period/1000+" ps  ·  n − "+r.latency)));
+el("run").onchange = selectRun;
+el("pin").onchange = () => selectPin(launch + run.latency);
+el("launch").onchange = e => selectLaunch(Number(e.target.value));
+el("prev").onclick = () => selectLaunch(launch-1);
+el("next").onclick = () => selectLaunch(launch+1);
+el("pulse").onclick = () => jump(pulses);
+el("different").onclick = () => jump(differences);
+el("back").onclick = () => view(center-span/3,span);
+el("forward").onclick = () => view(center+span/3,span);
+el("out").onclick = () => view(center,span*2);
+el("in").onclick = () => view(center,span/2);
+el("reset").onclick = () => view(clock(launch),5*run.period);
+window.onresize = () => view(center,span);
+selectRun();
+</script>
+</html>

@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WavePipe · Surfing arithmetic</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#132f44; --soft:#50677a; --line:#d7e1e6; --green:#006a65; --blue:#395ea5; --orange:#aa4608 }
+body { margin:0; color:var(--ink); background:#f4f7f8; font:14px/1.45 system-ui,sans-serif }
+main { max-width:1450px; margin:auto; padding:24px 32px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(24px,3vw,33px); line-height:1.15; letter-spacing:-.9px }
+h2 { font-size:17px; letter-spacing:-.2px }
+.row,header { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+header,.spread { justify-content:space-between }
+header small { font-weight:700; font-size:12px; letter-spacing:.12em; color:var(--soft) }
+button,select { font:inherit; color:inherit; font-weight:550; background:white; padding:6px 10px;
+ border:1px solid #b5c7d0; border-radius:5px; max-width:100%; cursor:pointer }
+button:hover,select:hover { border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:white }
+:focus-visible { outline:3px solid #cc680d; outline-offset:3px }
+#experiments { margin:18px 0 12px }
+#circuits button { padding:8px 14px }
+#stats { color:var(--soft); font-size:14px; margin:0 0 17px }
+#stats b { color:var(--ink) }
+#physical { margin-bottom:16px; background:white; border:1px solid var(--line); border-radius:9px }
+#mapScroll { overflow:auto; max-height:58vh; margin:12px 0; border-radius:6px }
+#map { position:relative; margin:auto; background:#112636; border-radius:6px; overflow:hidden }
+#map canvas { position:absolute; inset:0; width:100%; height:100% }
+#overlay { cursor:crosshair }
+#mapPlay { background:var(--green); color:white; border-color:var(--green); min-width:78px }
+#mapTime { font-variant-numeric:tabular-nums; min-width:95px; color:var(--green) }
+#mapSlider { flex:1 1 150px; accent-color:var(--green); cursor:pointer }
+#mapOutput { color:var(--ink); min-height:21px; font-size:14px }
+#mapOutput strong { border-left:4px solid; padding-left:7px; margin-right:8px }
+#mapOverlap { margin-top:6px }
+#mapProbe { flex:1 1 290px }
+#mapInfo { border-top:1px solid var(--line); padding-top:10px; margin:10px 0 }
+#mapNotes { margin-top:6px }
+#cornerTable { margin-top:10px; overflow:auto; font-size:13px }
+#cornerTable tr.selected { background:#eef7f4; color:#095e57 }
+#mapTitle { margin-bottom:8px }
+.grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(370px,1fr); gap:16px }
+article,aside { border:1px solid var(--line); border-radius:9px; background:white; overflow:hidden }
+article { align-self:start }
+section { padding:14px 18px }
+section + section { border-top:1px solid var(--line) }
+section p,footer { color:var(--soft); font-size:13px }
+#launches { gap:4px; margin-top:10px }
+#launches button { font:13px ui-monospace,monospace; padding:5px; min-width:30px }
+#launches button[aria-pressed=true],#cells button[aria-pressed=true] { background:var(--green); border-color:var(--green) }
+#timeline,#voltage,#xorGraph { display:block; width:100% }
+svg text { font:12px ui-monospace,monospace; fill:#39556a }
+svg .title { font:550 12px system-ui,sans-serif; fill:var(--ink) }
+svg .active { fill:var(--green); font-weight:bold }
+svg .peer { stroke:#7852b4 }
+svg .oldest { stroke:#2369ac }
+#probes { margin-top:10px; color:var(--ink) }
+#spacer { margin-top:10px }
+#schedule p { margin-top:7px }
+#schedule .miss { color:var(--orange); font-weight:600 }
+#signals { margin-top:4px }
+#phase { font-weight:600; color:var(--ink) }
+#evidence { border-left:3px solid var(--green); padding-left:10px; margin-top:10px; color:var(--ink) }
+#phaseTest,#comparison,#failure { margin-top:16px; background:white; border:1px solid var(--line); border-radius:9px; overflow:auto }
+#failure { border-top:3px solid var(--orange) }
+#failure h2,#failureLink,#mismatch { color:var(--orange); font-weight:700 }
+#failure p { margin-top:10px }
+#failureLink { padding:4px }
+#mismatch { font-size:18px; margin-top:10px }
+#failureHash { font:12px ui-monospace,monospace; overflow-wrap:anywhere }
+table { border-collapse:collapse; min-width:650px; width:100%; margin:10px 0 6px; font-variant-numeric:tabular-nums }
+td,th { padding:8px; text-align:right; border-top:1px solid var(--line) }
+td:first-child,th:first-child { text-align:left }
+#comparison tbody tr:first-child,#phaseRows tr.selected { background:#eef7f4; color:#095e57 }
+#phaseTest table { min-width:0 }
+#phaseTest p { margin-top:7px }
+@media(max-width:720px) {
+  #comparison table,#comparison tbody { display:block; min-width:0 }
+  #comparison thead { display:none }
+  #comparison tr { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); padding:6px }
+  #comparison td { text-align:left; padding:2px; font-size:13px; border:none }
+  #comparison td:first-child { grid-column:1/-1; font-weight:600 }
+  #comparison td+td::before { display:block; content:attr(data-label); font-size:12px; color:var(--soft) }
+}
+@media(max-width:600px) {
+  #phaseTest td,#phaseTest th { font-size:12px; padding:5px 3px }
+  #phaseTest label { font-size:13px }
+}
+#timeline { cursor:crosshair; touch-action:pan-y }
+#chart { overflow:auto }
+#cursor { width:100%; accent-color:var(--green); cursor:pointer }
+#flight { margin:0 0 6px; font-size:15px }
+#flight strong { color:var(--green) }
+#focus { background:#eef7f4 }
+#start { color:var(--green); font-weight:650 }
+#cells { margin:10px 0; gap:6px }
+#cells button { font-size:13px; padding:5px 8px }
+#equation { margin:10px 0 6px; font-size:19px; letter-spacing:-.35px; font-weight:600 }
+#read { color:var(--green); font-weight:600 }
+dl { display:grid; grid-template-columns:auto 1fr; row-gap:6px; margin:10px 0 0; font-variant-numeric:tabular-nums }
+dd { margin:0; text-align:right; font-weight:600 }
+dt { color:var(--soft) }
+#legend { font-size:13px; font-weight:650; margin-top:8px; gap:14px }
+#legend span::before { content:""; display:inline-block; border-top:3px solid; vertical-align:middle; width:16px; margin-right:5px }
+footer { margin-top:15px }
+footer p { margin:6px 0 }
+summary { cursor:pointer; font-weight:600; color:var(--ink) }
+#hash { font-family:ui-monospace,monospace; overflow-wrap:anywhere }
+[hidden] { display:none }
+@media(max-width:995px) { main { padding:15px } .grid { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:570px) {
+  main { padding:10px }
+  section { padding:12px }
+  button,select,#circuits button { padding:6px }
+  #circuits { margin:12px 0 }
+  #launches button { min-width:33px; padding:7px }
+  #stats,dl { font-size:13px }
+  svg text,svg .title { font-size:11px }
+}
+</style>
+<main>
+<header><h1>Surfing arithmetic</h1><small>WAVEPIPE &nbsp; / &nbsp; SKY130 &nbsp; / &nbsp; ngspice</small></header>
+<div id="experiments" class="row spread"><nav id="circuits" class="row" aria-label="Circuit"></nav>
+<div class="row">
+  <a href="#failure" id="failureLink" hidden>Bit 8 failures ↓</a>
+  <a id="rv32Link" href="rv32.html#directed/3/3/8">RV32 forwarding ↗</a>
+  <a href="rv32.html#dot8">DOT8 burst ↗</a>
+  <a href="fec.html">Interconnect FEC ↗</a>
+  <label><span id="choice">Corner</span> <select id="corner"></select></label>
+</div></div>
+<div id="stats"></div>
+<p id="clockedLink" hidden></p>
+<section id="physical" hidden>
+<div class="row spread" id="mapTitle">
+  <h2>Extracted two-bit adder</h2>
+  <div class="row">
+    <label>Launch <select id="mapLaunch"></select></label>
+    <label>Jump to <select id="mapTarget"></select></label>
+    <button id="mapPlay">Play</button>
+  </div>
+</div>
+<div class="row">
+  <strong id="mapTime"></strong>
+  <input id="mapSlider" type="range" step="0.01" aria-label="Layout time in picoseconds">
+  <label>Layers <select id="mapLayers">
+    <option value="all">All masks</option>
+    <option value="metal">Metal 2–4</option>
+    <option value="device">Devices</option>
+  </select></label>
+  <label>Zoom <select id="mapZoom">
+    <option value="1">Fit</option><option value="2">2×</option><option value="4">4×</option>
+  </select></label>
+</div>
+<div id="mapScroll">
+  <div id="map">
+    <canvas id="masks" aria-hidden="true"></canvas>
+    <canvas id="overlay" role="img" aria-label="Live pulse probes at their physical adder cells, with transmitters at bottom and results at top"></canvas>
+  </div>
+</div>
+<div id="mapOutput" class="row"></div>
+<p id="mapOverlap"></p>
+<div class="row" id="mapInfo">
+  <label>Inspect cell <select id="mapCell"></select></label>
+  <label><input type="checkbox" id="mapRoute"> Trace net</label>
+  <p id="mapProbe"></p>
+</div>
+<p id="mapCaption"></p>
+<p id="mapNotes">Read from bottom to top. Color marks a pulse at a cell’s output probe. Inverters alternate low and high pulses. Receiver labels show Q at the cursor. The gold outline marks the selected cell and the dot locates its probe on metal 2.</p>
+<details id="cornerTable">
+  <summary>Extracted adder timing and energy</summary>
+  <table><thead><tr><th>Corner</th><th>Period (ps)</th><th>Million sums/s</th><th>Min. overlap (ps)</th><th>Q window (ps)</th><th>pJ/sum</th></tr></thead>
+  <tbody id="mapRuns"></tbody></table>
+  <p>Each corner uses its own launch period and the same extracted wiring. The rate assumes one addition per period. Overlap covers the seven active rails in the first and last arithmetic stages of adjacent words. The Q window spans the common 90% levels after launch. VDD energy includes startup and drain. These finite simulations give no on-chip variation bound.</p>
+</details>
+</section>
+<div class="grid">
+<article>
+<section>
+  <div class="row spread">
+    <h2>Follow a launch</h2>
+    <div class="row">
+      <label>Input bit <select id="input"></select></label>
+      <label>Time span <select id="span"><option value="focus">Nearby</option><option value="all">Full run</option></select></label>
+    </div>
+  </div>
+  <div class="row" id="launches" role="group" aria-label="Launch number"></div>
+  <p id="probes" hidden></p>
+</section>
+<div id="chart"><svg id="timeline" role="img" aria-label="Half-supply intervals at clock taps and input and output rails"></svg></div>
+<section id="focus">
+  <div id="flight" aria-live="polite"></div>
+  <input id="cursor" type="range" aria-label="Observation time in picoseconds" step="0.01">
+  <div class="row spread"><p>In flight from the last input rise to the first output rise.</p>
+    <button id="overlap">Show overlap</button>
+  </div>
+</section>
+</article>
+<aside>
+<section>
+  <div class="row spread"><h2 id="start"></h2><label>Result bit <select id="bit"></select></label></div>
+  <div id="cells" class="row" role="group" aria-label="Result cell"></div>
+  <div id="equation"></div>
+  <div id="read"></div>
+  <dl id="details"></dl>
+</section>
+<section id="fastPath" hidden>
+  <div class="row spread"><h2>How the fast pulse forms</h2><label>Tap <select id="tap"></select></label></div>
+  <p id="shape"></p>
+  <p id="crossings"></p>
+  <p id="routeLinks" hidden><span id="routeName"></span>
+    <a href="../../wave-physical/surfing/compact_repairs/rails.svg">Four rails before and after guide repair</a> ·
+    <a href="../../wave-physical/surfing/assembly/tile.svg">Revised layout</a> ·
+    <a href="../../wave-eda/surfing/transfer/routed/reset.svg">Original n574 reset at 650 and 680 ps</a>.</p>
+</section>
+<section id="schedule" hidden>
+  <h2>Input and read timing</h2>
+  <p id="sample"></p><p id="clearance"></p>
+  <p id="scope"></p>
+  <details id="reset" hidden><summary>What happens in the gap?</summary><p id="gapTrace"></p></details>
+</section>
+<section id="analog">
+  <h2>At the last gate</h2>
+  <div class="row" id="legend"></div>
+  <svg id="voltage" role="img" aria-label="Measured fast pulse, complementary rails and storage output"></svg>
+  <p id="phase"></p>
+  <p id="signals"></p>
+</section>
+<section id="explain"><p id="hint"></p><p id="evidence"></p><p id="spacer" hidden></p></section>
+</aside>
+</div>
+<section id="failure" hidden>
+<div class="row spread">
+  <h2>Four-product sum · missed pulse at XOR 474</h2>
+  <div class="row">
+    <label>Run <select id="faultCase"></select></label>
+    <label id="fixLabel" hidden>Timing chain <select id="fix">
+      <option value="original">Original</option><option value="repair">Repaired</option>
+    </select></label>
+    <label>Launch <select id="faultIndex"></select></label>
+  </div>
+</div>
+<p id="faultIntro"></p>
+<div class="grid">
+  <svg id="xorGraph" role="img" aria-label="XOR inputs, local timing voltage, both output rails and the stored bit"></svg>
+  <div>
+    <div id="mismatch" aria-live="polite"></div>
+    <p id="faultDetail"></p>
+    <dl id="faultData"></dl>
+    <p id="faultRead"></p>
+    <p id="failureHash"></p>
+  </div>
+</div>
+</section>
+<section id="phaseTest" hidden>
+<div class="row spread">
+  <h2>Timing correction on 3 + 1</h2>
+  <label>Prior inputs <select id="history">
+    <option value="pair">Adjacent early and late words</option>
+    <option value="matched">Two nominal words before each</option>
+  </select></label>
+</div>
+<p>These separate ten-stage adder runs use ideal input pulses with a fixed clock. Compare the residual timing difference with
+the fast pins grounded and with the timing chain connected. All times are in ps.</p>
+<table><thead><tr><th>Corner</th><th>Period</th><th>Input spread</th><th>Grounded</th><th>Assisted</th></tr></thead>
+<tbody id="phaseRows"></tbody></table>
+<p id="residual"></p>
+</section>
+<section id="comparison" hidden>
+<div class="row spread"><h2>2 × 2 tile at TT</h2><a href="pareto.html#surfing">Compare all designs ↗</a></div>
+<table><thead><tr><th>Design</th><th>Period (ps)</th><th>Million tiles/s</th><th>Area (µm²)</th><th id="guardHeading">Delay margin</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p id="burstBasis" hidden>The plotted burst uses six ngspice launches and an area allowance for boundary flops and clock cells.
+<span id="clockedBasis"></span>
+Standard cells use routed areas and 1 ps static timing limits. SDF marks a matching 10,000-word run.
+The ±5% column stresses data delays. The <a href="../../wave-physical/surfing/lean_ocv/README.md">±25 mV transistor check</a> changes thresholds on selected rows.</p>
+<p id="originalBasis">The surfing row uses the simulated launch spacing and an area estimate including boundary registers and a clock tree allowance.
+The other rows use routed cell areas and VCS periods. Areas exclude separate clock calibration.
+Delay margin is the symmetric data-delay tolerance at each preset with 20 ps extra skew, 5 ps jitter and 1,000 ppm drift. A finite pulse trace gives no equivalent bound.</p>
+</section>
+<footer>
+<p>Each pulse bar spans the measured crossings at half supply. The common high interval is when every output pair has one rail high. Teal marks the selected word. Violet marks another word in flight. Blue marks the oldest of three. A pulse on rail 0 or 1 encodes the bit. Both rails return low between words.</p>
+<details><summary>Measurement details</summary>
+<p id="context"></p><p id="hash"></p>
+</details>
+</footer>
+</main>
+<script id="data" type="application/json">/* TRACES */</script>
+<script>
+"use strict";
+const traces = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const pretty = (v,digits=2) => v.toLocaleString("en-US",{maximumFractionDigits:digits});
+const ps = t => pretty(t,3)+" ps";
+const teal="#006a65", ink="#17384e", blue="#3d60aa", orange="#ae4505", gray="#deeaef";
+let trace, word, index, bit, cell, windowStart, windowEnd, timeX;
+let board;
+
+function button(parent, text, selected, action) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.setAttribute("aria-pressed",String(selected));
+  b.onclick = action;
+  $(parent).append(b);
+}
+function mark(id, selected) {
+  [...$(id).children].forEach((button,i) => button.setAttribute("aria-pressed", String(i===selected)));
+}
+function label(s) {
+  if (s.kind==="routed") return "2×2 · "+(s.revision==="tx2_guide"?"Guided":"Routed")+" TX2 · "+ps(s.period_ps)+(s.revision==="tx2_guide"?" · stress fail":"");
+  if (s.tx_pairs) return "2×2 · "+(s.revision.startsWith("fanout")?"TX4":s.revision==="inset_gds"?"Extended inset":"Compact")+" · "+ps(s.period_ps);
+  if (s.kind==="extracted") return (s.links+3)+"-stage adder · RC";
+  if (s.revision==="witness_repair") return "TT repair";
+  if (s.repair || s.retimed) return "FF repair";
+  const revision = s.revision==="gasp" ? " · GasP" : s.revision && s.revision!=="v1" ? " · "+s.revision : "";
+  if (s.operation==="tile") return "2×2"+revision+" · "+ps(s.period_ps);
+  if (s.operation==="dot4") return "Four-product sum"+revision;
+  if (s.ports) return "10-stage adder · TX + RX";
+  return s.links ? "10-stage adder · pulses" : "3-stage adder · pulses";
+}
+function showPhase() {
+  const phases=traces[0].phase;
+  $("phaseTest").hidden=!phases;
+  if (!phases) return;
+  const matched=$("history").value==="matched";
+  $("phaseRows").replaceChildren();
+  for (const [corner,p] of Object.entries(phases)) {
+    const tr=$("phaseRows").insertRow();
+    tr.classList.toggle("selected",corner===trace.summary.corner);
+    const peak=values=>pretty(Math.max(...values.map(Math.abs)),3);
+    const grounded=matched?p.matched.off:p.off_ps, assisted=matched?p.matched.on:p.on_ps;
+    for (const v of [corner.toUpperCase(),pretty(p.period),p.input_ps,peak(grounded),peak(assisted)])
+      tr.insertCell().textContent=v;
+  }
+  $("residual").textContent="Subtract "+(matched?"three periods":"one period")+
+    " from the separation of the early and late rising edges. Grounded and assisted columns show the largest absolute residual across all three output bits.";
+}
+function showComparison() {
+  const report=trace.comparison;
+  $("comparison").hidden=!report;
+  if(!report) return;
+  $("rows").replaceChildren();
+  function row(name,T,area,tolerance) {
+    const tr=$("rows").insertRow();
+    const headers=$("comparison").querySelectorAll("th");
+    for(const field of [name,pretty(T),pretty(1e6/T),pretty(area,0),tolerance]){
+      const cell=tr.insertCell();
+      cell.textContent=field;
+      cell.dataset.label=headers[cell.cellIndex].textContent;
+    }
+  }
+  $("burstBasis").hidden=!report.burst;
+  $("originalBasis").hidden=!!report.burst;
+  $("guardHeading").textContent=report.burst?"±5% period (ps)":"Delay margin";
+  if(report.burst){
+    const s=trace.summary;
+    row("Surfing · "+(report.rejected?"stress fail":s.kind==="routed"?"coupled RC":s.launch_guard_passed?"burst":"input miss"),s.period_ps,report.area,"No test");
+    const clocked=report.clocked;
+    $("clockedBasis").textContent=clocked?"The clocked TX2 row uses actual boundary cells and coupled wires. Its capture edge is +"+
+      ps(clocked.capture)+" and its output read is +"+ps(clocked.latency)+".":"";
+    for(const miss of report.misses||[])$("clockedBasis").textContent+=" With real boundary cells the "+
+      ps(miss.period)+" TX2 test failed ("+miss.reason+").";
+    if(clocked)row("Surfing · clocked TX2",clocked.period,clocked.area,"No test");
+    if(report.weak?.accepted){
+      const weak=report.weak;
+      row("Surfing · weak cells",weak.period,weak.area,"No test");
+      $("clockedBasis").textContent+=" The separate weak-cell trial passes six and nine words. It estimates replacement-cell area and reuses the original signal wires.";
+    }
+    const names={"tile_compact/1":"One cycle","pipe2d/2":"Registered · 2","pipe8/8":"Registered · 8"};
+    for(const [id,p] of Object.entries(report.controls))row(names[id]+(p.sdf?" · SDF":""),p.period,p.area,pretty(p.stress));
+    return;
+  }
+  row("Surfing · schematic",trace.summary.period_ps,report.area,"Not measured");
+  for (const [name,layout] of Object.entries(report.controls)) {
+    const tt=layout.corners.tt;
+    const margin=tt.guarded_ppm===null ? "Misses at 0%" : "±"+pretty(tt.guarded_ppm/10000,3)+"%";
+    row(name,tt.vcs_ps,layout.routed_um2,margin);
+  }
+}
+function schedule(s) {
+  $("schedule").hidden=!s.tx_pairs;
+  if(!s.tx_pairs) return;
+  const signed=v=>(v>0?"+":"")+ps(v);
+  const read=s.capture_cycles+"T"+(s.capture_shift_ps?" "+signed(s.capture_shift_ps):"");
+  const prior=s.read_trials?.find(t=>t.cycles===s.capture_cycles && !t.shift_ps && !t.passed);
+  $("sample").textContent="All "+s.width*s.launches+" bits read correctly at "+read+
+    " ("+ps(s.capture_cycles*s.period_ps+s.capture_shift_ps)+" after launch). "+
+    (prior?"At "+s.capture_cycles+"T, "+prior.wrong_bits+" bits were wrong and "+prior.unsettled_bits+" unsettled.":"Each bit has a separate receiver. The outputs can arrive at different stages.");
+  if(s.kind==="routed"){
+    $("reset").hidden=true;
+    $("scope").textContent="Generated TX2 cells with extracted, coupled wires. The area includes 2,221 µm² for boundary registers and clock cells outside the transient.";
+    const comparison=trace.comparison;
+    if(comparison?.additional)$("scope").textContent+=" Six independent words also pass this read and both ±20 ps checks.";
+    if(comparison?.probes){
+      const worst=comparison.probes.reduce((a,b)=>a.reset.volts>b.reset.volts?a:b);
+      const counts=comparison.probes.map(p=>p.launches);
+      $("scope").textContent+=" Directed checks passed ("+counts.join(" and ")+" words).";
+      if(worst.reset.volts>.15)$("scope").textContent+=" "+worst.reset.pin+" has "+
+        ((.18-worst.reset.volts)*1000).toFixed(1)+" mV of reset margin in the "+worst.launches+"-word run.";
+    }
+    if(comparison?.forecast?.warnings.storage)$("scope").textContent+=" A 10,240-word fitted replay flags "+
+      comparison.forecast.warnings.storage+" possible read misses at this delay.";
+    if(comparison?.rejected){
+      const a=document.createElement("a");
+      a.href="../../"+comparison.witness;
+      a.textContent="Nine-word stress failure";
+      $("scope").append(" ",a," · Q18 fails at 1,900 ps. All 360 bits match at 1,940 ±20 ps but n331 stays at 0.2217 V, above the 0.18 V reset limit.");
+    }
+    $("clearance").classList.toggle("miss",!!comparison?.rejected);
+    $("clearance").textContent="Input center "+signed(s.data_center_ps)+". Minimum launch setup "+ps(s.setup)+", hold "+ps(s.hold)+".";
+    if(comparison?.rejected)$("clearance").textContent="Stress failed · "+comparison.rejected+". "+$("clearance").textContent;
+    return;
+  }
+  $("scope").textContent=(s.revision.startsWith("fanout")?"Schematic circuit with modeled loads. ":"Extracted arithmetic cells with modeled loads. ")+
+    "Six words do not establish routed timing or a variation margin.";
+  if(s.flags)$("scope").textContent+=" Two 400 ps bursts passed, including six inputs selected by the recovery check. A longer fitted replay raised "+pretty(s.flags)+" recovery warnings.";
+  if(s.revision==="inset_gds")$("scope").textContent+=" At 1,540 ps, eight additional words also pass with 45 ps before and 47.5 ps after the read.";
+  $("reset").hidden=!s.recovery;
+  if(s.recovery){
+    const [gap,fall,reset,spare,delay]=s.recovery;
+    $("gapTrace").textContent="Replaying the measured inputs to gate 1779 gives "+ps(gap)+" between launches 0 and 1 at its output pair. The output takes "+ps(fall)+" to fall from 50% to 10% supply. Reset finishes "+ps(reset)+" later. The next trigger arrives after another "+ps(spare)+", then takes "+ps(delay)+" to raise the opposite rail.";
+  }
+  $("clearance").classList.toggle("miss",!s.launch_guard_passed);
+  $("clearance").textContent="The input ramp is centered "+signed(s.data_center_ps)+" relative to the clock. "+
+    "Minimum clearance at 50% supply is "+signed(s.tx_50pct_ps)+" and at 10% is "+
+    signed(s.tx_10pct_ps)+". The 10% check "+(s.launch_guard_passed?"passes.":"fails.");
+}
+const priority=t=>t.output_taps?4:t.activity?t.summary.links:t.summary.operation==="tile"?3:0;
+const labels=[...new Set([...traces].sort((a,b)=>priority(b)-priority(a)).map(t=>label(t.summary)))];
+const first=traces.findIndex(t=>label(t.summary)===labels[0]);
+function selectTrace(i) {
+  const before=trace, oldInput=$("input").value, oldBit=$("bit").value;
+  trace = traces[i];
+  const s = trace.summary;
+  const family=label(s);
+  mark("circuits",labels.indexOf(family));
+  const periods=!!(s.repair || s.retimed);
+  const tx4=s.revision?.startsWith("fanout");
+  $("choice").textContent=tx4?"Input center":periods?"Period":"Corner";
+  $("corner").replaceChildren();
+  traces.forEach((t,j)=>{
+    if (label(t.summary)===family) {
+      const option=tx4?(t.summary.data_center_ps>0?"+":"")+ps(t.summary.data_center_ps):periods?ps(t.summary.period_ps):t.summary.corner.toUpperCase();
+      $("corner").add(new Option(option,j));
+    }
+  });
+  $("corner").value=i;
+  $("corner").disabled=$("corner").length===1;
+  schedule(s);
+  showPhase();
+  showComparison();
+  $("stats").innerHTML = "<b>"+s.launches+" launches</b> every "+ps(s.period_ps)
+    +" &nbsp; · &nbsp; <b>"+s.peak_inflight+" in flight</b> at peak &nbsp; · &nbsp; "
+    +s.width+" result bits &nbsp; · &nbsp; "+s.corner.toUpperCase()+"   "+trace.vdd+" V   "+trace.temperature+" °C";
+  const report=trace.comparison;
+  if(report?.burst){
+    const split=report.split, a=document.createElement("a");
+    a.href="#comparison";
+    a.textContent=pretty(report.area,0)+" µm² est. · compare with registers ↓";
+    $("stats").append(" · ",a);
+    $("scope").append(split
+      ? " The ±25 mV row split "+(split.passed?"passes six words at "+ps(split.read)+" (+"+split.margin.join("/+")+" ps).":"loses pulses.")
+      : " No matched ±25 mV row split.");
+  }
+  const io=report?.clocked;
+  $("clockedLink").hidden=!io;
+  if(io){
+    const a=document.createElement("a");
+    a.href="pareto.html#surfing";
+    a.textContent="Separate routed TX2 · "+ps(io.period);
+    $("clockedLink").replaceChildren(a," · "+io.matching+" bits over six launches with 64 launch latches and 40 capture flops. Capture n + 3, read +"+
+      ps(io.latency)+" (n + 4 plus "+ps(io.latency-4*io.period)+"). Ideal external drive.");
+  }
+  $("launches").replaceChildren();
+  trace.words.forEach((w,j) => button("launches",j,false,()=>selectLaunch(j)));
+  const options = n => Array.from({length:n},(_,i)=>new Option(i,i));
+  $("input").replaceChildren(...options(trace.inputs.length));
+  $("bit").replaceChildren(...options(Math.min(10,trace.outputs.length)));
+  $("fastPath").hidden=!trace.shapers;
+  $("routeLinks").hidden=!trace.assists;
+  $("routeName").textContent="This waveform uses the "+(s.revision==="tx2_guide"?"revised":"original")+" route.";
+  $("tap").replaceChildren(new Option("Output","auto"),...options(trace.spines[0].length));
+  $("overlap").textContent=s.peak_inflight===3?"Show three waves":"Show overlap";
+  $("overlap").hidden = s.peak_inflight < 2;
+  $("analog").hidden = !trace.analog;
+  $("context").textContent = "Timing pulses propagate from one external clock through "
+    +trace.spines.length+" timing "+(trace.spines.length===1?"chain":"chains")+". "
+    +(trace.analog?"The voltage plot joins the recorded transient samples. ":"This record contains crossing times only. ")
+    +"The valid window runs from the last output rise to the first output fall across all bits. "
+    +(s.tx_pairs?$("scope").textContent:trace.activity?"This run uses a distributed RC extraction of the displayed layout."
+      :"This is a finite schematic simulation with modeled loads. It does not establish a routed operating frequency.");
+  $("hash").textContent = (s.route?"Route "+s.route+" · ":"")+"Deck SHA-256  "+trace.deck;
+  board?.select();
+  if(before && family===label(before.summary)) {
+    $("bit").value=oldBit;
+    $("input").value=oldInput;
+    selectLaunch(Math.min(index,trace.words.length-1));
+  } else {
+    cell=0;
+    selectLaunch(Math.min(s.operation==="tile" && !s.tx_pairs?3:2,trace.words.length-1));
+  }
+}
+function selectLaunch(i) {
+  index=i;
+  word=trace.words[i];
+  mark("launches",i);
+  update();
+}
+function explainGap() {
+  const note=$("spacer");
+  note.hidden=!trace.output_taps;
+  if(note.hidden) return;
+  const input=+$("input").value, pulses=trace.inputs[input];
+  // The last two inputs repeat, so every displayed rail pair has an example.
+  const pairs=pulses.map((p,i)=>i).filter(i=>pulses[i][2]===pulses[i+1]?.[2]);
+  if(!pairs.length){note.hidden=true;return;}
+  const i=pairs.sort((a,b)=>Math.abs(a-index)-Math.abs(b-index))[0];
+  const [rise,fall,rail]=pulses[i];
+  note.textContent="Input "+input+" · rail "+rail+" stays above half supply for "+ps(fall-rise)+
+    " on #"+i+". The blank span is "+ps(pulses[i+1][0]-fall)+" below half supply before #"+(i+1)+
+    " reuses that rail. The gate can still be resetting during this gap.";
+}
+function update() {
+  bit=cell*10+Number($("bit").value);
+  const s=trace.summary, j=Number($("bit").value);
+  const [rise,fall,value] = trace.outputs[bit][index];
+  const total = word.results[cell];
+  $("start").textContent="Launch "+index;
+  $("cells").replaceChildren();
+  if (s.operation==="tile") word.results.forEach((r,k) => {
+    button("cells","C["+Math.floor(k/2)+","+k%2+"] = "+r,k===cell,()=>{cell=k;update();});
+  });
+  $("cells").hidden = s.operation!=="tile";
+  const a=word.operands;
+  let terms;
+  if (s.operation==="add2") terms=(a[0]&3)+" + "+(a[0]>>2);
+  else {
+    const row=4*Math.floor(cell/2), col=(s.operation==="tile"?8:4)+4*(cell%2);
+    terms=a.slice(row,row+4).map((v,k)=>v+"×"+a[col+k]).join(" + ");
+  }
+  $("equation").textContent=terms+" = "+total;
+  $("read").textContent="Bit "+j+" decoded as "+value+"   ·   Rail "+value+" high for "+ps(fall-rise);
+  const common=word.valid<word.end;
+  const rows=[
+    ["First input",ps(word.start)],
+    ["Common high",common?ps(word.valid)+" – "+ps(word.end):"No shared interval"],
+    [common?"Pulse overlap":"Gap between rails",ps(Math.abs(word.end-word.valid))],
+    ["Input to last result rise",ps(word.valid-word.start)]
+  ];
+  if(word.read!=null) rows.push(["Held Q at "+ps(word.read),total]);
+  showRows("details",rows);
+  const taps=trace.spines[trace.monitors[bit][0]];
+  const stage=trace.output_taps?.[bit]??taps.length-1;
+  if(trace.shapers){
+    const [group,[fast]]=trace.monitors[bit], selected=selectedTap();
+    const [name,pairs,delay]=trace.shapers[group][selected];
+    const [r,f]=taps[selected][index], root=trace.root[index][0];
+    $("shape").textContent="Root clock → "+(pairs?pairs+" inverter pair"+(pairs===1?"":"s")+" → ":"")+
+      "local clock. An AND gate combines it with its complement delayed by "+delay+
+      " inverters. The pulse ends when the delayed signal falls.";
+    $("crossings").textContent="Launch "+index+" · "+name+" rises "+ps(r-root)+" after the root and stays high for "+
+      ps(f-r)+" at half supply. "+(selected===stage?"This tap":"Tap "+stage)+
+      " drives "+fast+" through a distribution tree. "+(trace.assists?
+      "The fast pin rises "+ps(trace.assists[bit][index][0]-taps[stage][index][0])+" after tap "+stage+".":
+      "Only the tap crossing is recorded on this path.");
+  }
+  $("hint").textContent=(trace.shapers?"":"The timing edge reaches tap "+stage+" after "
+    +ps(taps[stage][index][0]-trace.root[index][0])+" from the clock rise. ")
+    +(s.tx_pairs?"The input selector shows the first copy of each bit. Occupancy uses all "+s.tx_pairs+" transmitter pairs. The Q marker is a held read.":word.read==null?"The adder takes ideal input pulses and drives pulsed outputs."
+      :"Each output pair briefly has one high rail. The receiver holds Q after those rails fall. The marker shows the read two periods after the clock rise.");
+  const evidence=$("evidence");
+  evidence.hidden=!s.links && !trace.overlap;
+  const old=Math.min(index,trace.words.length-2), next=trace.words[old+1], prior=trace.words[old];
+  if (s.links) {
+    const start=Math.max(prior.valid,next.stage[0]), end=Math.min(prior.end,next.stage[1]);
+    evidence.textContent="The four stage 1 bits of #"+(old+1)+" and all three stage "+(s.links+3)+" bits of #"+old+
+      (end>start?" have one rail per bit high together for "+ps(end-start)+".":" have no common high interval.")+
+      (s.min_stage_overlap_ps>0?" The shortest such overlap is "+ps(s.min_stage_overlap_ps)+".":"");
+  } else if (trace.overlap) {
+    const witness=trace.overlap[old].witness;
+    let timing="Only the pulse tails overlap. All outputs of #"+old+" have already risen by the time the next word arrives.";
+    if(next.ready<prior.first) timing="All inputs arrive at least "+ps(prior.first-next.ready)+" before the first output of #"+old+".";
+    else if(next.start<prior.valid) timing="The new input starts after the first output and before the last output of #"+old+".";
+    evidence.textContent="Gate rail "+witness.pin+" of #"+old+" is high from "+ps(witness.rise_ps)+" to "+ps(witness.fall_ps)+
+      ". Every input of #"+(old+1)+" rises in that interval. "+timing;
+  }
+  $("probes").hidden=s.operation!=="tile";
+  if(s.operation==="tile") {
+    const j=Math.max(index,2), old=trace.words[j-2], latest=trace.words[j];
+    const gap=old.first-latest.ready;
+    $("probes").textContent="Launch #"+(j-2)+" takes "+ps(old.first-old.ready)+" from full input to first output. Two launch periods total "+
+      ps(2*s.period_ps)+". #"+j+" finishes encoding "+ps(Math.abs(gap))+(gap>0?" before":" after")+
+      " that first output, so "+(gap>0?"three":"only two")+" words are in flight.";
+    if(word.probes) {
+      const [a,b]=word.probes;
+      evidence.hidden=false;
+      evidence.textContent="During #"+index+"’s input transitions, #"+a.launch+" has "+a.count+" arithmetic pulses high and #"+b.launch+" has "+b.count+
+        ". The chart shows gate "+a.gate+" at level "+a.level+" and gate "+b.gate+" at level "+b.level+
+        (gap<0?". The older pulse is a tail. Its first result bit has already appeared.":". Both gates overlap with all "+s.tx_pairs+" input pulses.");
+    }
+  }
+  explainGap();
+  drawTimeline();
+  drawVoltage();
+  if(trace.activity) board.launch();
+  else observe(overlapTime());
+}
+function showRows(target,rows) {
+  $(target).replaceChildren();
+  for (const [key,v] of rows) {
+    const dt=document.createElement("dt"), dd=document.createElement("dd");
+    dt.textContent=key; dd.textContent=v; $(target).append(dt,dd);
+  }
+}
+function overlapTime() {
+  if(word.probes) return (word.ready+word.until)/2;
+  const next=trace.words[index+1], prev=trace.words[index-1];
+  if (trace.overlap && trace.summary.peak_inflight===1) return (next || word).ready;
+  if (next && next.ready<word.first) return (next.ready+word.first)/2;
+  if (prev && word.ready<prev.first) return (word.ready+prev.first)/2;
+  return (word.ready+word.first)/2;
+}
+function observe(time) {
+  const t=Math.min(windowEnd,Math.max(windowStart,time));
+  $("cursor").value=t;
+  const active=[];
+  trace.words.forEach((w,i)=>{ if (w.ready<=t && t<w.first) active.push(i); });
+  for(const bar of $("timeline").querySelectorAll("[data-wave]")) {
+    const launch=Number(bar.dataset.wave);
+    bar.classList.toggle("peer", launch!==index && active.includes(launch));
+    bar.classList.toggle("oldest", launch!==index && active.length===3 && active[0]===launch);
+  }
+  const ids=active.map(i=>"launch #"+i+" (result "+trace.words[i].results[cell]+")");
+  $("flight").innerHTML="<strong>"+ps(t)+"</strong>   ·   "+(active.length ?
+    "In flight   <strong>"+ids.join("   and   ")+"</strong>" : "No complete word in flight");
+  $("needle").setAttribute("transform","translate("+timeX(t)+" 0)");
+  if (trace.activity) board.show(t);
+}
+
+function drawing(node,height) {
+  const svg=$(node);
+  svg.setAttribute("height",height);
+  const parts=[];
+  const line=(a,b,c,d,color=gray,width=1)=>parts.push('<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+width+'"/>');
+  const text=(a,b,s,cls="",align="start")=>parts.push('<text x="'+a+'" y="'+b+'" class="'+cls+'" text-anchor="'+align+'">'+s+'</text>');
+  return {parts,line,text,w:svg.clientWidth,finish:()=>{svg.innerHTML=parts.join("")}};
+}
+function selectedTap(){
+  return $("tap").value==="auto"?trace.output_taps[bit]:Number($("tap").value);
+}
+function drawTimeline() {
+  const group=trace.monitors[bit][0], taps=trace.spines[group], T=trace.summary.period_ps;
+  const all=$("span").value==="all";
+  windowStart=all ? 0 : Math.max(0,trace.root[index][0]-.55*T);
+  windowEnd=all ? trace.stop : Math.min(trace.stop,Math.max(word.end+.85*T,(word.read??0)+.18*T));
+  $("cursor").min=windowStart;
+  $("cursor").max=windowEnd;
+  const small=$("timeline").clientWidth<560;
+  const y0=word.probes?192:122, y1=y0+taps.length*16+(trace.assists?40:0), h=y1+(word.read==null?103:129)+(word.stage?24:0), x0=small?86:119;
+  const {line,text,w,parts,finish}=drawing("timeline",h);
+  const x=timeX=t=>x0+(w-x0-32)*(t-windowStart)/(windowEnd-windowStart);
+  const ticks=small?2:5;
+  for(let k=0;k<=ticks;k++){
+    const t=windowStart+(windowEnd-windowStart)*k/ticks;
+    line(x(t),27,x(t),h-18);
+    text(x(t),17,pretty(t,0),"","middle");
+  }
+  text(12,17,"Time (ps)","title");
+  function track(y,name,events,rail) {
+    text(12,y+4,name,"title");
+    line(x0,y,w-25,y,"#edf1f3");
+    events.forEach(([start,end,value],i)=>{
+      if (end<=start || end<windowStart || start>windowEnd || (rail!=null && rail!==value)) return;
+      const a=x(Math.max(windowStart,start)), b=x(Math.min(windowEnd,end));
+      parts.push('<path data-wave="'+i+'" d="M'+a+' '+y+'H'+b+'" stroke="'+(i===index?teal:"#8faac0")
+        +'" stroke-width="'+(i===index?10:7)+'"/>');
+    });
+  }
+  track(39,"Clock",trace.root);
+  for (const v of [1,0]) track(64+(1-v)*18,(small?"In ":"Input ")+$("input").value+" · "+v,trace.inputs[+$("input").value],v);
+  if(word.probes){
+    const a=x(word.ready), b=x(word.until);
+    parts.push('<rect x="'+a+'" y="94" width="'+(b-a)+'" height="63" fill="#d3efe1"/>');
+    const tx=[];
+    tx[index]=[word.ready,word.tx_end];
+    track(105,"#"+index+" all TX",tx);
+    word.probes.slice().reverse().forEach((g,j)=>{
+      const event=[];
+      event[g.launch]=[g.rise_ps,g.fall_ps];
+      track(126+j*21,"#"+g.launch+" "+(g.bit?"t":"n")+g.gate,event);
+    });
+  }
+  text(18,y0-17,"Chain "+group,"active");
+  taps.forEach((train,j)=>{
+    if(trace.shapers&&selectedTap()===j)
+      parts.push('<rect x="6" y="'+(y0+j*16-8)+'" width="'+(w-30)+'" height="16" fill="#ffedbf"/>');
+    track(y0+j*16,"Tap "+j,train);
+  });
+  if(trace.assists){
+    track(y1-32,"Fast "+trace.monitors[bit][1][0],trace.assists[bit]);
+    track(y1-12,"Driver "+bit,trace.drivers[bit]);
+  }
+  for (const v of [1,0]) track(y1+10+(1-v)*20,(trace.assists?"RX ":small?"Out ":"Output ")+bit+" · "+v,trace.outputs[bit],v);
+  text(12,y1+58,small?"All bits":"Common high","title");
+  track(y1+75,"",trace.words.map(w=>[w.valid,w.end]));
+  const y=y1+75;
+  trace.words.forEach((a,i)=>{
+    if(a.valid<a.end && x(a.valid)>x0+10 && x(a.end)<w-30 && (i===index || x(a.valid+T)-x(a.valid)>30))
+      text((x(a.valid)+x(a.end))/2,y-12,"#"+i,i===index?"active":"","middle");
+  });
+  if(word.stage) track(y+22,"Stage 1 valid",trace.words.map(w=>w.stage));
+  if (word.read!=null) {
+    const readY=y+(word.stage?48:26);
+    text(12,readY+4,"Q read","title");
+    line(x0,readY,w-25,readY);
+    trace.words.forEach((a,i)=>{
+      const cx=x(a.read);
+      if(cx>=x0 && cx<=w-30) parts.push('<circle cx="'+cx+'" cy="'+readY+'" r="4" fill="'+(i===index?teal:"#8faac0")+'"/>');
+    });
+  }
+  parts.push('<g id="needle"><path d="M0 26V'+(h-16)+'" stroke="'+orange+'" stroke-width="1.6"/>'
+    +'<path d="M-5 24H5L0 31Z" fill="'+orange+'"/></g>');
+  finish();
+}
+function drawVoltage() {
+  if (!trace.analog) return;
+  const {time,uv}=trace.analog, names=trace.monitors[bit][1], vdd=trace.vdd;
+  const {line,text,parts,w,finish}=drawing("voltage",212);
+  const left=Math.max(0,word.first-.48*trace.summary.period_ps);
+  const right=Math.min(trace.stop, Math.max(word.end+.42*trace.summary.period_ps,
+    (word.read||0)+.09*trace.summary.period_ps));
+  const x=t=>37+(t-left)*(w-65)/(right-left);
+  const y=v=>165-130*v/vdd;
+  for(const v of [0,vdd/2,vdd]) {
+    line(37,y(v),w-28,y(v),v===vdd/2?"#a7bcca":gray);
+    text(30,y(v)+4,pretty(v,3),"","end");
+  }
+  text(12,16,"V","title");
+  text(w/2,207,"Time (ps)","title","middle");
+  for(let i=0;i<4;i++){
+    const t=left+(right-left)*i/3;
+    text(x(t),189,pretty(t,0),"","middle");
+  }
+  const labels=["Fast","Rail 1","Rail 0","Q"], colors=[orange,teal,blue,ink];
+  $("legend").replaceChildren();
+  names.forEach((name,j)=>{
+    const span=document.createElement("span");
+    span.textContent=labels[j]; span.style.color=colors[j]; $("legend").append(span);
+    const points=[];
+    time.forEach((t,k)=>{ if (left<=t && t<=right) points.push(x(t)+","+y(uv[name][k]/1e6)); });
+    parts.push('<polyline points="'+points.join(" ")+'" fill="none" stroke="'+colors[j]+'" stroke-width="1.9"/>');
+  });
+  if(word.read!=null) {
+    const sample=x(word.read);
+    line(sample,24,sample,165,"#738497");
+    text(sample,15,"Q read","title","end");
+
+  }
+  finish();
+  const delta=trace.outputs[bit][index][0]-trace.analog.fast[names[0]][index];
+  $("phase").textContent="At half supply the selected rail rises "+ps(Math.abs(delta))
+    +(delta<0?" before":" after")+" the local fast pulse.";
+  $("signals").textContent=names.map((n,i)=>labels[i]+" "+n).join("  ·  ");
+}
+let failure,repaired;
+function drawFault() {
+  if (!failure) return;
+  const i=+$("faultIndex").value, run=$("fix").value==="repair"?repaired:failure;
+  const {vdd,analog}=run, a=run.xor[i], bad=a.expected!==a.stored;
+  const wanted=(a.expected>>8)&1, actual=(a.stored>>8)&1;
+  $("mismatch").textContent="Expected "+a.expected+"   ·   Stored "+a.stored;
+  $("mismatch").style.color=bad?orange:teal;
+  $("faultDetail").textContent=(a.replay!=null?"Launch "+i+" reproduces the inputs from replay launch "+a.replay+". ":"")+
+    "The shaded interval marks both XOR inputs above "+pretty(vdd/2,3)+" V. "+
+    (bad?"Neither output rail reaches that threshold. The receiver keeps the previous value.":"Rail "+wanted+" crosses the threshold and Q reads correctly.");
+  const relative=t=>ps(Math.abs(t-a.end))+(t>=a.end?" after":" before");
+  showRows("faultData",[
+    ["Input overlap",ps(a.overlap)],
+    ["Fast 10% vs. overlap end",relative(a.onset)],
+    ["Fast 50% vs. overlap end",relative(a.fast)],
+    ["Rail "+wanted+" peak",pretty(a.peak,6)+" V"],
+    ["Q bit 8 at "+ps(a.read),actual+" (expected "+wanted+")"]
+  ]);
+  $("faultRead").textContent="t and n are the 1 and 0 rails. f474 is the local timing pulse. Each row spans 0 to "+vdd+" V. Dashed lines mark half supply. Peak voltage uses one period centered on the local fast rise.";
+  $("failureHash").textContent="Deck SHA-256  "+run.deck;
+  const T=failure.period, left=a.read-1.22*T, right=a.read+.08*T;
+  const {line,text,parts,w,finish}=drawing("xorGraph",334);
+  const x=t=>63+(w-89)*(t-left)/(right-left);
+  parts.push('<rect x="'+x(a.start)+'" width="'+(x(a.end)-x(a.start))+'" y="28" height="286" fill="#faeac8"/>');
+  const ticks=w<500?3:6;
+  for(let k=0;k<=ticks;k++){
+    const t=left+k*(right-left)/ticks;
+    line(x(t),28,x(t),314);
+    text(x(t),18,pretty(t,0),"","middle");
+  }
+  text(2,18,"ps","title");
+  const signals=[...a.inputs,"f474","t474","n474","q8"], colors=[ink,ink,orange,teal,blue,ink];
+  signals.forEach((name,j)=>{
+    const y=65+j*49;
+    text(2,y-11,name,"title");
+    line(63,y,w-26,y);
+    parts.push('<path d="M63 '+(y-15)+'H'+(w-26)+'" stroke="#aec2ce" stroke-dasharray="4 3"/>');
+    const points=[];
+    analog.time.forEach((t,k)=>{
+      if(t>=left && t<=right) points.push(x(t)+","+(y-30*analog.uv[name][k]/1e6/vdd));
+    });
+    parts.push('<polyline points="'+points.join(" ")+'" fill="none" stroke="'+colors[j]+'" stroke-width="1.8"/>');
+  });
+  line(x(a.read),272,x(a.read),314,ink);
+  text(x(a.read),329,"Q read","title","end");
+  finish();
+}
+function selectFailure(){
+  failure=traces[0][$("faultCase").value];
+  const directed=failure===traces[0].witness;
+  repaired=traces.find(t=>t.xor && t.summary.corner===(directed?"tt":"ff"));
+  $("fix").value="original";
+  $("fixLabel").hidden=!repaired;
+  $("faultIntro").textContent=directed?
+    "Two four-word sequences run back-to-back at TT, "+failure.vdd+" V and 25 °C. At "+failure.period+" ps, bit 8 misses launches 2 and 6. "+
+    (repaired?"The resized chain stores all eight sums for the same inputs and launch times.":"These sequences differ from the short passing TT run."):
+    "The original "+failure.period+" ps circuit missed bit 8 on launches 1 and 3 at FF, "+failure.vdd+" V and −40 °C. "+
+    (repaired?"The resized chain stored all four sums with identical inputs and clocks. Only the pulse tails overlap. All result bits rise before the next input arrives.":"Select launch 0 or 2 to inspect a correct result in the same run.");
+  $("faultIndex").replaceChildren();
+  failure.xor.forEach((a,i)=>$("faultIndex").add(new Option(i+" · "+(a.expected===a.stored?"correct":"missed")+" on original",i)));
+  $("faultIndex").value=failure.xor.findIndex(a=>a.expected!==a.stored);
+  drawFault();
+}
+if(traces[0].failure || traces[0].witness) {
+  $("failure").hidden=$("failureLink").hidden=false;
+  if(traces[0].failure) $("faultCase").add(new Option("FF · four words","failure"));
+  if(traces[0].witness) $("faultCase").add(new Option("TT · directed","witness"));
+  $("faultCase").disabled=$("faultCase").length===1;
+  $("faultCase").onchange=selectFailure;
+  $("faultIndex").onchange=$("fix").onchange=drawFault;
+  selectFailure();
+}
+/* LAYOUT */
+labels.forEach(name=>button("circuits",name,false,()=>{
+  const inFamily=t=>label(t.summary)===name;
+  const i=traces.findIndex(t=>inFamily(t) && (t.summary.retimed ||
+    (!t.summary.repair && t.summary.corner===trace.summary.corner)));
+  selectTrace(i===-1?traces.findIndex(inFamily):i);
+}));
+$("history").onchange=showPhase;
+$("corner").onchange=e=>selectTrace(+e.target.value);
+$("cursor").oninput=e=>{board?.manual();observe(+e.target.value)};
+$("tap").onchange=$("span").onchange=$("input").onchange=$("bit").onchange=update;
+$("timeline").onpointerdown=e=>{
+  board?.manual();
+  const dx=e.clientX-$("timeline").getBoundingClientRect().left;
+  observe(windowStart+(dx-timeX(windowStart))*(windowEnd-windowStart)/(timeX(windowEnd)-timeX(windowStart)));
+};
+$("overlap").onclick=()=>{
+  if (trace.summary.peak_inflight===3) {
+    selectLaunch(word.probes?index:trace.words.findIndex(w=>w.probes));
+    return;
+  }
+  if (!trace.words.some((w,i)=>i>0 && w.ready<trace.words[i-1].first && [i,i-1].includes(index)))
+    selectLaunch(trace.words.findIndex((w,i)=>i>0 && w.ready<trace.words[i-1].first));
+  observe(overlapTime());
+};
+window.onresize=()=>{drawTimeline();drawVoltage();drawFault();board?.resize();observe(+$("cursor").value);};
+function fromLink(){
+  const routes={fanout_d41:"#three",fanout_d70:"#fast",fanout:"#original",strong_gds:"#compact",inset_gds:"#tail3",tx2_rc:"#routed",tx2_guide:"#guided"};
+  const i=traces.findIndex(t=>t.output_taps && location.hash===routes[t.summary.revision]);
+  if(i>=0) selectTrace(i);
+  else if(!trace) selectTrace(Math.max(first,0));
+}
+function saveView(){
+  return {deck:trace.deck,index,cell,bit:$("bit").value,input:$("input").value,span:$("span").value,time:$("cursor").value,tap:$("tap").value};
+}
+function restoreView(v){
+  const i=traces.findIndex(t=>t.deck===v.deck);
+  if(i<0)return;
+  selectTrace(i);cell=v.cell;
+  $("tap").value=v.tap??"auto";
+  for(const k of ["bit","input","span"])$(k).value=v[k];
+  selectLaunch(v.index);observe(+v.time);
+}
+window.onhashchange=fromLink;
+fromLink();
+</script>
+</html>
